@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T09:05:35.478300+00:00",
+  "generated_at": "2026-12-04T18:13:48.324464+00:00",
   "lookback_days": 60,
   "models": [
     {
       "model": "Qwen",
-      "latest_version": "Qwen3.5-0.8B",
+      "latest_version": "Qwen4-35B-A3B",
       "latest_seen": "2026-12-04",
       "articles": [
-        {
-          "id": "a5f321dd391f4540",
-          "day": "2026-12-04",
-          "title": "We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap",
-          "url": "https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap"
-        },
         {
           "id": "5eca8860eaebf67e",
           "day": "2026-12-04",
           "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
           "url": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "id": "a5f321dd391f4540",
+          "day": "2026-12-04",
+          "title": "We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap",
+          "url": "https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap"
         },
         {
           "id": "cbe7fe7c43bf2c42",
@@ -278,7 +278,13 @@
           "article_id": "b1daf70c7635c179"
         }
       ],
-      "pricing": [],
+      "pricing": [
+        {
+          "unit": "상대 비용",
+          "value": "Amazon Ergo 대비 약 6.5배 비쌈 (제목 기준)",
+          "article_id": "a5f321dd391f4540"
+        }
+      ],
       "strengths_ko": [
         "다단계 검색 정당화 제공",
         "더 큰 오픈 모델 능가",
@@ -293,21 +299,9 @@
     },
     {
       "model": "Gemini",
-      "latest_version": "Gemini 4 Live",
+      "latest_version": "Gemini 4",
       "latest_seen": "2026-12-04",
       "articles": [
-        {
-          "id": "3a538bff38163b68",
-          "day": "2026-12-04",
-          "title": "3 Gemini holiday trends — and prompts to try",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
-        },
-        {
-          "id": "d6b6a32a1b442e60",
-          "day": "2026-12-04",
-          "title": "The latest AI news we announced in November 2026",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
-        },
         {
           "id": "e80007847ac4e2bd",
           "day": "2026-12-04",
@@ -319,6 +313,30 @@
           "day": "2026-12-04",
           "title": "Code-driven AI illustrations are more useful than images from image models",
           "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+        },
+        {
+          "id": "d6b6a32a1b442e60",
+          "day": "2026-12-04",
+          "title": "The latest AI news we announced in November 2026",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+        },
+        {
+          "id": "75e5dd0c4a7c72c1",
+          "day": "2026-12-04",
+          "title": "Introducing mid-conversation instructions in the Gemini API",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        },
+        {
+          "id": "a5f321dd391f4540",
+          "day": "2026-12-04",
+          "title": "We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap",
+          "url": "https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap"
+        },
+        {
+          "id": "3a538bff38163b68",
+          "day": "2026-12-04",
+          "title": "3 Gemini holiday trends — and prompts to try",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
         },
         {
           "id": "ace6b6732f4a34e3",
@@ -839,181 +857,7 @@
         "deep think 기능 상위 계층 독점",
         "고주파 비디오 스트림 이해 능력 부족"
       ],
-      "article_count": 83
-    },
-    {
-      "model": "Llama",
-      "latest_version": "Llama-3.1-8B-Instruct",
-      "latest_seen": "2026-12-04",
-      "articles": [
-        {
-          "id": "cc81c93ee0e11daa",
-          "day": "2026-12-04",
-          "title": "My AI shopping agent failed me on Black Friday",
-          "url": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test"
-        },
-        {
-          "id": "e653365b440ea301",
-          "day": "2026-11-26",
-          "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
-          "url": "https://arxiv.org/abs/2611.34928v1"
-        },
-        {
-          "id": "ae07ac1bbdbcfaaa",
-          "day": "2026-11-24",
-          "title": "Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ",
-          "url": "https://arxiv.org/abs/2611.31228v1"
-        },
-        {
-          "id": "d4599a17421856c1",
-          "day": "2026-11-18",
-          "title": "What Does a Bias Head Measure? Non-Identifiability in Head-Level Bias Attribution",
-          "url": "https://arxiv.org/abs/2611.23218v1"
-        },
-        {
-          "id": "8ec21efa2c622734",
-          "day": "2026-11-16",
-          "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run",
-          "url": "https://huggingface.co/blog/openrouter"
-        },
-        {
-          "id": "4b6be27b08661b06",
-          "day": "2026-11-12",
-          "title": "How DXC Technology built a multi-model AI substrate on Amazon Bedrock",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-dxc-technology-built-a-multi-model-ai-substrate-on-amazon-bedrock/"
-        },
-        {
-          "id": "730323ba6c06bee9",
-          "day": "2026-11-09",
-          "title": "Meta releases Muse Ember, a new lightweight model for agent execution",
-          "url": "https://techcrunch.com/2026/11/09/meta-releases-muse-ember-a-new-lightweight-model-for-agent-execution/"
-        },
-        {
-          "id": "67908d79725aea02",
-          "day": "2026-11-06",
-          "title": "Benchmarking Large Language Models on Heterogeneous Cognitive and Biomedical Knowledge Graphs: The Role of Graph Grounding in Multi-Hop Reasoning and Hallucination Mitigation",
-          "url": "https://arxiv.org/abs/2611.08315v1"
-        },
-        {
-          "id": "c2b6b7fd42c60774",
-          "day": "2026-10-26",
-          "title": "Do \"True\" and \"False\" Add Up to One? Complement Consistency in LLM-Agent Opinion Simulations",
-          "url": "https://arxiv.org/abs/2610.32874v1"
-        },
-        {
-          "id": "abee8ed4de2eb31e",
-          "day": "2026-10-26",
-          "title": "Advancing SVD-based LLM Compression via Layer-Wise Error Model Search",
-          "url": "https://arxiv.org/abs/2610.32878v1"
-        },
-        {
-          "id": "13578e8cc16e97d8",
-          "day": "2026-10-21",
-          "title": "Adaptive Multi-Token Prediction: How far should we go?",
-          "url": "https://arxiv.org/abs/2610.28619v1"
-        },
-        {
-          "id": "96a2e7fa34b207c9",
-          "day": "2026-10-20",
-          "title": "Fine-tuning GPT-OSS-20B for multilingual reasoning on Amazon SageMaker HyperPod",
-          "url": "https://aws.amazon.com/blogs/machine-learning/fine-tuning-gpt-oss-20b-for-multilingual-reasoning-on-amazon-sagemaker-hyperpod/"
-        },
-        {
-          "id": "ed6d0fbeadb88874",
-          "day": "2026-10-19",
-          "title": "FuTransformer: FP8 prefill and INT4 decode for Llama-style inference on Hopper",
-          "url": "https://arxiv.org/abs/2610.23796v1"
-        },
-        {
-          "id": "0ff44230aa971ba8",
-          "day": "2026-10-15",
-          "title": "SpectrumQuant: Spectrum Alignment for LLM Quantization",
-          "url": "https://arxiv.org/abs/2610.20303v1"
-        },
-        {
-          "id": "0a3035ce11f254c3",
-          "day": "2026-10-14",
-          "title": "The AI race is back on",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1011311/the-ai-race-is-back-on"
-        },
-        {
-          "id": "5a91e99e9146b953",
-          "day": "2026-10-14",
-          "title": "AI Models Can Be Easily Modified to Assist Terrorist and Extremist Activity",
-          "url": "https://www.wired.com/story/ai-models-can-be-easily-modified-to-assist-terrorist-and-extremist-activity/"
-        },
-        {
-          "id": "57a4475092cade12",
-          "day": "2026-10-14",
-          "title": "Read the Room Before Your Model Generates",
-          "url": "https://arxiv.org/abs/2610.18820v1"
-        },
-        {
-          "id": "e5bbd114f6a2ff9f",
-          "day": "2026-10-12",
-          "title": "Muse Wonder Puts Meta Back at the AI Frontier",
-          "url": "https://www.wired.com/story/muse-wonder-puts-meta-back-at-the-ai-frontier/"
-        },
-        {
-          "id": "dea3f2aab79dd572",
-          "day": "2026-10-11",
-          "title": "Sub-1-Bit LLM Compression via Latent Factorization",
-          "url": "https://github.com/SamsungLabs/LittleBit"
-        },
-        {
-          "id": "a66a323457f53299",
-          "day": "2026-10-08",
-          "title": "Document-Level Text Simplification in Estonian Using Large Language Models",
-          "url": "https://arxiv.org/abs/2610.10378v1"
-        },
-        {
-          "id": "6fe19a5ea2ddf542",
-          "day": "2026-10-08",
-          "title": "Google releases a new local-first Granola competitor",
-          "url": "https://techcrunch.com/2026/10/08/google-releases-a-new-local-first-granola-competitor/"
-        },
-        {
-          "id": "07a3961b77d07a47",
-          "day": "2026-10-05",
-          "title": "People really hate AI, so why can’t they get enough?",
-          "url": "https://www.technologyreview.com/2026/10/05/1145682/people-really-hate-ai-so-why-cant-they-get-enough/"
-        }
-      ],
-      "top_benchmarks": [
-        {
-          "name": "Llama-3.1-8B 완전 디코딩",
-          "score": "2.8ms/스텝 (배치 1)",
-          "article_id": "ed6d0fbeadb88874"
-        },
-        {
-          "name": "AUROC(자기 오류 감지)",
-          "score": "0.500~0.561 (4개 모델 범위, 거의 무작위 수준)",
-          "article_id": "ae07ac1bbdbcfaaa"
-        },
-        {
-          "name": "MATH-500",
-          "score": "DART 수집 궤적으로 후학습 시 최고 점추정치 (6개 평가 중 5개에서 최고)",
-          "article_id": "e653365b440ea301"
-        }
-      ],
-      "pricing": [
-        {
-          "unit": "input/1M tokens",
-          "value": "$0.10",
-          "article_id": "730323ba6c06bee9"
-        }
-      ],
-      "strengths_ko": [
-        "원어민 수준 유창성",
-        "의미 보존",
-        "수십억 사용자 기반 통합 생태계"
-      ],
-      "weaknesses_ko": [
-        "응절제 후 안전점수 급락 (97→3)",
-        "테러·극단주의 활동 지원 용이",
-        "영어 우선 언어 편향"
-      ],
-      "article_count": 22
+      "article_count": 85
     },
     {
       "model": "Claude",
@@ -2128,8 +1972,14 @@
     {
       "model": "GPT-5",
       "latest_version": "GPT-5.5",
-      "latest_seen": "2026-12-03",
+      "latest_seen": "2026-12-04",
       "articles": [
+        {
+          "id": "7dd96501f27b5a89",
+          "day": "2026-12-04",
+          "title": "Expanding AI access for California’s public servants",
+          "url": "https://openai.com/index/expanding-ai-access-california-government"
+        },
         {
           "id": "b29cd02dde08de01",
           "day": "2026-12-03",
@@ -2429,7 +2279,175 @@
         "증거 대체 현상",
         "알고리즘 혁신 재발견 실패"
       ],
-      "article_count": 44
+      "article_count": 45
+    },
+    {
+      "model": "Llama",
+      "latest_version": "Llama-3.1-8B-Instruct",
+      "latest_seen": "2026-11-26",
+      "articles": [
+        {
+          "id": "e653365b440ea301",
+          "day": "2026-11-26",
+          "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
+          "url": "https://arxiv.org/abs/2611.34928v1"
+        },
+        {
+          "id": "ae07ac1bbdbcfaaa",
+          "day": "2026-11-24",
+          "title": "Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ",
+          "url": "https://arxiv.org/abs/2611.31228v1"
+        },
+        {
+          "id": "d4599a17421856c1",
+          "day": "2026-11-18",
+          "title": "What Does a Bias Head Measure? Non-Identifiability in Head-Level Bias Attribution",
+          "url": "https://arxiv.org/abs/2611.23218v1"
+        },
+        {
+          "id": "8ec21efa2c622734",
+          "day": "2026-11-16",
+          "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run",
+          "url": "https://huggingface.co/blog/openrouter"
+        },
+        {
+          "id": "4b6be27b08661b06",
+          "day": "2026-11-12",
+          "title": "How DXC Technology built a multi-model AI substrate on Amazon Bedrock",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-dxc-technology-built-a-multi-model-ai-substrate-on-amazon-bedrock/"
+        },
+        {
+          "id": "730323ba6c06bee9",
+          "day": "2026-11-09",
+          "title": "Meta releases Muse Ember, a new lightweight model for agent execution",
+          "url": "https://techcrunch.com/2026/11/09/meta-releases-muse-ember-a-new-lightweight-model-for-agent-execution/"
+        },
+        {
+          "id": "67908d79725aea02",
+          "day": "2026-11-06",
+          "title": "Benchmarking Large Language Models on Heterogeneous Cognitive and Biomedical Knowledge Graphs: The Role of Graph Grounding in Multi-Hop Reasoning and Hallucination Mitigation",
+          "url": "https://arxiv.org/abs/2611.08315v1"
+        },
+        {
+          "id": "c2b6b7fd42c60774",
+          "day": "2026-10-26",
+          "title": "Do \"True\" and \"False\" Add Up to One? Complement Consistency in LLM-Agent Opinion Simulations",
+          "url": "https://arxiv.org/abs/2610.32874v1"
+        },
+        {
+          "id": "abee8ed4de2eb31e",
+          "day": "2026-10-26",
+          "title": "Advancing SVD-based LLM Compression via Layer-Wise Error Model Search",
+          "url": "https://arxiv.org/abs/2610.32878v1"
+        },
+        {
+          "id": "13578e8cc16e97d8",
+          "day": "2026-10-21",
+          "title": "Adaptive Multi-Token Prediction: How far should we go?",
+          "url": "https://arxiv.org/abs/2610.28619v1"
+        },
+        {
+          "id": "96a2e7fa34b207c9",
+          "day": "2026-10-20",
+          "title": "Fine-tuning GPT-OSS-20B for multilingual reasoning on Amazon SageMaker HyperPod",
+          "url": "https://aws.amazon.com/blogs/machine-learning/fine-tuning-gpt-oss-20b-for-multilingual-reasoning-on-amazon-sagemaker-hyperpod/"
+        },
+        {
+          "id": "ed6d0fbeadb88874",
+          "day": "2026-10-19",
+          "title": "FuTransformer: FP8 prefill and INT4 decode for Llama-style inference on Hopper",
+          "url": "https://arxiv.org/abs/2610.23796v1"
+        },
+        {
+          "id": "0ff44230aa971ba8",
+          "day": "2026-10-15",
+          "title": "SpectrumQuant: Spectrum Alignment for LLM Quantization",
+          "url": "https://arxiv.org/abs/2610.20303v1"
+        },
+        {
+          "id": "0a3035ce11f254c3",
+          "day": "2026-10-14",
+          "title": "The AI race is back on",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1011311/the-ai-race-is-back-on"
+        },
+        {
+          "id": "5a91e99e9146b953",
+          "day": "2026-10-14",
+          "title": "AI Models Can Be Easily Modified to Assist Terrorist and Extremist Activity",
+          "url": "https://www.wired.com/story/ai-models-can-be-easily-modified-to-assist-terrorist-and-extremist-activity/"
+        },
+        {
+          "id": "57a4475092cade12",
+          "day": "2026-10-14",
+          "title": "Read the Room Before Your Model Generates",
+          "url": "https://arxiv.org/abs/2610.18820v1"
+        },
+        {
+          "id": "e5bbd114f6a2ff9f",
+          "day": "2026-10-12",
+          "title": "Muse Wonder Puts Meta Back at the AI Frontier",
+          "url": "https://www.wired.com/story/muse-wonder-puts-meta-back-at-the-ai-frontier/"
+        },
+        {
+          "id": "dea3f2aab79dd572",
+          "day": "2026-10-11",
+          "title": "Sub-1-Bit LLM Compression via Latent Factorization",
+          "url": "https://github.com/SamsungLabs/LittleBit"
+        },
+        {
+          "id": "a66a323457f53299",
+          "day": "2026-10-08",
+          "title": "Document-Level Text Simplification in Estonian Using Large Language Models",
+          "url": "https://arxiv.org/abs/2610.10378v1"
+        },
+        {
+          "id": "6fe19a5ea2ddf542",
+          "day": "2026-10-08",
+          "title": "Google releases a new local-first Granola competitor",
+          "url": "https://techcrunch.com/2026/10/08/google-releases-a-new-local-first-granola-competitor/"
+        },
+        {
+          "id": "07a3961b77d07a47",
+          "day": "2026-10-05",
+          "title": "People really hate AI, so why can’t they get enough?",
+          "url": "https://www.technologyreview.com/2026/10/05/1145682/people-really-hate-ai-so-why-cant-they-get-enough/"
+        }
+      ],
+      "top_benchmarks": [
+        {
+          "name": "Llama-3.1-8B 완전 디코딩",
+          "score": "2.8ms/스텝 (배치 1)",
+          "article_id": "ed6d0fbeadb88874"
+        },
+        {
+          "name": "AUROC(자기 오류 감지)",
+          "score": "0.500~0.561 (4개 모델 범위, 거의 무작위 수준)",
+          "article_id": "ae07ac1bbdbcfaaa"
+        },
+        {
+          "name": "MATH-500",
+          "score": "DART 수집 궤적으로 후학습 시 최고 점추정치 (6개 평가 중 5개에서 최고)",
+          "article_id": "e653365b440ea301"
+        }
+      ],
+      "pricing": [
+        {
+          "unit": "input/1M tokens",
+          "value": "$0.10",
+          "article_id": "730323ba6c06bee9"
+        }
+      ],
+      "strengths_ko": [
+        "원어민 수준 유창성",
+        "의미 보존",
+        "수십억 사용자 기반 통합 생태계"
+      ],
+      "weaknesses_ko": [
+        "응절제 후 안전점수 급락 (97→3)",
+        "테러·극단주의 활동 지원 용이",
+        "영어 우선 언어 편향"
+      ],
+      "article_count": 21
     },
     {
       "model": "Mistral",
