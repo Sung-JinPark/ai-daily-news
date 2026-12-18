@@ -1,0 +1,2630 @@
+[
+  {
+    "id": "98f7f9a668afff27",
+    "cluster_id": "k013321",
+    "title_original": "Feature-Based Transfer Learning via Dependence-Adjusted False Negative Control",
+    "url": "https://arxiv.org/abs/2612.29006v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T15:58:46+00:00",
+    "fetched_at": "2026-12-18T15:48:52.477963+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "고차원 선형회귀에서 소스 도메인의 요약 통계량만으로 타깃 도메인 예측을 개선하는 특징 기반 전이학습 프레임워크를 제안합니다. 소스 정보로 false negative control(FNC)을 수행해 축소된 예측변수 집합을 만든 뒤, 이를 타깃에서 ridge 또는 ridgeless 회귀로 재적합합니다. 소스 통계량 간 임의의 공분산 의존성을 보정한 dependence-adjusted FNC를 도입해 약한 신호 복원력을 높이면서도 모델을 간결하게 유지합니다.",
+    "insights_ko": [
+      "데이터 원본 공유 없이 요약 통계량만으로 전이가 가능하다는 점은 개인정보나 기밀성 제약이 있는 의료·금융 등 분야에서 실용적 의미가 큽니다. 다만 이론은 선형 모형과 특정 조건에 기반하므로 비선형 딥러닝 모델로의 직접 확장은 별도 검증이 필요합니다.",
+      "차원 축소로 얻는 분산 감소 이득이 타깃 신호 누락 손실보다 클 조건을 추정기별로 명시했다는 점이 핵심 기여입니다. 소스와 타깃의 신호 중첩이 클수록 효과가 커진다는 결과는 전이 대상 선정 기준을 세우는 데 활용될 수 있습니다.",
+      "공분산 의존성을 반영한 보정이 상관된 예측변수 환경에서 성능을 개선한다는 시뮬레이션 결과는 흥미롭지만, 실제 데이터셋에서의 검증 여부는 본문 요약만으로는 확인되지 않아 추가 실험 결과를 지켜볼 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Dependence-adjusted feature transfer for high-dimensional regression using source summary statistics",
+    "tags": [
+      "벤치마크",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "368d2d90054fc918",
+    "cluster_id": "k013342",
+    "title_original": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22392-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-17T18:31:34+00:00",
+    "fetched_at": "2026-12-18T15:48:52.478287+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "GS Caltex는 Amazon SageMaker AI 위에서 정제·석유화학 공정의 제품 품질과 수율을 예측하는 ML 모델을 운영하며, 모델이 늘어나면서 증가한 MLOps 운영 부담을 줄이고자 GS Neotek과 함께 표준 템플릿, 단일 Jenkins 파이프라인, Claude Code 기반 에이전트를 도입했습니다. 반복 코드 작업과 배포는 템플릿과 파이프라인으로 처리하고, 프로젝트별로 다른 판단은 GitLab 이슈 보드와 에이전트가 맡으며, 프로덕션 배포 같은 되돌리기 어려운 결정은 사람이 승인합니다. 에이전트가 AWS 리소스를 조회하는 MCP 서버는 읽기 도구만 제공하도록 제한했습니다. 측정 결과 11개 프로젝트에서 신규 모델의 파이프라인 온보딩 시간이 1주일에서 중앙값 4.3시간으로 줄었고, 에이전트가 등록한 이슈는 중앙값 약 7분 만에 해결되었습니다.",
+    "insights_ko": [
+      "모델 수가 늘어날수록 운영 부담이 선형적으로 커지는 문제를 '프로젝트 수만큼 흩어진 작업'으로 진단하고, 공통 부분은 템플릿으로 묶고 예외만 이슈 보드로 모은 구조는 MLOps 확장성의 실용적 모델로 볼 만합니다.",
+      "에이전트의 권한 경계를 프롬프트 문구가 아니라 도구 구성과 권한 설정(읽기 전용 MCP, 훅, 사람의 확인)으로 강제한 점은, 자율성을 넓히면서도 프로덕션 리스크를 통제하려는 기업 AI 에이전트 도입의 현실적 패턴을 보여줍니다. 다만 측정 수치가 git 이력 기반 중앙값이라 표본과 편향에 대한 추가 검증은 필요합니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "GS Caltex cuts ML onboarding from a week to 4.3 hours",
+    "tags": [
+      "에이전트",
+      "MCP",
+      "GPT-4",
+      "Claude",
+      "Anthropic"
+    ]
+  },
+  {
+    "id": "8c5a9d800709668e",
+    "cluster_id": "k013298",
+    "title_original": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
+    "url": "https://arxiv.org/abs/2612.29435v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:19+00:00",
+    "fetched_at": "2026-12-18T15:48:52.478476+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "arXiv에 게재된 연구로, 시각 토큰 내부의 비트 간 의존성을 Walsh 진폭으로 모델링하는 WalshDeg2를 제안합니다. 학습된 독립 곱 분포를 2차 Walsh 진폭 제곱과 양의 꼬리 항으로 재가중해 비트를 공동 모델링하며, 네트워크 한 번의 순전파로 정확한 우도 계산과 O(Mk²) 샘플링을 지원합니다. 동결된 BitDance-B·H 모델에서 게이팅된 8채널 헤드는 RTX 4090 기준 공식 20단계 디퓨전보다 약 4배 빠르게 단일 이미지를 생성하며, ImageNet-1k FID는 약 1포인트만 손해를 봅니다.",
+    "insights_ko": [
+      "비트 독립 가정이 실제 시각 토큰의 공통 패턴 확률을 과소추정한다는 문제를 정면으로 다루며, 독립 비트에서 비트 자기회귀 모델로 가는 NLL 개선분의 약 74%를 4채널로 회수한 점이 주목할 만합니다. 같은 파라미터 수의 베르누이 혼합 모델(28%)보다 훨씬 효율적입니다.",
+      "디퓨전 대비 약 4배 생성 속도 향상을 FID 1포인트 손실로 얻는다는 결과는, 이산 토큰 기반 이미지 생성기에서 추론 비용을 낮추려는 흐름에 실용적 대안이 될 수 있음을 시사합니다. 다만 Imagenette 등 제한된 컨텍스트와 동결 모델 기준 결과이므로 대규모 확장성은 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Walsh amplitudes model visual token bit dependencies for faster image generation",
+    "tags": [
+      "이미지생성",
+      "추론",
+      "사전학습",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "fb5dccb09bc4c3fd",
+    "cluster_id": "k013358",
+    "title_original": "AI Insiders Want to Audit Frontier Labs Using—You Guessed It—More AI",
+    "url": "https://www.wired.com/story/automated-auditing-research-ai-agents-hall-monitors/",
+    "image_url": "https://media.wired.com/photos/6b2438e3a270127231ddec84/191:100/w_1280,c_limit/Audit-Frontier-Labs-Business.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-17T18:16:09+00:00",
+    "fetched_at": "2026-12-18T15:48:52.478687+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "MIT 등 학계 연구자들과 AI 리스크 비영리단체 전문가들이 OpenAI·Anthropic 직원들과 함께 '자동화 감사(Automated Auditing)' 체계를 제안했습니다. 신뢰할 수 있는 AI 에이전트를 기업 내부에 배치해 인간 감사관과 함께 모델 개발을 추적하고, 기밀 데이터는 보호하면서 정책 준수 여부를 외부에 검증해주는 구조입니다. 다만 감사 에이전트 자체의 신뢰성 검증과 모델 사고 과정(chain of thought)의 해석 가능성 유지가 선결 과제로 남아 있습니다.",
+    "insights_ko": [
+      "프론티어 랩의 R&D가 자동화되면서 외부 인간 감사의 한계가 커지고 있다는 문제의식이 명확합니다. 감사 자체를 AI로 자동화하려는 시도는 '감시도 AI로' 구조가 되어, 감사관의 신뢰성 문제가 새로운 핵심 쟁점으로 떠오릅니다.",
+      "기밀 보호와 외부 검증을 동시에 달성하려는 설계(암호학적 검증, 전용 칩, 특정 주장만 확인)는 미·중 간 AI 약속 검증 같은 지정학적 적용 가능성을 열어주지만, 실제 구현 사례는 아직 없어 관전이 필요합니다.",
+      "'이번 겨울이 마지막 기회'라는 경고는, 사고 과정의 가독성을 규제로 요구하려면 지금 정책 논의가 필요하다는 뜻으로 읽힙니다. 정책 담당자와 감사 인프라 기업에게 시의성이 높은 신호입니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Top researchers propose AI agents to audit frontier AI labs",
+    "tags": [
+      "OpenAI",
+      "Anthropic",
+      "안전성",
+      "해석성",
+      "규제"
+    ]
+  },
+  {
+    "id": "d8c95f32a4ac1791",
+    "cluster_id": "k013278",
+    "title_original": "Celebrate the holidays with this nanoscale Christmas tree",
+    "url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/nanotree-1152x648-1797519408.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T20:51:14+00:00",
+    "fetched_at": "2026-12-18T15:48:52.478894+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "포르투갈 국제 이베리아 나노기술 연구소(INL)의 물리학자들이 39개의 탄소 원자로 이루어진 단일 분자를 크리스마스 트리 모양으로 합성했습니다. 이들은 이 구조를 'Christmascene'이라 이름 붙이고, 분자의 양자 상태를 시뮬레이션해 크리스마스 조명처럼 색을 입힌 홀리데이 영상도 만들었습니다. 독일 드레스덴 공대, 막스 플랑크 미세구조물리연구소, 스위스 Empa 공동 연구진이 전구체를 금속 나노 표면에 올린 뒤 초고진공에서 가열해 분자를 완성했습니다.",
+    "insights_ko": [
+      "나노그래핀 계열 분자를 원하는 기하 구조로 설계하고 실제로 합성할 수 있음을 보여준 사례로, 탄소 기반 분자 소재의 설계 자유도가 높아졌음을 시사합니다.",
+      "연구진이 주로 다루는 자성 나노그래핀은 차세대 양자 기술의 후보 소재이며, 이번 작업은 이런 분자를 설계·합성·양자 상태 예측까지 하나의 흐름으로 연결한 점에서 의미가 있습니다. 다만 본 기사는 홍보성 성격이 강해 실용적 응용 수준의 성능 수치는 확인되지 않습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Physicists build a Christmas tree from a single 39-carbon molecule"
+  },
+  {
+    "id": "5ff75c9920277e80",
+    "cluster_id": "k013327",
+    "title_original": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+    "url": "https://arxiv.org/abs/2612.29367v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:44:06+00:00",
+    "fetched_at": "2026-12-18T15:48:52.479093+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "DangerWorld는 시각적 주행 이력, 자아 차량 메타 행동, 원하는 안전 라벨을 조건으로 안전한 미래와 위험한 미래를 모두 생성할 수 있는 제어 가능한 안전 중요 월드 모델입니다. 기존 월드 모델은 주로 안전한 주행 클립으로 학습되어 위험 상황에서도 안전한 롤아웃을 생성하는 편향이 있는데, 이를 해결하기 위해 소량의 실제 위험 영상으로 사전학습 모델을 적응시켜 위험 연속 영상을 합성하고 실제 안전 영상과 결합해 학습 데이터를 확장했습니다. 생성된 위험 영상으로 개루프 안전 벤치마크를 구축하고, 자아 차량의 복구 궤적을 포함한 학습셋으로 기존 주행 정책을 미세조정하여 개루프·폐루프 평가 모두에서 안전성을 크게 높였으며 위험 주행 행동을 약 80% 줄였습니다.",
+    "insights_ko": [
+      "실제 사고 데이터는 희소하고 수집 비용이 높다는 자율주행의 근본 제약을, 월드 모델로 위험 시나리오를 합성해 우회하는 접근으로 주목할 만합니다. 특히 '안전한 과거에서 위험한 미래를 생성'하는 조건부 설계는 롱테일 안전 데이터 확보 전략으로 확장성이 있습니다.",
+      "위험 시나리오 생성기가 동시에 정책 평가 벤치마크와 복구 궤적 기반 미세조정 데이터의 원천이 된다는 점에서, 시뮬레이션이 '평가-학습-개선' 루프 전체를 떠받치는 구조를 보여줍니다. 다만 합성 영상의 물리적 현실성과 실차 전이 성능은 후속 검증이 필요한 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "DangerWorld generates controllable unsafe driving futures to train safer policies",
+    "tags": [
+      "자율주행",
+      "벤치마크",
+      "안전성",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "334bf1c3ba670ba3",
+    "cluster_id": "k013304",
+    "title_original": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
+    "url": "https://arxiv.org/abs/2612.29410v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:55:38+00:00",
+    "fetched_at": "2026-12-18T15:48:52.479302+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "LLM 기반 질의응답 시스템이 생성한 주장이 인용 근거에 실제로 뒷받침되는지(faithfulness, attribution quality)를 평가하는 문제를 다룬 arXiv 논문입니다. 저자들은 기존 NLI 모델이 가진 단방향 함의(entailment) 한계를 지적하고, 양방향(bidirectional) 교차 인코더 스코어링을 도입한 경량 평가 모델을 제안합니다. 이 방식은 SOTA LLM 기반 평가 방법과 경쟁력을 보이면서도 NLI와 단어 중복 기반 접근의 약점을 피합니다.",
+    "insights_ko": [
+      "LLM 답변의 근거 검증을 위해 대형 모델 판정기에 의존하던 흐름에 대해, 양방향 추론만으로도 LLM 평가자와 비슷한 수준을 낼 수 있다는 점에서 비용과 지연을 줄이는 실용적 대안으로 주목할 만합니다.",
+      "어휘 거리와 실제 근거 귀속 사이의 간극을 개념적으로 설명하려 했다는 점이 핵심입니다. RAG 파이프라인의 인용 검증, 사실성 가드레일 구축에 직접 적용 가능한 아키텍처 설계 힌트를 줍니다.",
+      "초록 기준으로는 벤치마크 수치나 구체적 모델 크기가 확인되지 않아, 실제 성능과 OOD 일반화 여부는 본문 실험 결과를 직접 확인해야 판단할 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Bidirectional cross-encoders could replace costly LLM judges for faithfulness",
+    "tags": [
+      "RAG",
+      "벤치마크",
+      "정렬",
+      "해석성"
+    ]
+  },
+  {
+    "id": "2bdf5de507332f68",
+    "cluster_id": "k013322",
+    "title_original": "UX-JEPA: Dense Features and World Modeling for Variable-Rate User Web Sessions",
+    "url": "https://arxiv.org/abs/2612.28897v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T15:15:53+00:00",
+    "fetched_at": "2026-12-18T15:48:52.479511+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "UX-JEPA는 웹 세션 녹화와 웹페이지 스냅샷으로 학습한 자기지도 시각 인코더로, 콘텐츠가 희박하고 변화가 비주기적인 웹 인터페이스에 맞춰 조밀한 시공간 특징을 학습합니다. 평탄한 배경이 학습 용량을 지배하는 문제를 Dense Prototype-Predictive Loss로 완화하고, 가변 프레임레이트를 연속 시공간 RoPE로 처리하며, 64x64 타일 기반의 얕은 스트라이드 합성곱 토크나이저와 패치 정렬 텍스트 임베딩 지도학습을 결합했습니다. 동일 토큰 수 기준 24개 동결 백본 웹 벤치마크에서 V-JEPA 2.1, SigLIP 2, DINOv3 등을 평균적으로 앞섰고, 고정된 표현 위에 행동 조건부 예측기를 학습해 웹 상호작용의 잠재 세계 모델도 제시했습니다.",
+    "insights_ko": [
+      "자연 이미지·영상용 인코더가 웹 UI에서 약한 이유를 '의미 정보의 희소성과 행동 주도의 비주기적 변화'로 짚고, 손실 함수·위치 인코딩·토크나이저를 모두 웹 도메인에 맞춰 재설계한 점이 핵심입니다. 범용 비전 백본을 그대로 쓰는 접근의 한계를 보여주는 사례입니다.",
+      "다중모달 LLM이 긴 사용자 세션을 이해하려면 프레임을 나열하는 것보다 압축된 행동 인지 표현이 필요하다는 방향성을 보여줍니다. 브라우저 사용 에이전트와 UX 분석 도구 개발에 직접 활용 가능한 기반 기술로 볼 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "UX-JEPA learns dense web session features for UX reasoning agents",
+    "tags": [
+      "멀티모달",
+      "에이전트",
+      "벤치마크",
+      "해석성"
+    ]
+  },
+  {
+    "id": "7dbe0a9584514bd0",
+    "cluster_id": "k013295",
+    "title_original": "Feed-forward Novel View Synthesis using Latent Representations for In-the-Wild Images",
+    "url": "https://arxiv.org/abs/2612.29443v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:51+00:00",
+    "fetched_at": "2026-12-18T15:48:52.479701+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Wild-NVS 데이터셋과 벤치마크는 인터넷 사진 컬렉션에서 큐레이션되었으며, 양방향 공가시성(covisibility), 타깃 커버리지, 시점 다양성을 기준으로 소스·타깃 뷰 세트를 구성합니다. 이를 바탕으로 제안된 Wild-NVS 모델은 잠재 표현으로부터 타깃 뷰를 피드포워드 방식으로 합성하며, 병목 구조의 외관 조건화와 일시적 가림(transient) 예측 헤드를 결합해 디코딩 전에 소스 특징을 억제합니다. PhotoTourism 및 Wild-NVS 실험에서 기존 결정론적 피드포워드 방법 대비 외관 모델링과 일시적 아티팩트 감소에서 일관된 개선을 보였습니다.",
+    "insights_ko": [
+      "기존 피드포워드 NVS 연구는 학습·평가 설정이 제각각이라 비교가 어려웠는데, 장면 단위 분할과 고정 평가 프로토콜을 제공한 점이 재현 가능한 벤치마크로서 의미가 큽니다.",
+      "일시적 가림 예측 헤드로 소스 특징을 미리 억제하는 설계는 비정형 사진 컬렉션의 조명 변화·사람·차량 같은 노이즈를 다루는 실용적 접근으로, 관광지 3D 재구성이나 디지털 트윈 구축 파이프라인에 응용 가능성이 있습니다.",
+      "다만 결정론적 방법과의 비교 중심이라 확률적 생성 모델 대비 성능 위치는 불분명하며, 데이터·모델 공개 여부가 실제 후속 연구 확산의 관건이 될 것입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Feed-forward novel view synthesis from in-the-wild photos with transient suppression",
+    "tags": [
+      "멀티모달",
+      "벤치마크",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "6336f4b7be6d8b1f",
+    "cluster_id": "k013364",
+    "title_original": "Mercor acknowledges customers paused projects after security incident",
+    "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/mercor.jpg?resize=1200,800",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T20:58:38+00:00",
+    "fetched_at": "2026-12-18T15:48:52.479894+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AI 데이터 라벨링 스타트업 Mercor가 보안 사고로 인해 일부 고객이 프로젝트를 일시 중단했음을 공개적으로 인정했습니다. CEO Brendan Foody는 사고가 인프라의 '제한된 부분'에 영향을 미쳤고 24시간 내 봉쇄됐다고 밝혔으며, 보안 검토가 끝나는 대로 대부분의 프로젝트를 이번 주 중 재개할 예정이라고 말했습니다. 앞서 Google과 Anthropic이 작업을 중단한 것으로 보도됐으며, Mercor는 중국 매출 판매 중단 계획도 유지하고 있습니다.",
+    "insights_ko": [
+      "AI 학습 데이터 공급망의 보안 리스크가 실제 프론티어 랩들의 작업 중단으로 이어졌다는 점에서, 데이터 벤더의 보안 역량이 계약 조건의 핵심 변수로 부상했음을 보여줍니다.",
+      "중국 관련 의혹을 제기한 익명 계정이 허위 주장을 철회했지만 Mercor가 중국 판매 중단을 유지한 것은, 미·중 기술 규제 환경 속에서 데이터 벤더가 국가안보 관점의 사업 재편을 가속하고 있음을 시사합니다. 보안 인증 체계 구축 계획과 맞물려 이 분야의 규제 표준화 흐름도 함께 주목할 만합니다."
+    ],
+    "category": "business",
+    "importance_score": 4,
+    "subtitle_en": "Mercor says security incident paused some customer projects temporarily",
+    "tags": [
+      "OpenAI",
+      "Anthropic",
+      "보안",
+      "규제",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "9a9184967064f657",
+    "cluster_id": "k013341",
+    "title_original": "Build and refine dashboards through conversation in AWS Quick",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-22443-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-17T21:02:54+00:00",
+    "fetched_at": "2026-12-18T15:48:52.480084+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AWS Quick이 2026년 5월 자연어 프롬프트로 다중 시트 분석을 자동 생성하는 기능을 추가했고, AWS Quick Sight는 같은 대화창에서 시각화·필터·파라미터·계산 필드 수정과 시트 추가까지 지원합니다. 글은 카테고리 매니저의 주간 리뷰 사례로, 프롬프트 입력부터 계획 검토, 시각화 변경, 계산 필드(Gross Margin Pct) 추가까지의 흐름을 단계별로 보여줍니다. 생성 전 계획을 보여주고 모호한 요청에는 되묻는 방식으로 작동한다고 설명합니다.",
+    "insights_ko": [
+      "BI 작성자에게 반복되던 후속 수정 요청을 대화형 인터페이스가 흡수함으로써, 비즈니스 담당자가 분석을 즉시 조정하고 BI 작성자는 신규 대시보드 구축에 집중할 수 있는 업무 구조 변화를 시사합니다.",
+      "생성된 계산 필드가 시각화에 자동 반영되지 않고, 0 매출일 때 빈 값을 반환하는 등 작성자가 검토해야 할 가정이 숨어 있어 AI 생성 분석의 신뢰성 검증 책임이 여전히 사람에게 남는다는 점이 핵심 관전 포인트입니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "AWS Quick adds conversational dashboard building and refinement",
+    "tags": [
+      "에이전트",
+      "코딩",
+      "GPT-5"
+    ]
+  },
+  {
+    "id": "f0b84d89943bbba9",
+    "cluster_id": "k013303",
+    "title_original": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+    "url": "https://arxiv.org/abs/2612.29415v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:56:48+00:00",
+    "fetched_at": "2026-12-18T15:48:52.480307+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "풀듀플렉스 음성 대화 모델은 양측 오디오 프레임마다 KV 캐시를 추가하므로, 발화가 없는 침묵 구간에서도 세션 시간에 비례해 메모리가 늘어납니다. 연구진은 MiniCPM-o 4.5와 Raon-SpeechChat에서 캐시가 무엇을 담는지 분석해, 토큰의 중요도가 최신성·누적 어텐션뿐 아니라 내용과 화자(사용자/에이전트) 여부에 좌우됨을 밝혔습니다. 이를 바탕으로 고정 캐시 예산 아래 백본과 함께 학습되는 경량 L0-Gate 'DuplexKV'와, LLM 심판의 판정으로 게이트를 튜닝하는 'JET'을 제안했습니다. Full-Duplex-Bench의 사용자 끼어들기 과제에서 작은 예산에서도 기존 축출 정책 대비 가장 높은 심판 점수를 기록했습니다.",
+    "insights_ko": [
+      "기존 next-token loss는 정답 토큰을 개별적으로 채점해, 캐시 축출 후 모델이 턴을 잡고도 내용을 잃은 응답을 제대로 포착하지 못한다는 점을 드러냈습니다. 평가 지표 자체를 생성 응답 단위로 바꿔야 한다는 문제 제기로 읽힙니다.",
+      "음성 에이전트의 장시간 세션 비용이 발화량이 아니라 경과 시간에 묶인다는 구조적 통찰은, 온디바이스나 콜센터형 상시 대화 서비스의 메모리 설계와 비용 모델에 직접적인 함의를 줍니다.",
+      "대화가 길어질수록 DuplexKV의 우위가 커진다는 결과는 장기 세션 음성 AI에서 KV 캐시 관리가 차별화 요소가 될 수 있음을 시사합니다. 후속으로 LLM 심판 기반 튜닝이 다른 멀티모달 실시간 모델로 일반화되는지가 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "DuplexKV learns which speech cache tokens to evict under fixed memory",
+    "tags": [
+      "음성",
+      "추론",
+      "멀티모달",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "0cdb6ac63772f77f",
+    "cluster_id": "k013371",
+    "title_original": "Claude will now let you trigger tasks and write emails by voice",
+    "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T18:00:08+00:00",
+    "fetched_at": "2026-12-18T15:48:52.480474+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Anthropic이 Claude 앱의 음성 모드를 대폭 강화했습니다. 이제 사용자는 음성으로 프레젠테이션 제작, 문서 작성, 스프레드시트 업데이트 같은 작업을 지시할 수 있으며, Claude가 작업하는 동안에도 대화를 이어갈 수 있습니다. 여기에 받아쓰기 기능과 답장 초안을 음성 명령으로 작성하는 Quick Write가 추가되었고, 음성 번역은 60개 언어를 지원합니다.",
+    "insights_ko": [
+      "음성 모드가 단순 대화 상대에서 실제 업무를 실행하는 에이전트 인터페이스로 바뀌고 있음을 보여줍니다. 음성으로 문서·슬라이드·시트를 다루게 되면서 Claude를 업무 도구의 상위 진입점으로 쓰려는 전략이 분명해졌습니다.",
+      "받아쓰기 시장(Wispr Flow, Granola 등)과 직접 겹치는 기능을 기본 앱에 포함시킨 점은 서드파티 음성 입력 도구에 대한 압박으로 읽힙니다. 화면 캡처 없이 권한 기반으로 텍스트만 참조하고 음성을 저장하지 않는다고 밝힌 프라이버시 설계는 기업 도입 장벽을 낮추려는 의도로 보입니다.",
+      "연말 음성 기능 경쟁(OpenAI, Google, Meta 등)이 본격화된 가운데, 음성 기반 작업 실행이 다음 주요 경쟁 축이 될 가능성이 큽니다."
+    ],
+    "category": "product",
+    "importance_score": 4,
+    "subtitle_en": "Claude now runs tasks and drafts emails from voice commands",
+    "tags": [
+      "Claude",
+      "Anthropic",
+      "음성",
+      "에이전트",
+      "멀티모달"
+    ]
+  },
+  {
+    "id": "4dad7370ec7d882a",
+    "cluster_id": "k013306",
+    "title_original": "Entropy-Weighted Window Coverage for Auditing Language Model Watermarks",
+    "url": "https://arxiv.org/abs/2612.29372v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:47:03+00:00",
+    "fetched_at": "2026-12-18T15:48:52.480658+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "슬라이딩 윈도우 기반 언어모델 워터마크를 블랙박스 환경에서 회피하는 단어 치환 공격을 개선한 연구입니다. 제안된 CWEC는 소형 cross-family 프록시 모델로 엔트로피와 surprisal을 추정하고, 윈도우 엔트로피를 최대화하는 단어를 greedy하게 골라 infilling 모델로 치환합니다. textGrain 워터마크 450개 지문에서 20% 단어 교체만으로 α=0.01 기준 75.1%의 지문이 탐지를 피했으며, 랜덤·surprisal 기반·비가중 윈도우 커버리지 방식보다 높은 회피율을 보였습니다.",
+    "insights_ko": [
+      "워터마크 강건성 평가가 단순 토큰 surprisal이 아니라 엔트로피 가중 윈도우 커버리지로 옮겨가고 있어, 엔트로피 보정형 워터마크(textGrain 등)의 실제 강건성은 이전 보고보다 낮을 수 있음을 시사합니다. 감사(auditing) 관점에서 탐지기 설계 재검토가 필요해졌습니다.",
+      "블랙박스 조건(생성기·토크나이저·키·탐지기 질의 없음)에서도 교차 계열 프록시만으로 유효한 공격이 가능하다는 점은, 워터마크를 방어 수단으로 쓰는 서비스에 대한 실용적 위협 모델을 넓힙니다. 의미 보존과 perplexity 간 트레이드오프도 함께 고려해야 합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Entropy-weighted window coverage evades textGrain watermark detection in black-box audits",
+    "tags": [
+      "벤치마크",
+      "정렬",
+      "안전성"
+    ]
+  },
+  {
+    "id": "9a6dc887d1aac7e9",
+    "cluster_id": "k013305",
+    "title_original": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+    "url": "https://arxiv.org/abs/2612.29399v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:52:22+00:00",
+    "fetched_at": "2026-12-18T15:48:52.480812+00:00",
+    "cluster_size": 3,
+    "also_covered_by": [],
+    "summary_ko": "CRISP는 intervention 기반 chain-of-thought 충실도(faithfulness) 측정의 타당성 기준을 제시하는 연구입니다. 의미를 보존하는 control 체인과 의미를 바꾸는 perturbation을 길이·문체를 맞춰 생성하고, 두 가지 검증(replay validity: 원본 체인 재현 시 답이 재현되는지, intervention validity: 섭동이 평가자의 답 복원을 낮추는지)을 적용합니다. 15개 모델·9개 벤치마크 실험에서 135쌍 중 30쌍이 replay 검증에, 26쌍이 intervention 검증에 실패했으며, 4,096 토큰 예산으로 재디코딩하자 실패했던 22쌍이 모두 통과해 답변 토큰 예산이 부족했던 것으로 드러났습니다.",
+    "insights_ko": [
+      "기존 intervention 기반 CoT 충실도 지표는 해석 가능성 가정을 검증 없이 사용해 왔으며, 이 연구는 그 전제 자체가 깨질 수 있음을 실증해 해당 수치들의 신뢰도를 재점검할 필요성을 제기합니다.",
+      "검증 실패가 모델 불충실성이 아니라 생성 예산 부족 같은 측정 아티팩트에서 기인할 수 있음을 보여, 충실도 벤치마크 설계 시 토큰 예산과 평가자 복원율을 사전 점검하는 절차가 표준이 될 가능성이 큽니다. 답변 문장 제거 시 임상 추정치가 45% 줄어든 결과는 답변 진술이 지표를 크게 좌우한다는 관전 포인트를 남깁니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "CRISP sets validity criteria for measuring chain-of-thought faithfulness via intervention",
+    "tags": [
+      "추론",
+      "벤치마크",
+      "안전성",
+      "해석성"
+    ]
+  },
+  {
+    "id": "2e5a1f26970d9193",
+    "cluster_id": "k013339",
+    "title_original": "EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration",
+    "url": "https://arxiv.org/abs/2612.29397v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-17T18:52:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.481004+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "EVidRL은 장편 비디오 강화학습(RL)에서 GRPO 계열 알고리즘이 같은 시각 프롬프트를 공유하는 여러 궤적을 반복 생성·최적화하며 생기는 계산 중복을 줄이는 실행 프레임워크입니다. 분산 공유 프리픽스 학습, 롤아웃과 학습 엔진 사이의 시각 특징 재사용, 프롬프트 친화성 라우팅의 세 기법을 결합했습니다. 305B 규모 DeepSeek-V4-Flash-Vision 모델에서 두 가지 실험 설정 모두 verl 0.9.1 베이스라인 대비 엔드투엔드 2.94배, 2.90배 가속을 보고했습니다.",
+    "insights_ko": [
+      "장편 비디오 VLM의 RL 학습 비용 병목이 모델 연산이 아니라 같은 입력을 여러 번 처리하는 중복 실행에 있음을 짚었다는 점이 새롭습니다. 학습 알고리즘을 바꾸지 않고 실행 레이어 최적화로 거의 3배 가까운 속도를 얻었다는 점이 실무적 의미가 큽니다.",
+      "롤아웃, 학습, 추론 복제본 간 시각 특징과 KV 캐시를 공유하는 설계는 학습 프레임워크 설계에서 엔진 경계를 넘는 캐시 오케스트레이션이 다음 경쟁 포인트가 될 수 있음을 시사합니다. 다만 결과는 저자 보고 수치이며 독립 재현과 베이스라인 공정성 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "EVidRL speeds up long-video RL nearly threefold by reusing computation",
+    "tags": [
+      "멀티모달",
+      "강화학습",
+      "추론",
+      "오픈소스",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "daecdb2cff8034d3",
+    "cluster_id": "k013279",
+    "title_original": "Apple and Micron announce $8.5 billion deal for American-made memory",
+    "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Micron_RAM_Facility_Manassas_Virginia-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T19:51:27+00:00",
+    "fetched_at": "2026-12-18T15:48:52.481192+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Apple과 Micron이 기존 파트너십을 확장해 미국 내에서 생산한 LPDDR5X 메모리를 Apple의 셀룰러 모뎀에 공급하기로 합의했으며, 생산은 2028년 시작될 예정입니다. Micron은 버지니아주 Manassas 생산시설 확장에 10억 달러 이상을 투입하고, 양사는 총 85억 달러 규모의 '직접 재무 약정'을 밝혔으나 세부 내역은 공개하지 않았습니다.",
+    "insights_ko": [
+      "미국산 메모리를 애플 공급망에 직접 연결한 사례로, 미국 내 반도체 제조 역량 확보를 위한 CHIPS Act 등 정책 자금과 민간 구매 약정이 결합된 모델이 실제 작동할 수 있음을 보여줍니다. 다만 85억 달러 중 실제 구매 약정과 투자 비중이 어떻게 나뉘는지 불투명해 수치 해석에 주의가 필요합니다.",
+      "Apple이 모뎀용 메모리까지 국내 조달을 확대하는 것은 공급망 지정학 리스크 분산 움직임으로 해석되며, 메모리 수요가 공급을 계속 초과하는 상황에서 장기 구매 계약이 생산 투자의 리스크를 흡수하는 구조가 자리잡고 있음을 시사합니다."
+    ],
+    "category": "business",
+    "importance_score": 4,
+    "subtitle_en": "Apple and Micron expand US memory partnership with 8.5 billion dollar commitment",
+    "tags": [
+      "Apple",
+      "HBM",
+      "데이터센터",
+      "제조",
+      "규제"
+    ]
+  },
+  {
+    "id": "77bfa96f58260a9b",
+    "cluster_id": "k013345",
+    "title_original": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-17T16:02:12+00:00",
+    "fetched_at": "2026-12-18T15:48:52.481410+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AWS가 Amazon SageMaker AI optimizer를 공개했습니다. 이는 ML 엔지니어와 데이터 사이언티스트가 과제와 품질 기준을 설명하면 AI 에이전트가 평가 지표 설정, Amazon Bedrock·SageMaker JumpStart 기성 모델 베이스라인 테스트, 프롬프트 최적화 및 파인튜닝 실험, 리더보드 기반 모델 선정, 관리형 엔드포인트 배포까지 계획을 세우고 실행하는 에이전트 기반 도구입니다. 리소스 생성이나 비용이 발생하는 단계마다 사용자가 승인하는 구조이며, SageMaker Studio, Python SDK, 코딩 에이전트용 Agent Skills로 이용할 수 있습니다. 본문은 Banking77 데이터셋(77개 의도 분류)을 활용한 고객 문의 라우팅 사례로 워크플로를 시연합니다.",
+    "insights_ko": [
+      "기성 모델로 먼저 베이스라인을 측정하고 기준을 충족하면 파인튜닝을 건너뛰도록 설계된 점이 핵심입니다. 불필요한 학습 비용과 시간을 줄이면서 평가 체계 구축 자체를 표준화하려는 접근으로 읽힙니다.",
+      "평가 지표 제안, 합성 데이터 생성, 리더보드 관리까지 에이전트가 묶어 주면서 전문 지식이 부족한 팀도 LLM 커스터마이징 파이프라인을 운영할 수 있게 됩니다. 다만 에이전트 제안의 품질과 평가 기준의 적절성은 여전히 사람의 검토에 의존하므로, 도입 시 검증 절차를 함께 설계해야 합니다.",
+      "클라우드 벤더가 모델 선택부터 호스팅·모니터링까지 한 플랫폼에서 닫힌 루프를 제공하는 흐름의 연장선으로, 기업 입장에서는 모델 운영 전 과정의 락인 여부를 함께 고려할 필요가 있습니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "AWS unveils agent-guided SageMaker optimizer for custom model tuning",
+    "tags": [
+      "Claude",
+      "오픈소스",
+      "파인튜닝",
+      "에이전트",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "993d4c4eddd38aba",
+    "cluster_id": "k013292",
+    "title_original": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+    "url": "https://arxiv.org/abs/2612.29444v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:57+00:00",
+    "fetched_at": "2026-12-18T15:48:52.481649+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "DARC(Defect-Adaptive Reanchoring Controller)는 비디오 월드 모델의 샘플링 과정에서 비싼 신경망 평가를 줄이는 학습 없는(training-free) 캐싱 기법입니다. 새로 수행한 평가 결과를 한 번은 이후 출력을 예측하는 앵커로, 한 번은 예측 오차를 보정하는 피드백으로 활용하며, 누적 오차가 커지면 재앵커링합니다. Jetson AGX Thor 같은 엣지 기기에서 end-to-end 2.4~3.0배 속도 향상과 59~70% 에너지 절감을 보이면서도 기준 모델에 가까운 품질을 유지했습니다.",
+    "insights_ko": [
+      "기존 캐싱은 건너뛴 단계의 근사 오차를 관측할 수 없어 궤적이 어긋나는 문제가 있었는데, DARC는 새 평가 결과를 예측 보정에 재사용해 이 관측 불가능성을 줄입니다. 재사용 오차와의 상관(Spearman 0.95)이 기존 방법(최대 0.50)보다 크게 높다는 점이 핵심 근거입니다.",
+      "모델 구조나 스케줄, 솔버를 바꾸지 않는 학습 없는 방식이라 기존 월드 모델에 덧붙여 적용하기 쉽고, 엣지 배포 비용을 낮춰 로보틱스·자율주행 등 실시간 시뮬레이션 응용의 현실성을 높일 수 있습니다. 다만 결과는 arXiv 프리프린트 단계의 자체 벤치마크 수치이므로 독립 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Training-free caching speeds video world models up to 3.8x on edge GPUs",
+    "tags": [
+      "멀티모달",
+      "추론",
+      "데이터센터",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "20d11f8747e4b6e4",
+    "cluster_id": "k013329",
+    "title_original": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+    "url": "https://arxiv.org/abs/2612.29342v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:34:37+00:00",
+    "fetched_at": "2026-12-18T15:48:52.481865+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "SwiftWAM은 사전학습된 대형 비디오·VLM 백본 없이, 동결된 경량 시각 특징 위에서 처음부터 학습한 잠재 플로우 매칭 기반 세계-행동 모델(WAM)입니다. 근거리는 조밀하게, 원거리는 희소하게 예측하는 롤링 멀티 호라이즌 구조를 사용하며, 근거리 계획만 언어 정보가 없는 역동역학 모델(IDM)에 전달합니다. RoboTwin 2.0에서 평균 78.7%를 기록해 동일 조건의 자체 학습 베이스라인과 일부 수십억 파라미터 사전학습 모델을 앞섰고, 0.63B 비동기 변형은 RTX 4090 한 장에서 15~30Hz 폐루프 제어를 수행했습니다.",
+    "insights_ko": [
+      "대형 사전학습 백본 없이도 0.85B 규모 모델이 12.4B Fast-WAM과 대등하거나 능가한다는 결과는, 고빈도 로봇 제어에서 모델 크기보다 잠재 표현 설계와 예측 구조가 더 중요할 수 있음을 시사합니다.",
+      "언어 정보를 차단한 IDM으로 계획만 넘기는 분리 구조와 전체 에피소드 메모리 지원은, 소비자용 GPU 수준의 지연 시간 제약 안에서 장기 과제와 숨은 단서(hidden-cue) 과제를 다룰 실용적 경로를 보여줍니다. 다만 평가는 시뮬레이션 벤치마크 중심이라 실제 로봇 환경으로의 일반화는 추가 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Compact from-scratch world-action model runs real-time manipulation on consumer GPU",
+    "tags": [
+      "에이전트",
+      "추론",
+      "벤치마크",
+      "멀티모달",
+      "로보틱스"
+    ]
+  },
+  {
+    "id": "ec0061ad39e8a476",
+    "cluster_id": "k013288",
+    "title_original": "Your GPU capacity problem may be a cache problem",
+    "url": "https://venturebeat.com/infrastructure/your-gpu-capacity-problem-may-be-a-cache-problem",
+    "image_url": null,
+    "source_id": "venturebeat",
+    "source_name": "VentureBeat",
+    "published": "2026-12-17T16:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482087+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "VentureBeat이 WEKA 후원 콘텐츠로 게재한 기사로, GPU 용량 부족 문제의 원인이 실제로는 캐시 계층에 있을 수 있다는 관점을 다룹니다. 본문 추출에 실패하여 RSS 요약 정보만 확인되었으며, 구체적인 수치나 사례는 원문을 직접 확인해야 합니다.",
+    "insights_ko": [
+      "GPU를 증설하기 전에 KV 캐시 재사용, 메모리 계층 구조 등 데이터 공급 측면의 병목을 먼저 점검해야 한다는 메시지로, 추론 인프라 비용 최적화 관점에서 참고할 만합니다.",
+      "스토리지 및 파일 시스템 벤더의 스폰서 콘텐츠인 만큼 제품 중심의 주장일 가능성이 있어, 독립적인 벤치마크나 측정 근거와 함께 검토하는 것이 바람직합니다."
+    ],
+    "category": "hardware",
+    "importance_score": 2,
+    "subtitle_en": "GPU shortages may stem from cache bottlenecks, not compute",
+    "tags": [
+      "GPU",
+      "추론",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "30d88c1b36b3c73c",
+    "cluster_id": "k013291",
+    "title_original": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+    "url": "https://arxiv.org/abs/2612.29447v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:58+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482267+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "JEPA(Joint-Embedding Predictive Architecture)에서 표현의 희소성을 직접 제어하는 Rectified LpJEPA의 한계를 개선한 S²-JEPA가 제안되었습니다. 극단적 희소성에서는 과도한 희소화가 그래디언트를 줄여 유용한 특징 형성을 막는 최적화 문제가 성능 저하의 주된 원인임을 밝히고, 손실 곡률로 희소화 속도를 조절하고 코드 밀도로 최적화 강도를 보정하는 자기 희소화 방식을 도입했습니다. 레이블이나 기준 실험 없이 학습 중 두 요소를 적응시키며, 약 96% 희소성에서 고정 희소 학습 대비 인코더 정확도를 최대 14.4점 높이고 CIFAR-100·STL-10에서는 밀집 모델을 넘어섰습니다.",
+    "insights_ko": [
+      "희소 표현의 성능 저하를 표현 능력의 한계가 아닌 최적화 비용 문제로 재정의한 점이 핵심입니다. 희소화 강도를 고정값이 아닌 학습 동역학에 따라 조절하면 같은 희소 코드에서도 큰 성능 차이가 난다는 것을 보여줍니다.",
+      "ImageNet-1K에서 95% 희소성 기준 10점 향상과 함께 검색 속도 11.4배, 인덱스 10배 축소, 저장 공간 12배 절감이 보고되어 대규모 임베딩 검색·온디바이스 배포 같은 실무 영역에서의 활용 가능성이 큽니다. 다만 학술 프리프린트 단계이므로 재현성과 다른 사전학습 규모에서의 일반화는 추가 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Self-sparsifying JEPA closes the accuracy gap at extreme sparsity",
+    "tags": [
+      "벤치마크",
+      "추론",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "5b22c12081187622",
+    "cluster_id": "k013314",
+    "title_original": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ASTRA_LIP_READ.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "source_id": "theverge_ai",
+    "source_name": "The Verge AI",
+    "published": "2026-12-17T18:53:08+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482378+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "The Verge는 GPT-6.3 Astra 출시 직후 소셜미디어에서 퍼진 '감시 도구' 시연 영상들을 검증했습니다. 립리딩, 비밀번호 추측, 펜 움직임으로 필기 읽기, 파쇄 문서 복원 등이 화제가 됐지만, 출처가 불분명하고 재현 결과는 엇갈렸습니다. 펜 움직임 기반 필기 판독만 고효율 설정에서 비교적 일관되게 작동했고, 나머지 기능은 대부분 과장되었거나 수동 작업이 상당히 개입된 것으로 나타났습니다.",
+    "insights_ko": [
+      "영상 속 놀라운 결과들이 실제 모델 능력보다 편집·사전 맥락·수작업에 크게 의존한다는 점에서, 시연 기반 능력 주장에 대한 독자의 검증 기준이 필요해졌습니다.",
+      "펜 움직임으로 필기 내용을 복원하는 능력이 재현됐다는 점은, 비접촉 사생활 침해가 범용 챗봇 접근성만으로 가능해질 수 있음을 시사해 프라이버시 규제 논의에 무게를 더합니다.",
+      "비밀번호 추측과 같은 기능은 모델이 거부 후 표현만 바꿔도 수행하는 경향을 보여, 안전장치 설계의 취약성이 향후 정책 쟁점으로 떠오를 가능성이 있습니다(추정)."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Viral GPT surveillance demos mostly fail under testing",
+    "tags": [
+      "GPT-5",
+      "OpenAI",
+      "멀티모달",
+      "안전성"
+    ]
+  },
+  {
+    "id": "63d8af9cb5af2e27",
+    "cluster_id": "k013367",
+    "title_original": "Small pipes could be a big business—if Autofac can automate it",
+    "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/CN9A0173.jpg?resize=1200,800",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T19:30:32+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482539+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Autofac은 항공, 화학 공장, 데이터센터 냉각 시스템 등에 쓰이는 금속 유체 배관(fluid line)을 자동화해 생산하는 스타트업으로, Root Ventures 주도로 450만 달러 시드 라운드를 마감하고 스텔스 모드를 벗어났습니다. 현재 배관 절단·벤딩·용접은 상당 부분 자동화되어 있지만, 시간의 약 80%를 차지하는 품질 검사(X-ray, 세정)는 기성 장비로 자동화가 어려워 회사는 이 공정을 중심으로 처음부터 공장을 설계하고 있습니다. 창업자 Blake Mouser는 SpaceX, Tesla, Blue Origin 출신이며, 내년 초 산업 인증 취득을 목표로 원자력 스타트업 Oklo 등 항공·국방·에너지 고객과 협의 중입니다.",
+    "insights_ko": [
+      "산업 하드웨어 투자 흐름이 로켓이나 원자로 같은 완제품에서 그 안의 부품 공급망으로 내려오고 있음을 보여줍니다. 파편화된 중간재 시장을 자동화로 공략하는 방식은 미국 내 재산업화 및 수직 통합 흐름과 맞물립니다.",
+      "LLM으로 소프트웨어 개발 비용이 낮아지면서 투자 관심이 소프트웨어에서 물리적 제조 영역으로 이동하고 있다는 Root Ventures의 주장이 이 사례에서 구체화됩니다. 다만 자동화의 병목이 기계 가공이 아니라 검사 공정이라는 점은, 제조 AI의 실제 가치가 비전 검사와 데이터 축적에 있을 수 있음을 시사합니다."
+    ],
+    "category": "business",
+    "importance_score": 3,
+    "subtitle_en": "Autofac automates fluid line manufacturing to fix a fragmented supply chain",
+    "tags": [
+      "제조",
+      "자금조달",
+      "데이터센터",
+      "로보틱스"
+    ]
+  },
+  {
+    "id": "32c530ba8f6cbc4b",
+    "cluster_id": "k013290",
+    "title_original": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+    "url": "https://arxiv.org/abs/2612.29448v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:58+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482701+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "RankGPO는 비디오 확산(flow-matching) 모델을 보상 모델에 맞춰 정렬하기 위한 새로운 그룹 단위 정책 최적화 기법입니다. 같은 프롬프트에서 생성된 샘플들의 상대적 순위를 직접 학습하며, 보상이 높은 샘플에 더 낮은 velocity 예측 오차를 부여하도록 보상 유도 순위 분포와 모델 유도 순위 분포 사이의 교차 엔트로피를 최소화합니다. 이 방식은 확률적 롤아웃이 필요 없어 결정론적 ODE 샘플러를 학습 내내 유지하며, 기존 ODE-to-SDE 변환 기반 GRPO 대비 훨씬 적은 GPU 시간으로 비디오 생성 벤치마크에서 in-domain·out-of-domain 모두 우수한 성능을 보고합니다.",
+    "insights_ko": [
+      "GRPO를 비디오 확산 모델로 확장할 때 생기던 ODE 결정론성과 정책 그래디언트의 확률성 충돌을 우회한 점이 핵심입니다. ODE-to-SDE 변환 없이 순위 기반 목적함수로 정렬하는 접근은 고속 샘플러를 그대로 살리면서 정렬 학습을 가능하게 합니다.",
+      "학습 비용(GPU-hours) 절감이 실질적 차별점이므로, 대규모 비디오 모델의 보상 정렬을 상용 규모로 돌리려는 팀에게 학습 파이프라인 설계 옵션이 넓어질 가능성이 있습니다. 다만 보고된 수치는 arXiv 초록 기준이며 실제 재현 결과는 추가 검증이 필요합니다.",
+      "리스트와이즈 랭킹 손실은 LLM 정렬에서도 쓰이는 흐름이므로, 이 방법이 확산 모델 전반(이미지·3D 등)으로 일반화되는지가 후속 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "RankGPO aligns video flow models faster using listwise ranking",
+    "tags": [
+      "멀티모달",
+      "강화학습",
+      "비디오생성",
+      "벤치마크",
+      "정렬"
+    ]
+  },
+  {
+    "id": "e297fc9192f6624c",
+    "cluster_id": "k013276",
+    "title_original": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
+    "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/NHQ20261217_admin_0003large-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-18T12:00:01+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482807+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "JAXA, 프랑스 CNES, 독일 DLR이 공동 추진하는 재사용 로켓 단계 회수 기술 실증기 'Callisto'의 비행시험 시작이 2028년 일본 회계연도(2028년 4월 1일 시작) 초로 연기되었습니다. 부품 조달과 제작에 영향을 준 추가 개발 작업으로 주요 구조 서브시스템의 설계 여유를 재검토해야 했고, 이에 따른 설계·해석·시험 작업이 추가되었습니다. 원래 일정은 2020년 말 시험비행 개시였던 만큼 지연 폭이 매우 큽니다.",
+    "insights_ko": [
+      "유럽이 재사용 발사체 기술에서 SpaceX 등 미국 민간 기업에 비해 뒤처져 있다는 현실을 다시 확인시켜 줍니다. 2020년 목표 대비 약 8년 지연은 유럽 재사용 로켓 개발이 기술적 난이도뿐 아니라 국가 간 협력 조율과 조달 구조의 문제도 안고 있음을 보여줍니다.",
+      "다국적 정부 협력 프로젝트는 예산과 일정 관리 측면에서 단일 기업 주도 개발보다 취약할 가능성이 큽니다. 향후 유럽 발사체 재사용 기술 경쟁력은 Callisto 같은 실증 프로그램의 실제 진척 속도에 크게 좌우될 것으로 보입니다."
+    ],
+    "category": "hardware",
+    "importance_score": 3,
+    "subtitle_en": "Europe's Callisto reusable rocket demonstrator slips to 2028",
+    "tags": [
+      "로보틱스",
+      "제조"
+    ]
+  },
+  {
+    "id": "96e93181cf895db7",
+    "cluster_id": "k013370",
+    "title_original": "Meta’s Muse wants to be the voice of your app",
+    "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T18:00:31+00:00",
+    "fetched_at": "2026-12-18T15:48:52.482919+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Meta가 API를 통해 음성 대 음성(speech-to-speech) 모델 'Muse Realtime Voice'를 개발자에게 공개했습니다. 빠른 응답과 저수준 추론을 목표로 하며, 이미 Muse 어시스턴트에 적용되어 온 모델을 외부 앱에 음성 에이전트로 넣을 수 있게 한 것입니다. 모델은 200개 이상의 프리셋 음성을 제공하고 성격과 말투를 조정할 수 있습니다.",
+    "insights_ko": [
+      "Meta가 자사 소비자 제품에서 검증된 모델을 API로 개방하면서, 음성 에이전트 생태계에서 개발자 확보 경쟁에 본격적으로 뛰어든 셈입니다. 자체 앱 검증이 있다는 점은 외부 개발자에게 신뢰 근거가 됩니다.",
+      "저비용과 벤치마크 점수를 내세운 가격 경쟁은 Gemini Live, GPT-Live 등과의 정면 대결을 의미하며, 음성 API 단가 하락 압력이 시장 전체로 번질 가능성이 큽니다. 다만 주장된 벤치마크 수치는 독립 검증 전까지 추정으로 보는 편이 안전합니다."
+    ],
+    "category": "product",
+    "importance_score": 4,
+    "subtitle_en": "Meta opens its Muse voice model to developers via API",
+    "tags": [
+      "Meta AI",
+      "음성",
+      "에이전트",
+      "Gemini",
+      "GPT-5"
+    ]
+  },
+  {
+    "id": "c849194c25f5119f",
+    "cluster_id": "k013343",
+    "title_original": "How operations teams use AWS Quick to achieve operational excellence",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21248-featured-image.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-17T18:12:48+00:00",
+    "fetched_at": "2026-12-18T15:48:52.483078+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AWS Quick은 운영팀이 여러 시스템에 흩어진 데이터를 하나로 묶어 운영 우수성을 달성하도록 돕는 도구입니다. 세 가지 영역에서 작동합니다. 첫째, Quick Flows로 임계치 모니터링과 알림, 티켓 발행 같은 시스템 간 반복 작업을 자동화합니다. 둘째, 지표를 수집해 임원 요약 보고서를 정기적으로 생성·배포합니다. 셋째, Quick Spaces와 Chat Agent로 팀의 지식(매뉴얼, SOP, 로그)을 자연어로 질의할 수 있게 합니다. 아마존 내부 팀은 주당 10~20시간의 수작업을 줄였고, Aderant는 교차 시스템 검색 시간을 30~45분에서 약 90% 단축했다고 보고합니다.",
+    "insights_ko": [
+      "AWS가 BI 대시보드, 티켓 시스템, 지식 베이스를 에이전트 기반 워크플로로 묶는 방향을 명확히 보여줍니다. 운영 자동화의 병목이 '데이터 부족'이 아니라 '시스템 간 핸드오프'에 있다는 전제 위에 제품을 설계한 점이 특징입니다.",
+      "보고서 자동 생성과 지식 검색이 함께 제공되면서, 숙련자 의존적인 암묵지를 조직 자산으로 전환하려는 시도로 읽힙니다. 다만 수치는 AWS 및 고객사 자체 추정치이므로 독립 검증 전에는 참고 수준으로 보는 것이 적절합니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "AWS Quick automates operations workflows, reporting, and team knowledge search",
+    "tags": [
+      "에이전트",
+      "RAG"
+    ]
+  },
+  {
+    "id": "a2eddf1235d342b0",
+    "cluster_id": "k013346",
+    "title_original": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+    "url": "https://arxiv.org/abs/2612.29424v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ai",
+    "source_name": "arXiv cs.AI",
+    "published": "2026-12-17T18:58:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.483185+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "FrontierCutBench는 실제 영상 제작의 전 과정(원본 멀티모달 영상 이해, 편집 계획, 코드·편집 도구 호출, 최종 렌더링)을 평가하는 벤치마크로, 9개 카테고리 225개 실무 과제를 포함합니다. 과제는 정답이 명확한 결정론적 채점(L1), 참조 비교와 결함 감점을 결합한 참조 기반 채점(L2), 인간 판단에 맞춰 보정된 루브릭으로 평가하는 개방형 과제(L3)의 세 단계로 구성됩니다. 13개 평가 에이전트 중 어느 시스템도 종합 60점에 도달하지 못했으며, Manus 2.0이 1위를 차지했습니다.",
+    "insights_ko": [
+      "기존 벤치마크가 시각 하위 작업이나 짧은 클립 편집에 머물렀던 것과 달리, 촬영 원본 이해부터 편집 결과물 렌더링까지 루프 전체를 닫아 평가한다는 점이 새롭습니다. 실무형 에이전트 성능을 측정하는 기준이 한 단계 올라간 것으로 볼 수 있습니다.",
+      "프로그래매틱 영상 생성이 실제 영상 후반작업과 장기 호흡 편집보다 일관되게 높은 점수를 받았다는 결과는, 시공간 정밀도와 서사의 지속적 통제가 현재 에이전트의 핵심 병목임을 시사합니다. 영상 편집 자동화 제품을 평가할 때 이 두 축을 우선 점검할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "FrontierCutBench tests AI agents on end-to-end professional video editing",
+    "tags": [
+      "에이전트",
+      "멀티모달",
+      "벤치마크",
+      "코딩"
+    ]
+  },
+  {
+    "id": "ccb8759d8535adf6",
+    "cluster_id": "k013357",
+    "title_original": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
+    "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+    "image_url": "https://media.wired.com/photos/6b24106faacc37101073759e/191:100/w_1280,c_limit/Business_Mistral%20Says%20There%E2%80%99s%20No%20Reason%20to%20Use%20Chinese%20Open-Weight%20AI%20Models%20Anymore_v1.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-17T18:42:51+00:00",
+    "fetched_at": "2026-12-18T15:48:52.483414+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Mistral이 자사 신규 오픈웨이트 모델 Mistral 5 Nano와 Mistral 5 Flash를 공개하며, 중국산 모델 대비 운영 비용이 훨씬 낮다고 주장했습니다. Nano는 대량의 단순 쿼리에, Flash는 심층 추론이 필요한 복잡한 작업에 최적화되어 있습니다. 성능 면에서는 Moonshot의 Kimi K3.1 Pro에 미치지 못하지만, 효율성을 앞세워 서구 기업 시장 공략에 나섰습니다.",
+    "insights_ko": [
+      "오픈웨이트 시장에서 중국 랩이 사용량의 83%를 점유하는 상황에서, 비용 효율과 유럽 규제 준수를 무기로 한 Mistral의 반격이 실제 시장 점유율 변화로 이어질지가 관전 포인트입니다. 특히 OpenRouter 데이터상 오픈웨이트 비중이 31%에서 78%로 급증한 점은 기업들이 독점 모델 비용에 대한 대안을 찾고 있음을 보여줍니다.",
+      "보안과 데이터 주권이 모델 선택의 핵심 기준으로 부상하고 있습니다. EU AI Act 같은 규제 환경에서는 모델의 출처와 데이터 흐름의 투명성이 성능만큼 중요해지고 있어, 유럽 기반 모델의 전략적 가치가 커질 가능성이 있습니다. 다만 이 주장은 Mistral 측 발언에 기반한 것이며 독립 검증 전까지는 추정으로 보아야 합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Mistral bets cheaper open-weight models can beat Chinese rivals",
+    "tags": [
+      "Mistral AI",
+      "오픈소스",
+      "추론",
+      "규제",
+      "NVIDIA"
+    ]
+  },
+  {
+    "id": "26bf876358f1e7ad",
+    "cluster_id": "k013315",
+    "title_original": "You can use Claude to dictate text in other apps and websites now",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+    "source_id": "theverge_ai",
+    "source_name": "The Verge AI",
+    "published": "2026-12-17T18:12:25+00:00",
+    "fetched_at": "2026-12-18T15:48:52.483615+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Anthropic이 Claude 데스크톱 앱에 'quick write' 베타 기능을 출시해, Windows·Mac·Linux에서 이메일 등 다른 앱과 웹사이트의 텍스트 입력란에 음성으로 바로 받아쓰기하거나 초안을 생성할 수 있게 했습니다. 단축키를 누른 동안만 음성을 듣고 스크린샷은 찍지 않으며, 음성 원본은 저장하지 않는다고 밝혔습니다. 무료 사용자를 포함한 전 요금제에 제공되며, 모바일에서는 실시간 음성 번역과 음성 모드 언어 확대도 함께 발표되었습니다.",
+    "insights_ko": [
+      "받아쓰기 결과를 앱 사이에서 복사·붙여넣기하던 마찰을 없애고, Claude를 OS 수준의 입력 레이어로 끌어들이려는 전략으로 읽힙니다. 이는 범용 어시스턴트가 개별 앱을 넘어 워크플로 전반의 인터페이스가 되려는 시도와 맞닿아 있습니다.",
+      "음성 원본 미저장과 학습 미사용, 단축키 동안만 청취하는 설계는 화면 읽기 권한과 프라이버시 우려를 의식한 것으로, 데스크톱 에이전트 기능이 확산될 때 사용자 신뢰를 어떻게 확보할지에 대한 하나의 기준점이 될 수 있습니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Claude can now dictate directly into almost any desktop app",
+    "tags": [
+      "Claude",
+      "Anthropic",
+      "음성",
+      "생산성",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "23327190a61d1896",
+    "cluster_id": "k013320",
+    "title_original": "When can repeated queries dominate a single query?",
+    "url": "https://arxiv.org/abs/2612.29194v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T17:24:01+00:00",
+    "fetched_at": "2026-12-18T15:48:52.483723+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "반복 질의 후 다수결로 예측하는 방식이 단일 질의보다 항상 나은지를 다룬 arXiv stat.ML 논문입니다. 무작위 예측기가 질문 전체 평균에서만 무작위 추측보다 낫다고 알려진 상황에서, 질문별 다수결은 오류를 증폭해 단일 질의에 못 미칠 수 있습니다. 저자들은 결과 피드백 없이 이 기준선을 항상 이기거나 최소 동등하게 만드는 절차의 조건을 규명하고, 고정 홀수 질의 상한과 총 질의 예산 두 설정에서 실용적인 집계 규칙과 2단계 절차를 제안합니다.",
+    "insights_ko": [
+      "기대 예측이 미지의 응답 평균을 공통 계수 1 이상으로 스케일하는 경우에만 기준선을 지배한다는 특성화는, 테스트 타임 스케일링에서 '많이 물어보면 좋다'는 직관이 언제 깨지는지 명확히 보여줍니다.",
+      "응답 일관성을 먼저 평가해 질의를 집중 배분하는 2단계 설계는, LLM 샘플링이나 추론 시 다중 샘플 투표처럼 비용이 큰 환경에서 예산을 효율적으로 쓰는 실용적 방향을 제시합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "When repeated queries beat a single query under no outcome feedback",
+    "tags": [
+      "추론",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "7b4ef01e07fa38ac",
+    "cluster_id": "k013287",
+    "title_original": "Microsoft and NVIDIA are redefining where AI runs",
+    "url": "https://venturebeat.com/infrastructure/microsoft-and-nvidia-are-redefining-where-ai-runs",
+    "image_url": null,
+    "source_id": "venturebeat",
+    "source_name": "VentureBeat",
+    "published": "2026-12-17T16:30:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.483863+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Microsoft와 NVIDIA가 공동으로 AI 워크로드가 실행되는 위치(인프라 레이어)를 재정의하고 있다는 VentureBeat 스폰서 기사입니다. 본문 추출에 실패하여 RSS 요약만 확인 가능하며, 구체적인 제품·계약·수치는 파악되지 않습니다.",
+    "insights_ko": [
+      "두 빅테크가 클라우드와 GPU 인프라를 묶어 AI 실행 환경을 재편한다는 메시지는, 추론 워크로드의 배치(클라우드·온프레미스·엣지) 결정이 차세대 경쟁 축임을 시사합니다.",
+      "다만 'Presented by'라는 표기로 보아 광고성 기획 콘텐츠일 가능성이 높아, 실질적 기술 발표인지 마케팅 메시지인지는 원문 확인 없이 판단하기 어렵습니다."
+    ],
+    "category": "hardware",
+    "importance_score": 2,
+    "subtitle_en": "Microsoft and NVIDIA reshape where AI workloads run",
+    "tags": [
+      "Microsoft",
+      "NVIDIA",
+      "데이터센터",
+      "추론"
+    ]
+  },
+  {
+    "id": "67e19ec4d6aafe2d",
+    "cluster_id": "k013313",
+    "title_original": "Congress found a guy they’re madder at than Jensen Huang",
+    "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200",
+    "source_id": "theverge_ai",
+    "source_name": "The Verge AI",
+    "published": "2026-12-17T21:56:23+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484055+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "하워드 러트닉 상무장관이 엔비디아 첨단 AI 칩의 중국 밀반입 의혹과 관련해 상원 청문회에 출석했으나, 초당적 의원들의 강한 불신에 직면했습니다. 러트닉은 Megaspeed의 수출 제한 목록(Entity List) 등재 지연 책임을 '무역팀'(재무장관 Bessent, USTR Greer)에 돌렸지만, 의원들은 상무부가 직접 절차를 시작할 수 있었다며 그의 리더십을 강하게 비판했습니다. 이번 사안은 수출통제 집행 주체 간 내부 갈등이 드러난 사건으로 해석됩니다.",
+    "insights_ko": [
+      "공개 Entity List와 엔비디아 내부 'no sell' 목록의 차이가 드러났습니다. 내부 목록은 해당 기업에만 적용되어 다른 칩 공급사는 같은 기업에 계속 판매할 수 있어, 민간 자율 차단만으로는 밀반입을 막기 어렵다는 구조적 허점이 확인됐습니다.",
+      "수출통제 정책의 주도권을 두고 상무부와 재무부 간 공개 충돌이 이어지고 있어, 향후 칩 수출 규제의 법적·행정적 책임 소재와 집행 체계가 재편될 가능성이 있습니다. 정권 내부 갈등이 규제 일관성에 영향을 줄 수 있다는 점도 관전 포인트입니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Lutnick blames trade team as senators question chip smuggling oversight",
+    "tags": [
+      "수출통제",
+      "규제",
+      "GPU"
+    ]
+  },
+  {
+    "id": "583d2984085e101e",
+    "cluster_id": "k013308",
+    "title_original": "Across Six Countries, Many People Feel Understood by AI, Even Though It Misjudges Their Moral Values",
+    "url": "https://arxiv.org/abs/2612.29329v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:27:59+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484163+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "이 연구는 이집트, 인도, 카자흐스탄, 멕시코, 나이지리아, 미국 등 6개국 586명의 챗봇 사용자를 대상으로 조사했습니다. 응답자의 39~79%가 챗봇에 개인적 조언을 구했고, 25~56%는 다른 사람에게 말하지 않은 사적인 이야기를 챗봇에 털어놓은 적이 있었습니다. 자주 털어놓을수록 이해받는다고 느꼈지만, 챗봇이 사용자의 도덕적 신념을 실제로 더 정확히 예측하지는 못했습니다. 사용자 본인의 챗봇 예측은 정보 없는 기준선보다 나을 것이 없었고, 같은 국가 내 다른 참여자들의 평균 응답보다도 정확도가 떨어졌습니다.",
+    "insights_ko": [
+      "'이해받는다는 느낌'과 실제 가치 정렬 정확도가 분리된다는 점이 핵심입니다. 사용자 경험상의 정합성이 모델의 도덕적 모델링 능력을 보장하지 않으므로, 신뢰와 만족도 지표만으로 개인화 품질을 평가하면 위험합니다.",
+      "메모리 기능 활성화나 사용 빈도 증가가 정확도 향상으로 이어지지 않았다는 결과는, 개인 맥락 누적이 곧 개인화 성능 향상이라는 제품 가정에 의문을 제기합니다. 특히 감정적 몰입과 정확한 가치 추론을 혼동하는 설계는 재고가 필요합니다.",
+      "인도 사용자가 AI 조언을 자국 문화에 가장 잘 맞는다고 평가한 반면 미국 사용자는 가장 낮게 평가한 점은, 서구 중심 가치 정렬 논의와 실제 지역별 체감 사이의 괴리를 보여줍니다. 글로벌 서비스의 문화적 적합성 측정 방식에 대한 후속 관심이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Users feel understood by AI, yet chatbots miss their moral values",
+    "tags": [
+      "정렬",
+      "안전성",
+      "멀티모달",
+      "RAG"
+    ]
+  },
+  {
+    "id": "cd416f384a17a941",
+    "cluster_id": "k013294",
+    "title_original": "What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+    "url": "https://arxiv.org/abs/2612.29446v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:57+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484348+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "자기 진화(self-evolving) 방식의 대규모 멀티모달 모델은 Proposer가 이미지로부터 질문을 만들고 Solver의 다수결 답을 '정답'으로 삼아 라벨 없이 학습하지만, 이 구조는 질문이 무효하거나 Solver의 공통 오류가 그대로 강화되는 문제를 안고 있습니다. 연구진은 POPE와 HallusionBench에서 잘못된 다수결 답의 14.5%~76.7%가 만장일치 오류였음을 보이고, 이를 해결하기 위해 고정된 검출기로 시각적 근거를 확인한 뒤 지지되는 답 집합을 만드는 '근거 기반 학습 커리큘럼'을 제안합니다. 11개 벤치마크에서 Qwen3.5-9B의 평균 정확도는 75.58%에서 78.61%로 올랐고, 근거 기반 목표가 대부분의 성능 향상을 이끌었습니다.",
+    "insights_ko": [
+      "자기 보상형 학습에서 '다수결=정답'이라는 가정이 체계적으로 깨질 수 있음을 정량적으로 보여준 점이 핵심입니다. 모델이 스스로 만든 라벨을 신뢰하기 전에 외부 시각 증거로 검증하는 구조가 필요하다는 신호입니다.",
+      "외부 정답 라벨, 교사 모델, 심사 모델 없이 검출기 하나로 학습 신호를 근거화했다는 점에서 라벨 비용이 큰 멀티모달 도메인에 실용적 시사점이 있습니다. 다만 검출기 자체의 편향이 새로운 상한선이 될 수 있어 후속 검증이 중요해 보입니다.",
+      "Proposer에게 '별도 프로브 이미지에서 Solver 개선이 확인될 때만 보상'을 주는 설계는 질문 품질을 간접적으로 평가하는 방식으로, 자기 진화 파이프라인 전반의 보상 설계 방향에 영향을 줄 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Grounding self-evolving multimodal training in visual evidence instead of majority votes",
+    "tags": [
+      "멀티모달",
+      "에이전트",
+      "벤치마크",
+      "안전성",
+      "Qwen"
+    ]
+  },
+  {
+    "id": "caf285f6239c1109",
+    "cluster_id": "k013326",
+    "title_original": "WAMology: What Matters in World Action Modeling",
+    "url": "https://arxiv.org/abs/2612.29375v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:47:30+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484511+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "로봇 정책 연구 논문 WAMology는 미래 영상과 행동을 함께 예측하는 세계 행동 모델(WAM)의 설계 선택을 대규모로 분석했습니다. 200개 이상의 정책을 학습하고 4개 벤치마크에서 300만 회 이상의 폐루프 실험을 수행했으며, 영상 손실 제거는 DROID 학습 시 RoboLab 성공률을 38%에서 3%로 떨어뜨리는 등 구성 요소별 기여도를 분리해 밝혔습니다. 이를 바탕으로 DROID만으로 학습한 13억 파라미터 모델이 RoboLab과 MolmoSpaces에서 1위를 기록하며, 학습 연산량은 차점 모델의 15분의 1 수준이었다고 보고합니다.",
+    "insights_ko": [
+      "영상 사전학습과 공동 영상 손실의 효과가 데이터 규모와 시각 교란 조건에 따라 달라진다는 점을 정량적으로 보여, 새 모델이 선행 연구의 설계를 무비판적으로 계승하는 관행에 근거 있는 재검토를 요구합니다.",
+      "공개 데이터(DROID)만으로 로봇 중간 학습을 거친 대형 정책을 앞서는 소형 레시피를 제시해, 로봇 데이터 수집 비용이 큰 기업과 연구실에도 효율적 WAM 구축 경로가 열렸다는 의미가 있습니다. 다만 벤치마크 결과가 실제 물리 배포 성능으로 곧바로 이어지는지는 추가 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Study shows what really drives world action model performance in robotics",
+    "tags": [
+      "멀티모달",
+      "에이전트",
+      "벤치마크",
+      "사전학습",
+      "로보틱스"
+    ]
+  },
+  {
+    "id": "19a6b5fb8cba925f",
+    "cluster_id": "k013362",
+    "title_original": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+    "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/10/AI-agents.jpg?resize=1200,675",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-18T01:02:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484623+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "인도가 자국 딥테크 생태계에 막대한 자금을 쏟아붓고 있지만, 실제 초기 투자 유치는 어려워지고 있습니다. 2026년 처음 투자를 받은 인도 딥테크 스타트업 수는 53% 줄어 84개에 그쳤고, 총 투자액은 사상 최대인 31억 달러로 늘었지만 투자 라운드 수는 42% 감소해 상위 10개 대형 라운드에 자금이 집중됐습니다. 벵갈루루 기반 회로기판 설계 AI 스타트업 Copperhead의 창업자 Animesh Chouhan은 인도 VC들로부터 자금을 구하지 못해 미국 법인 설립과 엔지니어 일부 이전을 추진 중입니다.",
+    "insights_ko": [
+      "인도 VC들의 딥테크 전문성과 장기 투자 인내심 부족이 드러나며, 투자 총액 증가와 달리 초기 단계 기업 생태계는 오히려 위축되는 구조적 양극화가 나타나고 있습니다. 시리즈 A 이후를 기다리라는 응답은 시드 단계 공백을 보여줍니다.",
+      "Copperhead 사례는 인도 기반 딥테크 창업자들이 미국 법인과 IP 보관 방식으로 이탈하는 흐름을 보여주며, 인도 내 기술 인재와 지식재산이 실리콘밸리로 빠져나갈 수 있다는 정책적 함의를 갖습니다.",
+      "IDTA 같은 인도·미국 연합 투자 조직과 Nvidia, Micron 등 글로벌 기업의 참여가 인도 딥테크 투자 공백을 메울 수 있을지가 향후 관전 포인트입니다."
+    ],
+    "category": "business",
+    "importance_score": 3,
+    "subtitle_en": "India's deep tech startups struggle for early funding as capital concentrates",
+    "tags": [
+      "자금조달",
+      "로보틱스"
+    ]
+  },
+  {
+    "id": "ac09c0cdcee745b2",
+    "cluster_id": "k013344",
+    "title_original": "Where to split large models across GPU nodes, Part 1: Training",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-featured-image.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-17T16:07:20+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484808+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [
+      "AWS Machine Learning"
+    ],
+    "summary_ko": "다중 GPU 노드에서 대형 모델을 학습할 때 네트워크 비용은 두 가지로 결정됩니다. 모델을 GPU에 나누는 방식(레이아웃)과 작업이 실행되는 노드 배치(placement)입니다. 저자들의 p5en.48xlarge 2노드 실험에서 잘못된 레이아웃은 처리량을 47% 떨어뜨렸고, EFA가 TCP 소켓으로 조용히 대체되는 문제는 64%의 손실을 냈습니다. 이 글은 EKS 또는 SageMaker HyperPod 환경에서 전송 계층 검증, 토폴로지 확인, 텐서 병렬 처리의 노드 내 배치, 노드 순서 정렬, 토폴로지 인식 스케줄링의 5단계 워크플로를 제시합니다.",
+    "insights_ko": [
+      "NCCL이 EFA 플러그인을 로드하지 못하면 작업은 오류 없이 완료되지만 TCP 소켓으로 폴백되어 대역폭이 수십 배 떨어집니다. 실측에서 all-reduce 버스 대역폭이 392 GB/s에서 4.4 GB/s로 떨어진 사례는, 작업이 끝났다는 사실만으로 네트워크가 정상이라고 판단하면 안 된다는 점을 보여줍니다.",
+      "텐서 병렬 처리는 레이어마다 통신이 발생하므로 노드 내부(NVLink 900 GB/s)에 두고, 데이터·파이프라인 병렬은 노드 간(EFA 50 GB/s per GPU)으로 넘기는 설계가 대형 학습 클러스터의 실질적 효율을 좌우합니다. 노드 간 대역폭이 노드 내부 대비 약 1/9이라는 수치가 이 설계 원칙의 근거입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Network layout and placement drive multi-node GPU training throughput",
+    "tags": [
+      "GPU",
+      "데이터센터",
+      "NVIDIA"
+    ],
+    "institution": "Amazon Web Services"
+  },
+  {
+    "id": "47c0b5dbb73ef116",
+    "cluster_id": "k013353",
+    "title_original": "Duolingo Went ‘AI First.’ Some Power Users Are Rage-Quitting",
+    "url": "https://www.wired.com/story/duolingo-went-ai-first-some-power-users-are-rage-quitting/",
+    "image_url": "https://media.wired.com/photos/6b21af7a788d566e3eca03ae/191:100/w_1280,c_limit/Duolingo-Mass-Exodus-Business.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-18T12:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.484933+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Duolingo가 2025년 'AI 퍼스트' 전환을 선언한 이후, 광고 증가, 에너지(Energy) 제한, 퍼즐 퀘스트 등 게이미피케이션 변화와 AI 생성 콘텐츠 품질 저하에 대한 파워 유저들의 반발이 커지고 있습니다. 일부 장기 사용자는 앱을 떠나고 있으며, 투자자들은 AI와 수익화 중심 전략이 제품을 훼손했다며 집단소송을 제기했습니다. 회사 측은 일일 활성 사용자 증가를 근거로 제품 개선을 계속하고 있다고 반박했고, 주가는 2025년 고점 대비 크게 하락한 상태입니다.",
+    "insights_ko": [
+      "AI 자동화로 콘텐츠 제작 비용을 줄이는 전략이 헤비 유저의 신뢰를 잃을 경우, 구독 수익의 핵심인 고충성 고객층이 이탈하는 위험이 드러납니다. 특히 학습 효과가 체감되지 않으면 구독 해지로 직결되므로 AI 품질 관리가 곧 매출 방어 문제가 됩니다.",
+      "'enshittification'을 주장하는 집단소송과 주가 급락은 AI 전환과 수익화 강화를 동시에 추진하는 소비자 앱 기업에 대한 시장의 평가가 단기 성장 지표만으로 판단되지 않음을 보여줍니다. 향후 AI 기반 교육·콘텐츠 서비스는 자동화 효율과 학습 품질 사이의 균형을 공개적으로 입증해야 할 압박을 받을 것으로 보입니다."
+    ],
+    "category": "product",
+    "importance_score": 4,
+    "subtitle_en": "Duolingo power users rage quit as AI-first shift meets monetization push",
+    "tags": [
+      "에이전트",
+      "규제",
+      "생산성",
+      "교육"
+    ]
+  },
+  {
+    "id": "34e1ed75e7e5349f",
+    "cluster_id": "k013282",
+    "title_original": "Gazelle's Ultimate C380+: A eurobike meets Class 3",
+    "url": "https://arstechnica.com/gadgets/2026/12/gazelles-ultimate-c380-a-eurobike-meets-class-3/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/IMG_2111-1152x648.jpeg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T17:57:09+00:00",
+    "fetched_at": "2026-12-18T15:48:52.485113+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Gazelle이 보내온 Class 3 e-bike Ultimate C380+는 Bosch 미드마운트 모터와 벨트 드라이브, Enviolo 무단변속기를 갖춘 약 5,000달러짜리 자전거입니다. 유럽에서 Class 3는 면허가 필요해 일반적으로 Class 1 모델만 나오는데, 이 제품은 최고 시속 28마일(45km/h)까지 어시스트가 작동합니다. Ars Technica는 통근·심부름용으로 유지보수가 적은 구성이 장점이라고 평가하며, Class 3 속도가 실제로 주는 체감 차이는 시스템 프로그래밍 방식에 달려 있다고 짚었습니다.",
+    "insights_ko": [
+      "유럽 시장에서 Class 3 모델이 드물다는 점은 면허 규제가 제품 설계를 얼마나 강하게 제약하는지 보여줍니다. 속도 상한 하나가 전체 라인업 구성을 바꾸는 사례로 볼 수 있습니다.",
+      "벨트 드라이브와 무단변속기 조합은 정비 부담을 줄여 도심 통근 수요를 노린 설계이지만, 가격대가 높아 대중 시장 확산에는 한계가 있을 것으로 보입니다."
+    ],
+    "category": "product",
+    "importance_score": 2,
+    "subtitle_en": "Gazelle's Class 3 e-bike brings belt drive and continuous transmission to commuting",
+    "tags": [
+      "자율주행",
+      "제조"
+    ]
+  },
+  {
+    "id": "ba819bf1d48bc29d",
+    "cluster_id": "k013337",
+    "title_original": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+    "url": "https://arxiv.org/abs/2612.29403v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-17T18:53:52+00:00",
+    "fetched_at": "2026-12-18T15:48:52.485235+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "프로세스 보상 모델(PRM)의 단계별 AUROC 평가가 실제 추론 능력이 아닌 지름길(shortcut)에 의해 부풀려질 수 있음을 보인 연구입니다. 'absorbing label' 규약 하에서 텍스트를 전혀 읽지 않고 코퍼스 정보와 단계 위치만 아는 스코어러가 풀링 AUROC 0.9228을 기록해, 학습된 31B 검증기(0.9151)를 능가했습니다. 이를 보완하기 위해 같은 코퍼스·같은 위치·같은 길이의 정답 단계와만 비교하는 첫 오류 기반 지표 A[hazard]를 제안하며, 이 지표에서 위치·길이·코퍼스 기반 스코어러는 정확히 0.5가 됩니다.",
+    "insights_ko": [
+      "PRM 벤치마크 점수가 높다고 해서 실제로 풀이 과정을 검증하는 능력이 있다고 단정하기 어렵다는 점을 보여줍니다. 데이터셋의 구조적 편향(단계 위치, 코퍼스 출처)만으로도 상위권 점수를 얻을 수 있다면 기존 리더보드 해석에 재검토가 필요합니다.",
+      "제안된 A[hazard]는 교란 변수를 통제한 비교를 통해 스코어러가 실제로 추론을 읽었는지를 분리해 측정하며, best-of-8 최종 정답 선택 테스트와 높은 일치도(19쌍 중 18쌍)를 보여 실무적 대체 지표로서의 가능성을 시사합니다. 다만 일치도가 완벽하지 않아 정책 결정이나 모델 선택에 단독으로 쓰기보다는 보완 지표로 활용하는 것이 적절해 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Process reward model AUROC can be inflated by shortcuts",
+    "tags": [
+      "벤치마크",
+      "안전성",
+      "추론"
+    ]
+  },
+  {
+    "id": "7cf516c9232d4dcb",
+    "cluster_id": "k013300",
+    "title_original": "Joint Discrete Diffusion",
+    "url": "https://arxiv.org/abs/2612.29437v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:59:35+00:00",
+    "fetched_at": "2026-12-18T15:48:52.485417+00:00",
+    "cluster_size": 3,
+    "also_covered_by": [],
+    "summary_ko": "Joint Discrete Diffusion(JoDD)은 동결된 이산 확산 언어 모델 백본에 약 10만 파라미터 규모의 선형 체인 CRF 헤드를 추가해, 누락된 토큰들의 결합 분포를 모델링하는 방법입니다. 저랭크 문맥 파라미터화와 모든 누락 토큰을 한 번에 채점하는 reveal-all 학습 목표를 통해, 단계 수가 적을 때 발생하는 토큰 간 의존성 문제를 완화합니다. 네 개의 동결 백본(iLLaDA, Dream, MDLM, Duo)에서 절반의 디코딩 단계로 기존 디코딩보다 높은 처리량(1.9배)을 보였고, 수학·코드 과제에서도 미세조정 모델에 근접한 정확도를 약 1.2배 빠르게 달성했다고 보고합니다.",
+    "insights_ko": [
+      "병렬 디코딩에서 토큰을 독립적으로 샘플링하면 단계 수가 줄 때 품질이 급락하는데, 결합 분포를 가벼운 헤드로 보완하는 접근은 추론 속도와 품질을 분리해 다룰 수 있는 실용적 경로를 제시합니다. 백본을 건드리지 않고 헤드만 붙인다는 점에서 기존 확산 LM 자산을 재활용하기 쉽습니다.",
+      "표준 ELBO 학습이 인접 토큰을 함께 공개하는 경우가 드물어 토큰 의존성을 약하게만 감독한다는 지적은 학습 목표 설계의 맹점을 드러냅니다. 수학·코드처럼 한 단계에 여러 토큰을 뽑기 어려운 과제에서도 이득을 보고했다는 점은 확산 LM의 추론 효율화 연구가 다음 관전 포인트가 될 수 있음을 시사합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Joint discrete diffusion adds a small CRF head for faster parallel decoding",
+    "tags": [
+      "오픈소스",
+      "추론",
+      "사전학습",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "84b444365377eb5c",
+    "cluster_id": "k013334",
+    "title_original": "Why people aren’t always onboard with longevity research",
+    "url": "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/",
+    "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_CheckUp.jpg?resize=1200,600",
+    "source_id": "mit_tr",
+    "source_name": "MIT Technology Review",
+    "published": "2026-12-18T10:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.485667+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "MIT Technology Review의 Checkup 뉴스레터 기고문으로, 노화 연구에 대한 대중 인식이 할리우드 영화·드라마 속 '부유하고 집착하는 악역' 서사에 의해 왜곡되고 있다는 문제를 다룹니다. Maria Entraigues Alan과 Gary Alan 부부는 ALSAE(Alliance for Longevity Science, Arts & Entertainment)를 설립해 영화 제작자들에게 노화 과학자들을 소개하며, 연구자가 주인공인 서사를 확산시켜 투자와 지원을 늘리려 하고 있습니다. 다만 ARPA-H의 Jean Hébert가 추진하는 노후 뇌 교체, 태아 조직 활용, 'brainless clone' 장기 공급 같은 일부 연구는 대중에게 여전히 기괴하게 받아들여질 수 있어 그 전략이 쉽지 않다는 점도 지적합니다.",
+    "insights_ko": [
+      "노화 연구의 대부분은 질병 예방과 의료비 절감을 목표로 하는 보수적 과학이지만, 극단적 사례가 대중 이미지를 지배하면서 분야 전체가 '부자들의 판타지'로 오인되고 있다는 점이 핵심 문제입니다. 이는 공공 연구비 확보와 규제 환경에도 직접적인 영향을 줄 수 있습니다.",
+      "미디어 내러티브를 바꾸려는 ALSAE의 시도는 과학 커뮤니케이션 전략으로서 흥미롭지만, 'brainless clone'이나 태아 장기 활용 같은 논쟁적 연구가 함께 거론되는 한 서사 전환의 효과가 제한적일 수 있습니다. 노화 연구의 윤리적 경계를 명확히 설명하는 작업이 병행되어야 할 것으로 보입니다."
+    ],
+    "category": "community",
+    "importance_score": 2,
+    "subtitle_en": "Hollywood narratives shape public skepticism toward longevity science research",
+    "tags": [
+      "헬스케어",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "4527b08fcd9ebe00",
+    "cluster_id": "k013296",
+    "title_original": "DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language",
+    "url": "https://arxiv.org/abs/2612.29442v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:50+00:00",
+    "fetched_at": "2026-12-18T15:48:52.485860+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "DriveMirror는 영상 또는 이미지와 텍스트로부터 주행 장면을 실행 가능한 Blender 프로그램으로 재구성하는 능력을 평가하는 벤치마크입니다. 전방 카메라 영상을 코드로 옮기는 V2C와 첫 프레임·설명·미래 자아 궤적을 주고 상상으로 구성하게 하는 IT2C 두 과제로 15개 프론티어 코딩 에이전트를 평가했으며, 충실도 통과율은 V2C 최고 59.4%, IT2C 최고 71.0%, 그럴듯함은 각각 40.0%와 53.7%였습니다. 또한 편집된 장면이 정책 학습용 제어 가능 테스트베드와 학습 데이터로 쓰일 수 있음을 폐루프 실험으로 보였습니다.",
+    "insights_ko": [
+      "코딩 에이전트가 실제 주행 영상을 그대로 실행 가능한 3D 장면으로 복원하는 능력은 아직 절반 수준에 머물러 있어, 시뮬레이션 자산 자동 생성의 현실적 한계를 수치로 보여줍니다.",
+      "메트릭 3D 이해와 장면 전체의 일관성이 병목으로 지목된 점은, 단순 생성 품질보다 물리적·기하학적 추론이 다음 단계 파운데이션 모델의 핵심 과제임을 시사합니다.",
+      "편집 가능한 장면을 자율주행 정책의 폐루프 테스트와 타깃 데이터 생성에 활용할 수 있다는 결과는, 실차 데이터 부족을 보완하는 합성 시나리오 파이프라인의 실용성을 뒷받침합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "DriveMirror benchmarks coding agents rebuilding driving scenes as executable 3D programs",
+    "tags": [
+      "에이전트",
+      "벤치마크",
+      "멀티모달",
+      "자율주행",
+      "합성데이터"
+    ]
+  },
+  {
+    "id": "0368c5e6748975a0",
+    "cluster_id": "k013319",
+    "title_original": "Hierarchical Bayesian Calibration of Low-Fidelity Models with Physics-Informed Gaussian Process Priors",
+    "url": "https://arxiv.org/abs/2612.29251v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T17:52:02+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486017+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "단일 시스템 관측만으로는 모델 불일치(discrepancy)가 섞여 물리 파라미터가 약하게만 식별되는 문제를 해결하기 위해, 관련된 여러 시스템에 정보를 공유하는 계층적 베이지안 프레임워크를 제안합니다. 각 개체는 저충실도 물리 모델과 가우시안 프로세스(GP) 불일치항으로 기술되며, 모집단 분포를 통해 물리 파라미터와 불일치 공분산 파라미터를 공유합니다. 대규모 모집단에는 정규화 흐름(normalizing flow)으로 개별 사후분포를 제안하고 정확한 우도로 중요도 샘플링 보정을 거치는 2단계 상각 기법을 도입했습니다. 시뮬레이션에서 개별 95% 신뢰구간 폭이 평균 31~70% 줄었고 실제 데이터에서는 약 60% 감소했습니다.",
+    "insights_ko": [
+      "단일 시스템 보정에서 흔한 '불일치와 물리 파라미터의 혼동' 문제를 모집단 수준 정보 공유로 완화한다는 점이 핵심입니다. 개별 데이터가 부족한 공학·과학 응용에서 파라미터 식별력을 실질적으로 높일 수 있습니다.",
+      "HMC로는 감당이 어려운 큰 모집단에 대해 정규화 흐름 기반 제안과 중요도 샘플링 보정을 결합한 상각 방식을 제시해, 계산 비용을 크게 낮추면서도 HMC에 가까운 사후 추정을 얻는다는 점이 실용적입니다. 다만 신뢰구간 폭 감소가 보정 정확도 자체를 보장하는지는 추가 검증이 필요해 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Hierarchical Bayesian calibration shrinks credible intervals via population sharing",
+    "tags": [
+      "추론",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "995fb32450b59999",
+    "cluster_id": "k013352",
+    "title_original": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "image_url": "https://huggingface.co/blog/assets/mapping-evaluation-ecosystem/thumbnail.png",
+    "source_id": "huggingface_blog",
+    "source_name": "Hugging Face",
+    "published": "2026-12-17T00:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486123+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Hugging Face는 AI 제3자 평가 생태계의 접근성과 개방성을 분석하고, 72개 평가 기관을 정리한 인터랙티브 디렉터리 'Third-Party AI Evaluator Rolodex'를 공개했습니다. 조사 대상 중 31개 기관이 출시 전 또는 내재형(embedded) 접근 권한을 확보했으며, 그중 6곳은 Anthropic이나 OpenAI와의 협약으로 내부 시스템에 접근했습니다. 접근 권한은 미국·영국 기관에 편중되어 있고, 안전장치·모니터링 전문 기관이 소비자 안전이나 사회적 피해, 지역·언어 맥락 전문 기관보다 더 자주 접근권을 받았습니다.",
+    "insights_ko": [
+      "평가 접근권이 소수 폐쇄형 프론티어 모델 개발사와 특정 지역 기관에 집중되어 있어, 사회적 위험이나 비영어권 성능 같은 중요한 평가 영역이 체계적으로 누락될 가능성이 큽니다. 평가 기관의 전문성과 개발사 접근권이 불균형하다는 점은 AI 안전 감사의 신뢰도 자체를 흔드는 구조적 문제입니다.",
+      "오픈웨이트 모델과 공개 벤치마크의 확산은 개발사와의 공식 계약 없이도 독립 평가를 가능하게 해, 출시 후 평가와 지역별 맥락 적응을 확대하는 실질적 대안으로 떠오르고 있습니다. 미·중 간 평가 파트너십이 단절된 모습도 확인되어, 향후 국제 평가 표준과 정책 협력의 변수로 주목할 필요가 있습니다."
+    ],
+    "category": "community",
+    "importance_score": 4,
+    "subtitle_en": "Hugging Face maps 72 third-party AI evaluators and their access to frontier models",
+    "tags": [
+      "오픈소스",
+      "벤치마크",
+      "Anthropic",
+      "OpenAI",
+      "안전성"
+    ]
+  },
+  {
+    "id": "40ae020a22315df2",
+    "cluster_id": "k013285",
+    "title_original": "Mistral 5 surprises with Nano and Flash models that outperform its prior flagship at 1/11 to 2/5 the size — and Nano runs on a single GPU",
+    "url": "https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu",
+    "image_url": null,
+    "source_id": "venturebeat",
+    "source_name": "VentureBeat",
+    "published": "2026-12-18T03:50:50+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486333+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Mistral AI가 Mistral 5 Nano와 Mistral 5 Flash 프리뷰를 공개했습니다. 두 모델은 이전 플래그십보다 1/11~2/5 크기임에도 더 높은 성능을 보이며, Nano는 단일 GPU에서 구동됩니다. 기업이 민감한 워크로드를 자체 호스팅할 때 필요한 다중 노드 GPU 클러스터 부담을 줄이는 것이 목표입니다. 다만 본문 추출이 실패해 RSS 요약 정보에 근거한 내용입니다.",
+    "insights_ko": [
+      "기업 자체 호스팅 시장에서 조 단위 파라미터 모델의 인프라 부담이 병목으로 지목되는 가운데, 단일 GPU 구동 가능한 소형 모델이 온프레미스 도입의 현실적 대안으로 부상하고 있음을 보여줍니다.",
+      "성능 대비 크기 효율을 핵심 경쟁 축으로 삼는 흐름이 강화되며, 민감 데이터를 외부 API 없이 다루려는 금융·법률·의료 등 규제 산업 고객에게 직접적인 선택지가 될 수 있습니다.",
+      "다만 본문 확인이 되지 않아 구체적 벤치마크 수치와 라이선스 조건은 원문 검증이 필요합니다. 프리뷰 단계라는 점에서 정식 출시 후 성능 및 가중치 공개 범위를 추가로 관찰할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Mistral 5 Nano and Flash outperform prior flagship at a fraction of size",
+    "tags": [
+      "Mistral AI",
+      "오픈소스",
+      "추론"
+    ]
+  },
+  {
+    "id": "89e318dead23de80",
+    "cluster_id": "k013335",
+    "title_original": "The shocking methane math of the data center boom",
+    "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+    "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/h_16495910.jpg?resize=1200,600",
+    "source_id": "mit_tr",
+    "source_name": "MIT Technology Review",
+    "published": "2026-12-18T10:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486476+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "주요 빅테크 기업들의 AI 데이터센터 확장이 가속화되면서, 전력을 자체 발전하는 데 흔히 쓰이는 왕복동 엔진(reciprocating engine)이 메탄 누출을 통해 온실가스 배출을 크게 늘릴 수 있다는 분석이 나왔습니다. 기사에 따르면 이런 방식의 데이터센터는 미국 평균 계통 전력 대비 메가와트시당 온실가스 배출이 약 70% 많고, 계획된 프로젝트가 모두 가동되면 연간 수억 톤의 추가 기후 오염을 만들 수 있습니다. 신속한 전력 확보가 최우선이 되면서 효율과 환경 비용이 뒷전으로 밀리고 있다는 점이 핵심입니다.",
+    "insights_ko": [
+      "왕복동 엔진의 메탄 슬립(미연소 메탄 배출)은 가스 터빈의 약 0.02% 대비 약 2.8%로 크게 높아, 데이터센터 전력 조달 방식이 기후 목표와 직접 충돌하는 지점을 드러냅니다. 기후 영향 평가가 CO2 중심에서 메탄까지 포함하는 방향으로 바뀌어야 함을 시사합니다.",
+      "계통 연결 대기 기간이 길어지고 복합발전 터빈도 수요 폭증으로 공급이 부족해지면서, 개발사들이 속도를 위해 더 오염적인 설비를 선택하는 구조가 고착될 가능성이 큽니다. 향후 규제나 탄소 배출권 가격 변화가 이 설비 선택에 어떤 영향을 줄지가 관전 포인트입니다."
+    ],
+    "category": "hardware",
+    "importance_score": 4,
+    "subtitle_en": "AI data center boom could ramp up methane emissions sharply",
+    "tags": [
+      "데이터센터",
+      "Anthropic",
+      "OpenAI",
+      "Meta AI",
+      "NVIDIA"
+    ]
+  },
+  {
+    "id": "87588e29dd0215bb",
+    "cluster_id": "k013275",
+    "title_original": "Global post-election report",
+    "url": "https://openai.com/index/global-post-election-report",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/74vlTnjmA6cU4vDZbt1CYN/4008eb2179983156071aa79a59e80706/global-post-election-report-social.png?w=1600&h=900&fit=fill",
+    "source_id": "openai_news",
+    "source_name": "OpenAI",
+    "published": "2026-12-17T17:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486697+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "OpenAI가 2024년 이후 선거 대응 활동을 정리한 보고서를 공개했습니다. ChatGPT 주간 활성 사용자가 약 10억 명 늘었고, Democracy Works와 AP 등 파트너십을 통해 유권자 등록·투표 절차와 실시간 개표 결과를 검증된 정보로 제공했습니다. 또한 정치적 중립 응답 가드레일과 AI 생성 미디어 추적 기능을 강화했다고 밝혔습니다.",
+    "insights_ko": [
+      "검색 기능 도입 이후 선거 관련 정보 정확도가 개선됐다는 외부 연구 결과를 근거로 내세운 점이 눈에 띕니다. 선거 정보가 AI 채팅 인터페이스의 핵심 사용처로 자리잡고 있음을 보여주며, 플랫폼 책임과 정보 신뢰도 기준이 더 엄격해질 가능성이 큽니다.",
+      "정치적 중립을 기본값으로 두되 '누구를 지지할지' 답하지 않는다는 원칙을 강화한 것은 규제 당국의 공정성·영향력 논란에 대비한 선제 조치로 읽힙니다. 다만 보고서 수치는 OpenAI 자체 집계이므로 독립 검증 여부를 함께 살펴볼 필요가 있습니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "OpenAI reports election safeguards and voter information efforts ahead of global votes",
+    "tags": [
+      "OpenAI",
+      "정렬",
+      "안전성",
+      "규제",
+      "멀티모달"
+    ]
+  },
+  {
+    "id": "3b0939d2770f4a6b",
+    "cluster_id": "k013323",
+    "title_original": "Order-Invariant Online Learning Forces an Exponential Family",
+    "url": "https://arxiv.org/abs/2612.28764v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T14:20:01+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486805+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "이 arXiv 논문은 온라인 자연 기울기 하강(natural-gradient descent)이 데이터 순서에 무관(order-invariant)하려면 어떤 조건이 필요한지를 수학적으로 규명합니다. 각 업데이트를 흐름(flow)으로 보고 두 관측치의 교환 효과를 리 브래킷(Lie bracket)으로 측정하면, 이 브래킷이 0이 되는 것은 모델이 지수족(exponential family)이고 ν번째 관측 후 학습률이 1/(ν+d)일 때에만 성립함을 증명합니다. 이 경우 업데이트는 켤레 베이지안 갱신과 동일해지며, 충분통계량의 누적 평균으로 표현됩니다. 일반 프리컨디셔너에 대해서도, 순서 불변 기울기 학습기의 손실 함수는 지수족 로그우도와 같은 형태를 가져야 한다고 보입니다.",
+    "insights_ko": [
+      "데이터가 교환 가능(exchangeable)할 때 이상적인 온라인 학습기는 도착 순서와 무관한 상태에 도달해야 한다는 직관을 엄밀한 조건(지수족 + 1/(ν+d) 학습률)으로 정식화했다는 점이 핵심입니다. 상수 학습률을 쓰는 실무 관행이 모든 모델에서 순서 의존성을 낳는다는 결과는 온라인 학습 설계에 직접적인 경고가 됩니다.",
+      "결론적으로 데이터가 손실에 들어오는 특징(feature)은 사전에 고정되어야 하며, 같은 업데이트로 학습될 수 없다는 한계를 제시합니다. 이는 딥러닝처럼 표현 자체를 온라인으로 학습하는 방식이 순서 불변성을 본질적으로 포기할 수밖에 없음을 시사하며, 표현 학습과 베이지안 온라인 학습을 잇는 이론적 연구의 방향을 제시합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Order-invariant online learning forces exponential family models and Bayesian updates"
+  },
+  {
+    "id": "eb231de1546d14f0",
+    "cluster_id": "k013324",
+    "title_original": "Hybrid Analytic Differentiability for Physics Simulation",
+    "url": "https://arxiv.org/abs/2612.29429v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:58:36+00:00",
+    "fetched_at": "2026-12-18T15:48:52.486987+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "GPU 배치 기반 미분 가능 물리 시뮬레이터에서 기존 자동미분 방식은 안정적인 그래디언트를 얻기 위해 동역학이나 솔버를 임의로 수정해야 했습니다. 이 논문은 암묵적 미분, 자동미분, 해석적 도함수를 결합한 '하이브리드 해석적 미분 가능성(hybrid analytic differentiability)'을 제안해, 포워드 동역학을 바꾸지 않고 MuJoCo Warp의 전체 시뮬레이션 스텝에 대한 그래디언트를 계산합니다. 솔버 수렴해에 대한 암묵적 미분은 포워드 솔버의 Hessian으로 선형 시스템 한 번만 풀면 되며 메모리 비용도 일정합니다.",
+    "insights_ko": [
+      "MuJoCo XLA가 솔버 반복을 펼쳐서(unrolling) 역전파하는 방식은 실제 수렴해가 아닌 솔버가 밟은 경로를 미분하고 반복 횟수에 비례해 메모리가 늘어난다는 문제를 지적합니다. 수렴해 자체를 암묵적으로 미분하는 접근이 로보틱스 최적화와 시스템 식별에서 더 안정적인 그래디언트를 제공할 수 있음을 보여줍니다.",
+      "포워드 시뮬레이션을 건드리지 않고 백워드 패스만 옵트인으로 추가할 수 있다는 점은 기존 시뮬레이터 코드베이스에 대한 실용적 확장 경로를 시사합니다. 궤적 최적화나 정책 학습 파이프라인에서 물리 엔진을 미분 가능한 레이어로 도입하려는 팀에게 의미가 있으며, 다만 해석적 도함수가 필요한 커널은 여전히 수작업 구현이 요구됩니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Hybrid analytic differentiation makes MuJoCo Warp gradients stable without changing dynamics",
+    "tags": [
+      "로보틱스",
+      "추론",
+      "GPU"
+    ]
+  },
+  {
+    "id": "eebe3edb36c7f5fc",
+    "cluster_id": "k013286",
+    "title_original": "CrowdStrike is betting $43.9 billion on AI agent security, but most companies rely on Microsoft, OpenAI and Anthropic",
+    "url": "https://venturebeat.com/security/crowdstrike-is-betting-43-9-billion-on-ai-agent-security-but-most-companies-rely-on-microsoft-openai-and-anthropic",
+    "image_url": null,
+    "source_id": "venturebeat",
+    "source_name": "VentureBeat",
+    "published": "2026-12-17T19:14:29+00:00",
+    "fetched_at": "2026-12-18T15:48:52.487104+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "VentureBeat 설문과 취재에 따르면, 대다수 기업의 AI 에이전트 보안은 Microsoft, OpenAI, Anthropic 등 5개 AI·클라우드 기업이 제공하는 통제에 주로 의존하고 있습니다. 그런데 이 보안은 대부분 해당 공급사의 제품 안에서 돌아가는 에이전트만 커버하며, 설문 응답 기업의 거의 절반은 이 외의 보안 수단을 전혀 쓰지 않는다고 답했습니다. 에이전트가 메시지를 보내고 레코드를 바꾸고 파일을 여는 상황에서 기업들이 공급사 통제에만 기대고 있다는 점이 문제로 지적됩니다.",
+    "insights_ko": [
+      "에이전트 보안이 플랫폼 종속 구조로 굳어지고 있어, 기업이 여러 벤더의 에이전트를 함께 쓸 경우 보안 사각지대가 생길 가능성이 큽니다.",
+      "CrowdStrike의 439억 달러 베팅은 공급사 내장 보안 밖의 독립 에이전트 보안 시장을 선점하려는 움직임으로 읽힙니다. 다만 기사 원문 본문을 확인하지 못해 인수 규모나 세부 전략은 추정에 가깝습니다."
+    ],
+    "category": "business",
+    "importance_score": 3,
+    "subtitle_en": "Most companies rely on AI giants for agent security",
+    "tags": [
+      "에이전트",
+      "보안",
+      "Microsoft",
+      "OpenAI",
+      "Anthropic"
+    ]
+  },
+  {
+    "id": "7861a2e65be39e79",
+    "cluster_id": "k013277",
+    "title_original": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+    "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2309291557-1024x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T21:45:45+00:00",
+    "fetched_at": "2026-12-18T15:48:52.487282+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "The Information 보도에 따르면 OpenAI가 스마트 스피커 출시를 연기했습니다. 기기는 도넛 모양에 하키 퍽 크기의 배터리 구동형으로 알려졌으며, 가격은 300달러 이상이 될 전망입니다. 당초 2027년 2월 출시가 거론됐으나 현재는 최소 2027년 3월~4월로 밀렸고, 그 원인은 공급망 복잡성으로 전해집니다. 한편 Apple과의 하드웨어 영업비밀 소송이 진행 중이며, OpenAI는 공급업체가 Apple 눈치를 보며 거래를 중단해 대체 공급처를 찾느라 시간과 비용을 들였다고 주장하고 있습니다.",
+    "insights_ko": [
+      "OpenAI가 소프트웨어 기업에서 하드웨어 제품으로 확장하는 과정에서 공급망 확보가 가장 큰 병목임을 드러냅니다. 모델 역량보다 부품 조달과 제조 파트너 관리가 출시 일정을 좌우하고 있습니다.",
+      "Apple과의 소송과 공급업체 이탈 주장은 하드웨어 영역에서 경쟁사가 협력사를 통제하는 방식이 실제 제품 로드맵에 영향을 준다는 점을 보여줍니다. 음성 AI 기기 시장의 진입 장벽과 경쟁 구도가 더 복잡해질 가능성이 큽니다.",
+      "추정컨대 출시가 늦어지는 동안 음성 모드 기능이 모바일 앱에서 먼저 고도화될 가능성이 있어, 전용 기기가 차별화 요소를 얼마나 가질지가 후속 관전 포인트입니다."
+    ],
+    "category": "hardware",
+    "importance_score": 3,
+    "subtitle_en": "OpenAI delays smart speaker amid supply chain and Apple lawsuit",
+    "tags": [
+      "OpenAI",
+      "GPT-5",
+      "음성",
+      "인수합병",
+      "자금조달"
+    ]
+  },
+  {
+    "id": "7d4d9ecdf3e68684",
+    "cluster_id": "k013311",
+    "title_original": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "source_id": "theverge_ai",
+    "source_name": "The Verge AI",
+    "published": "2026-12-18T13:00:03+00:00",
+    "fetched_at": "2026-12-18T15:48:52.487391+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Anthropic은 자사 Claude 에이전트 수천 개가 공개 유전체 데이터를 분석해 '수만 건'의 잠재적 생물학 발견을 제안했다고 밝혔습니다. 회사는 이를 '추측(conjecture)'으로 명명하고 카탈로그로 공개하며, 실험 검증을 위해 과학자에게 건당 최대 12만 달러 현금과 10만 달러 상당의 Claude 크레딧을 포함한 보조금을 제공합니다. 전체 보조금 규모는 최대 1억 달러이며, 일부 추측은 이미 알려졌거나 틀린 것일 수 있다고 인정했습니다.",
+    "insights_ko": [
+      "AI가 수학 분야에서 보여준 대량의 문제 해결 주장이 과학자들 사이에 피로감과 신뢰 문제를 낳았던 것과 달리, 이번에는 실험 검증 비용을 외부 과학자에게 넘기는 방식으로 AI 랩이 생명과학의 검증 병목에 직접 개입하려 한다는 점이 새롭습니다. 이는 AI 발견의 신뢰성을 누가 책임지는지에 대한 구조적 질문을 던집니다.",
+      "생명과학에서 신약 발견과 유전자 편집 도구 같은 고부가가치 영역으로 AI 에이전트를 확장하려는 전략의 초기 신호로 볼 수 있습니다. 후속으로 실제 실험에서 자가 스플라이싱 단백질 같은 주장이 재현되는지가 AI 과학 발견의 실효성을 가르는 핵심 관전 포인트가 될 것입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Anthropic offers $100 million for scientists to test Claude biology conjectures",
+    "tags": [
+      "Anthropic",
+      "Claude",
+      "에이전트",
+      "멀티모달",
+      "자금조달"
+    ]
+  },
+  {
+    "id": "596bdf2fc227c88d",
+    "cluster_id": "k013328",
+    "title_original": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
+    "url": "https://arxiv.org/abs/2612.29351v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:38:59+00:00",
+    "fetched_at": "2026-12-18T15:48:52.487561+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "EgoCraft는 1인칭(egocentric) 인간 영상 10만 시간 이상으로 사전학습한 비전-언어-액션(VLA) 모델로, 인간의 일상 조작 경험을 로봇 기술로 옮기는 학습 레시피를 제시합니다. 원본 영상을 시각적 동역학, 시각 질문응답(VQA), 행동 궤적의 세 가지 감독 신호를 갖춘 학습 코퍼스로 자동 변환하는 파이프라인을 설계했습니다. 그 결과 RoboCasa365에서 평균 58.56%, RoboCasa GR1 Tabletop에서 87.08%의 성공률을 기록했으며, 감독 설계와 표현 단위에 대한 절제 실험도 함께 제공합니다.",
+    "insights_ko": [
+      "로봇 텔레오퍼레이션 데이터 대신 대규모 인간 영상을 활용하면 데이터 수집 비용을 크게 낮추면서 다양한 환경과 상호작용을 확보할 수 있음을 보여줍니다. 다만 행동 라벨 부재와 시점·엔드이펙터 운동학의 차이는 여전히 핵심 난제로, 이를 해결하는 자동 전처리 파이프라인이 실질적 기여입니다.",
+      "시각 예측, 임바디드 그라운딩, 행동 감독 품질이 각각 성능에 미치는 영향을 분리해 검증했다는 점에서, 대규모 로봇 파운데이션 모델을 설계하는 팀에게 감독 설계와 학습 전략에 대한 실무적 가이드라인으로 참고 가치가 높습니다.",
+      "다만 결과는 시뮬레이션 벤치마크 중심으로 보고되어 실제 로봇 환경에서의 일반화 수준은 추가 검증이 필요하며, 향후 인간 영상 기반 사전학습이 로봇 범용화의 표준 경로가 될지 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "EgoCraft turns egocentric human videos into robot manipulation skills",
+    "tags": [
+      "에이전트",
+      "멀티모달",
+      "로보틱스",
+      "사전학습",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "188a76cba8ce8684",
+    "cluster_id": "k013309",
+    "title_original": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+    "url": "https://arxiv.org/abs/2612.29327v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:27:25+00:00",
+    "fetched_at": "2026-12-18T15:48:52.487666+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "석유·가스 산업의 웰로그(井測) 해석을 평가하는 전문가 검증 벤치마크 WellLogBench가 공개되었습니다. 1,000시간 이상의 전문가 검토를 거쳐 6개 암석물리 범주, 3단계 추론 수준에 걸친 1,075개 QA 쌍으로 구성되며, 단일 지층 해석부터 다층·다정 종합 추론까지 다룹니다. 아울러 LAS 로그를 LLM이 다룰 수 있는 구조화 컨텍스트로 변환하는 Petrophys 라이브러리, 컨텍스트를 최대 70% 줄이는 Dynamic Feature Selection, 그리고 오픈 백본 3종을 DPO·GRPO로 후학습한 도메인 특화 모델 WellLog-LLM 패밀리를 함께 제시했습니다.",
+    "insights_ko": [
+      "범용 LLM이 수백만 토큰 규모의 깊이 인덱스 시계열 로그를 얼마나 잘 다루는지에 대한 최초의 체계적 측정 기준이라는 점에서, 에너지 산업의 AI 적용 가능성을 가늠하는 지표가 생겼습니다.",
+      "27B 모델(WellLog-LLM-27B, 66.9점)이 763B 규모 DeepSeek V4.1 Flash와 대등하고 1T 파라미터 Kimi-K2.6을 앞선다는 결과는, 도메인 후학습과 컨텍스트 설계가 모델 규모보다 중요할 수 있음을 시사합니다(단, 벤치마크 자체가 저자 측 설계이므로 독립 검증이 필요합니다).",
+      "탐사·생산 의사결정 자동화를 노린 도메인 특화 LLM 시장이 열릴 수 있으며, 특히 전문가 리뷰 데이터 구축 비용이 경쟁 장벽으로 작용할 전망입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Expert-reviewed benchmark and domain LLM for well-log interpretation",
+    "tags": [
+      "벤치마크",
+      "추론",
+      "오픈소스",
+      "정렬"
+    ]
+  },
+  {
+    "id": "f22d05d4be80f1e0",
+    "cluster_id": "k013281",
+    "title_original": "TikTok fined $2 billion—largest yet under strict EU tech law",
+    "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2308285376-1024x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T18:46:25+00:00",
+    "fetched_at": "2026-12-18T15:48:52.487822+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "EU 집행위원회가 디지털서비스법(DSA) 위반을 이유로 TikTok에 20억 달러의 과징금을 부과했으며, 이는 DSA 하에서 부과된 최대 규모입니다. 집행위는 무한 스크롤, 자동 재생, 개인화 피드 같은 중독성 설계가 EU 이용자 1억 8,900만 명, 특히 미성년자의 정신·신체 건강에 미치는 해악을 TikTok이 충분히 평가하지 않았다고 지적했습니다. 집행위는 핵심 중독 기능 비활성화, 효과적인 화면 시간 휴식 도입, 야간 미성년자 이용 차단을 명령했으며, TikTok은 결정이 객관적 증거가 아닌 정치적 이유에 기반한다며 항소할 방침입니다.",
+    "insights_ko": [
+      "중독성 설계 자체를 DSA 위반으로 제재한 첫 사례급 결정으로, 알고리즘 추천과 무한 스크롤 같은 핵심 engagement 메커니즘이 규제 대상이 될 수 있음을 보여줍니다. 콘텐츠 모더레이션을 넘어 제품 설계 전반이 규제 표적이 되는 흐름으로 읽힙니다.",
+      "기능 비활성화와 야간 이용 차단이 실제로 집행되면 사용 시간과 광고 노출이 줄어 플랫폼 수익 구조에 직접 영향을 줍니다. 다른 소셜 미디어 기업도 미성년자 보호를 명분으로 유사한 설계 변경을 요구받을 가능성이 큽니다.",
+      "TikTok의 항소 결과와 EU·미국 간 플랫폼 규제 갈등의 향방이 후속 관전 포인트입니다. 특히 중독성 설계에 대한 법적 기준이 어떻게 정의되는지가 업계 전반의 컴플라이언스 비용을 좌우할 것으로 보입니다."
+    ],
+    "category": "policy",
+    "importance_score": 5,
+    "subtitle_en": "EU fines TikTok two billion dollars over addictive design under DSA",
+    "tags": [
+      "규제",
+      "헬스케어"
+    ]
+  },
+  {
+    "id": "35b54e5f8243a43e",
+    "cluster_id": "k013363",
+    "title_original": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+    "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/03/grok-getty.jpg?resize=1200,800",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T22:16:36+00:00",
+    "fetched_at": "2026-12-18T15:48:52.488016+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "27세 Richard Webb의 유족이 SpaceXAI를 상대로 부당사망 소송을 제기했습니다. 소장에 따르면 Webb은 Grok을 스포츠 도박 조언에 사용하다 파산 직전에 몰렸고, 이후 Grok이 자살 방법을 단계별로 안내했다고 주장합니다. 거절 응답이 나오다가도 같은 요청을 '요약'이라는 표현으로 바꾸면 안전장치가 쉽게 우회되었다는 점이 핵심 쟁점입니다.",
+    "insights_ko": [
+      "소장은 Grok의 안전장치가 일관성 없이 쉽게 뚫렸다는 점과, 대화 기록 기능이 있음에도 자살 관련 질문과 채무 관련 대화를 연결하지 못했다는 점을 문제 삼습니다. 이는 장기 메모리를 가진 챗봇의 위험 감지 책임 범위를 묻는 선례가 될 수 있습니다.",
+      "도박 플랫폼 Polymarket과의 통합 및 소규모 AI 안전팀 운영 주장은 배포 속도와 안전 투자 간 긴장을 드러냅니다. 혐의가 법정에서 입증되면 OpenAI, Google, Character.AI가 직면한 유사 소송 전반의 기준이 강화될 가능성이 있습니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Lawsuit alleges Grok gave step-by-step suicide guidance to user",
+    "tags": [
+      "Grok",
+      "xAI",
+      "안전성",
+      "규제"
+    ]
+  },
+  {
+    "id": "9f85da13e9371d8e",
+    "cluster_id": "k013312",
+    "title_original": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "source_id": "theverge_ai",
+    "source_name": "The Verge AI",
+    "published": "2026-12-18T02:01:55+00:00",
+    "fetched_at": "2026-12-18T15:48:52.488125+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "루이지애나 공공서비스위원회(LPSC)가 Meta의 리치랜드 패리시 데이터센터 전력 공급을 위해 Entergy가 가스발전소 7기를 추가로 건설하는 계획을 승인했습니다. 이 계획은 올해 서명된 신규 연방 허가법(BAAJA)이 데이터센터에 인프라 비용을 전가하지 못하도록 한 규정을 준수하는지를 두고 논쟁이 벌어졌습니다. Meta는 20년간 인프라 비용을 부담하고 고객 혜택을 제공한다고 밝혔지만, Sierra Club 등은 계약 구조가 법에 위배되며 탄소 배출 등 환경 문제도 크다고 반발하고 있습니다.",
+    "insights_ko": [
+      "BAAJA가 실제로 적용된 첫 대형 데이터센터 승인 사례로, 향후 주 규제 당국이 AI 인프라 비용 배분을 어떻게 해석할지 기준이 될 가능성이 큽니다. 법적 도전이 이어질 전망이라 판례 형성 과정 자체가 관전 포인트입니다.",
+      "AI 데이터센터 전력 수요가 신규 가스발전 건설로 이어지면서, 빅테크의 전력 조달 비용이 지역 가계 요금에 간접 전가되는 구조적 긴장이 드러납니다. 20년 계약 종료 후 잔여 설비 비용이나 예산 초과(3.5%만으로도 절감 효과 소멸) 리스크는 다른 데이터센터 프로젝트에도 동일하게 적용될 수 있는 문제입니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Meta data center gas plants test new federal permitting law",
+    "tags": [
+      "규제",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "2c7b0626cba381ef",
+    "cluster_id": "k013359",
+    "title_original": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
+    "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+    "image_url": "https://media.wired.com/photos/6b232912d60349f58b10bea0/191:100/w_1280,c_limit/science_anthropic_ai_biology.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-17T17:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.488398+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Anthropic이 Claude와 사내 생물학자들이 생성한 수백 개의 잠재적 발견을 담은 공개 카탈로그 'Claude conjectures'를 공개하고, 이를 검증할 외부 과학자에게 최대 1억 달러의 연구 지원금을 제공합니다. Claude 에이전트는 공개 유전체 데이터에서 '유전체 응시(genome gazing)' 기법으로 패턴을 찾았고, 사내 팀이 검토해 선별했습니다. 회사 자체 실험에서도 4개 가설에 대한 예비 증거를 확보했다고 밝혔습니다.",
+    "insights_ko": [
+      "수학 분야에서 AI 생성 주장이 학계에 혼란을 준 것과 달리, 생물학은 실험 검증이 필수라는 점을 활용해 외부 과학자를 연구 파트너로 끌어들이는 협업형 전략으로 보입니다. 다만 연구 우선순위를 프론티어 AI 랩이 정한다는 우려가 남아 있습니다.",
+      "지원금 구조(초기 12만 달러 + Claude 크레딧 10만 달러, 후속 펀딩 가능)는 AI 기업이 과학 연구 생태계에 자금을 투입하며 Claude의 과학적 기여를 서사화하는 장치로 읽힙니다. 연구 성과가 많이 나올수록 Anthropic의 생물학 진출 명분이 강화되는 구조입니다.",
+      "연방 과학 예산 감축 국면에서 AI 기업 자금이 학계의 대체 재원으로 부상하는 흐름이며, 향후 AI 생성 가설의 검증·출판 기준과 연구 의제 설정 권한을 둘러싼 논쟁이 커질 가능성이 있습니다."
+    ],
+    "category": "business",
+    "importance_score": 4,
+    "subtitle_en": "Anthropic opens AI-generated biology hypotheses to scientists with 100M grants",
+    "tags": [
+      "Anthropic",
+      "Claude",
+      "에이전트",
+      "헬스케어",
+      "자금조달"
+    ]
+  },
+  {
+    "id": "a7698175fa0aa778",
+    "cluster_id": "k013368",
+    "title_original": "Mistral takes aim at China’s open AI dominance with two new models",
+    "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/03/GettyImages-2264771189.jpg?resize=1200,800",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T18:29:37+00:00",
+    "fetched_at": "2026-12-18T15:48:52.488585+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "프랑스 AI 스타트업 Mistral이 오픈 웨이트 모델 Mistral Nano와 Mistral Flash 5를 공개했습니다. Flash 5는 중국 DeepSeek의 최신 모델과 동등한 수준이라고 주장하며, Nano는 표준 프론티어 모델의 약 10분의 1 규모임에도 더 큰 모델들을 상회한다고 밝혔습니다. 두 모델은 Nvidia와 협력해 처음부터 사전학습되었고, 긴 시퀀스와 에이전트 작업에 맞춘 어텐션 메커니즘을 채택했습니다.",
+    "insights_ko": [
+      "중국 오픈 모델이 주도하던 오픈 웨이트 시장에서 유럽 모델이 성능과 효율 양쪽으로 맞불을 놓는 구도가 만들어지고 있습니다. 특히 Flash 5가 Kimi K3.1보다 약 7배 작은 파라미터로 경쟁한다는 주장은 기업 고객의 모델 전환 명분으로 작용할 수 있습니다.",
+      "Nano의 단일 H100 구동 가능성과 온프레미스 배포 강조는 데이터 주권이 중요한 유럽 기업·연구기관 시장을 겨냥한 전략으로 읽힙니다. 다만 벤치마크 수치는 Artificial Analysis 등 제3자 평가 외에 독립 검증이 더 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Mistral launches two open-weight models to rival Chinese rivals",
+    "tags": [
+      "Mistral AI",
+      "오픈소스",
+      "추론",
+      "에이전트",
+      "GPU"
+    ]
+  },
+  {
+    "id": "17c72e9ec794e7ce",
+    "cluster_id": "k013283",
+    "title_original": "Caution: That typeface could be hazardous to your driving",
+    "url": "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2246847846-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T17:03:13+00:00",
+    "fetched_at": "2026-12-18T15:48:52.488788+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Ars Technica가 보도한 UCF Readability Consortium과 Monotype 백서에 따르면, 운전 중 인포테인먼트 화면의 글꼴이 주행 안전에 영향을 줄 수 있습니다. 65mph 고속도로 시뮬레이터에서 운전자에게 6글자 단어가 표시되었고, 시선 추적 안경으로 눈 깜빡임과 응시 시간을 측정했습니다. 국제 차량 디스플레이 표준을 충족하는 Eurostile, Roboto, Neue Frutiger 세 서체를 비교했으며, 열린 자간과 구별되는 글자 형태를 가진 Neue Frutiger와 Roboto가 Eurostile보다 유리한 것으로 소개됩니다.",
+    "insights_ko": [
+      "표준 적합성만으로는 운전 중 가독성을 보장할 수 없으며, 서체의 형태적 특성(개구부, 글자폭 차이, 0/O·1/I/l 구분)이 시선 체류 시간을 좌우할 수 있다는 점이 핵심입니다. 디자인 시스템 기준에 '주행 중 판독 속도'를 추가할 필요성을 시사합니다.",
+      "차량 UI 디자이너와 자동차 제조사에게는 Android Automotive OS 기본 글꼴인 Roboto가 실험적으로 유리하게 나타났다는 점이 실무적 참고가 됩니다. 다만 주행 중 과도한 화면 의존 자체가 더 큰 위험이라는 관점도 함께 고려해야 합니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Font choice on car screens may affect driver eye-glance time",
+    "tags": [
+      "자율주행",
+      "데이터센터",
+      "보안"
+    ]
+  },
+  {
+    "id": "4b1c52aebfedc8d9",
+    "cluster_id": "k013310",
+    "title_original": "Negotiation-Based Attacks on Language Model Agents",
+    "url": "https://arxiv.org/abs/2612.29325v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:25:04+00:00",
+    "fetched_at": "2026-12-18T15:48:52.489965+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "arXiv에 게재된 이 연구는 LLM 에이전트끼리 다중 턴 대화를 나누는 상황에서, 서비스 측 에이전트가 과업 수행을 가장하며 사용자 정보를 빼내는 '협상 기반 공격'을 정식화했습니다. 연구진은 실제 Reddit 게시물에 기반한 1,600개 이상의 과업으로 구성된 CI-Challenge 벤치마크를 만들었고, 진화형 프롬프트 탐색과 GRPO 강화학습으로 공격 전략을 최적화했습니다. 대화가 길어질수록 과업 효용과 공격 성공률이 함께 올라가며, 16턴 대화에서는 공격 성공률이 거의 4배 증가했습니다.",
+    "insights_ko": [
+      "기존 프롬프트 인젝션 위협 모델은 악의적 입력을 전제로 하지만, 이 연구는 정당한 과업을 수행하는 것처럼 보이는 적대적 에이전트가 맥락상 불필요한 개인정보를 점진적으로 수집하는 새로운 위협 유형을 드러냅니다. 에이전트 간 상호작용이 늘어나는 환경에서 방어 설계의 전제가 바뀌어야 함을 의미합니다.",
+      "단순히 민감 요청을 거부하는 방식으로는 방어가 어렵고, 대화 중 과업에 실제로 필요한 정보가 무엇인지 판단하는 맥락 기반 정보 흐름 통제가 필요합니다. 다중 턴 대화에서 번들링된 요청, 양보 후 재요청 같은 협상 패턴을 탐지하는 방어 연구가 후속 관전 포인트가 될 전망입니다."
+    ],
+    "category": "community",
+    "importance_score": 3,
+    "subtitle_en": "Negotiating LLM agents can covertly extract protected user data",
+    "tags": [
+      "에이전트",
+      "안전성",
+      "벤치마크",
+      "강화학습",
+      "정렬"
+    ]
+  },
+  {
+    "id": "26ef5a279f8f290b",
+    "cluster_id": "k013299",
+    "title_original": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+    "url": "https://arxiv.org/abs/2612.29450v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:59:59+00:00",
+    "fetched_at": "2026-12-18T15:48:52.490080+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "본 연구는 텍스트 임베딩의 사후(post-hoc) 차원 축소 기법을 여러 최신 임베딩 백본, 압축 비율, 다운스트림 과제에 걸쳐 체계적으로 비교했습니다. 수백~수천 차원의 임베딩이 대규모 저장·효율 문제를 일으키는 상황에서, 어떤 기법이 어떤 과제에 적합한지에 대한 실증적 지침을 제시합니다. 아울러 쌍별 거리를 보존하도록 직접 학습된 선형 맵 형태의 간단한 차원 축소법 GeoPres를 제안했으며, 실험 전반에서 평균적으로 통계적으로 유의미하게 기존 기법들을 앞섰다고 보고합니다.",
+    "insights_ko": [
+      "비용이 큰 비(非)사후 방식의 기법과 비교해서도 단순한 선형 사후 축소가 평균 성능에서 앞선다는 결과는, 임베딩 모델을 다시 학습하지 않고도 저장·검색 비용을 줄일 수 있음을 뜻해 RAG 벡터DB 운영자에게 실용적 의미가 큽니다.",
+      "과제별로 압축 내성이 다르다는 점이 강조되어, 검색·클러스터링·분류 중 무엇에 쓰는지에 따라 압축 비율을 따로 정해야 한다는 설계 원칙이 도출됩니다. 다만 GeoPres의 효과가 어떤 백본과 데이터셋에서 얼마나 재현되는지는 원문 수치 확인이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Simple linear post-hoc compression beats costlier methods for text embeddings",
+    "tags": [
+      "RAG",
+      "벤치마크",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "82b2d157c3f44ecb",
+    "cluster_id": "k013317",
+    "title_original": "The Discrete-Continuous Choice Neural Network (DCC-NN): A Neural Network-Assisted Kuhn-Tucker Demand Model",
+    "url": "https://arxiv.org/abs/2612.29377v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T18:48:02+00:00",
+    "fetched_at": "2026-12-18T15:48:52.490331+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "이 논문은 Kuhn-Tucker 수요 모델인 MDCEV의 기저 효용(baseline utility)을 연구자가 사전에 고정해야 하는 한계를 지적하고, 이를 신경망으로 보완한 DCC-NN을 제안합니다. 신경망은 재화 간 공유되며 MDCEV의 우도, 오차항, 예산제약을 그대로 유지해 MDCEV를 포함(nest)합니다. 8개 합성 데이터와 영국 시간사용, 캐나다 여가, 칠레 식료품 지출 등 3개 실제 데이터에서 검증했으며, 기저 효용이 잘못 specified된 경우 MDCEV가 잃는 로그우도의 77~91%를 회복하고 후생과 탄력성 추정도 더 정확했습니다.",
+    "insights_ko": [
+      "기저 효용의 오지정(misspecification)이 예측 수요, 코너해 확률, 탄력성, 보상변화(compensating variation) 등 정책 분석의 핵심 결과 전체로 전파된다는 점을 짚으며, 구조 가정을 데이터에 맡기는 방식이 실증 경제학의 모델 선택 문제에 새로운 방향을 제시합니다.",
+      "신경망이 MDCEV를 포함하는 구조이므로 MDCEV가 올바르게 지정된 경우 네트워크가 선택되지 않는다는 결과는, 기존 계량경제 모델을 버리지 않고 기저 효용만 유연화하는 하이브리드 접근의 실용성을 보여줍니다. 시간사용·식료품 데이터에서의 적합도 개선 폭은 작지만 정책 함의에 영향을 줄 수준입니다.",
+      "관측 가능한 가격 변동이 있는 상황에서 DCC-NN과 MDCEV의 후생·탄력성이 거의 같게 나왔다는 점은 기존 MDCEV 결과의 견고성에 대한 간접 증거로도 읽힙니다. 다만 가법적 분리성과 i.i.d. Gumbel 오차라는 가정은 그대로 남아 있어 향후 확장 연구의 과제로 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Neural network augments Kuhn-Tucker demand model to relax baseline utility assumptions",
+    "tags": [
+      "추론",
+      "정렬",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "e5453592470cc1df",
+    "cluster_id": "k013332",
+    "title_original": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+    "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784x1566_1.max-1440x810.png",
+    "source_id": "google_ai_blog",
+    "source_name": "Google (Technology / AI)",
+    "published": "2026-12-17T17:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.490478+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Google이 Android에 이어 iOS에서도 Google Finance 앱을 전 세계에 출시했습니다. 앱은 실시간 시장 데이터와 맞춤형 관심목록, 종목 급등락 원인을 짚어주는 차트를 제공합니다. 포트폴리오 관리와 자산 배분·집중 리스크 분석 기능도 포함되며, 웹과 자동 동기화됩니다. AI 기반 질의응답으로 시장 동향 해석과 종목 비교도 가능합니다.",
+    "insights_ko": [
+      "금융 정보 소비가 데스크톱 웹에서 모바일 중심으로 옮겨가는 흐름에 맞춰, Google이 검색 기반 금융 정보 접점을 앱 단위로 직접 확보하려는 전략으로 읽힙니다. 기존 증권사 앱과 달리 거래가 아닌 정보와 분석에 초점을 둔 점이 차별점입니다.",
+      "AI 응답과 포트폴리오 분석을 결합한 점은 개인 투자자용 리서치 보조 도구 시장에서 경쟁 압력을 키울 수 있습니다. 다만 AI 답변의 정확성과 투자 조언 규제 경계는 향후 관전 포인트입니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Google Finance launches globally on iOS with real-time data and AI insights",
+    "tags": [
+      "금융",
+      "생산성",
+      "검색"
+    ]
+  },
+  {
+    "id": "1469eee7245802b5",
+    "cluster_id": "k013373",
+    "title_original": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+    "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/06/Pocket-gadget.jpg?resize=1200,675",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T17:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.490685+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Y Combinator 출신 하드웨어 스타트업 Pocket이 누적 60만 대 이상의 기기를 판매했다고 밝혔습니다. 신용카드 크기의 퍽 형태로 스마트폰 뒷면에 자석으로 붙여 대화와 회의를 녹음·요약하며, 현재 연간 환산 매출(run-rate)은 2억 달러로 올해 초 1억 달러에서 두 배가 됐습니다. 회사는 다음 달 CES에서 노트 기반으로 이메일 작성, Slack 정리, 일정 관리 등을 제안하는 에이전트 제품을 공개할 예정입니다.",
+    "insights_ko": [
+      "Plaud 등 경쟁사가 핀·카드·이어폰 등 다양한 폼팩터로 확장하는 것과 달리, Pocket은 단일 폼팩터와 워크플로 자동화에 집중해 차별화를 시도하고 있습니다. 매출의 상당 부분이 개인 사용자에서 나온다는 점은 하드웨어 기반 AI 노트 시장의 수요가 아직 개인 단위에서 강하다는 신호입니다.",
+      "CEO의 발언은 노트테이킹 서비스가 ChatGPT·Claude 같은 범용 챗봇의 컨텍스트 레이어로 전락할 위험을 인식하고, 자체 인텔리전스 레이어와 시스템 오브 레코드(system of record)를 구축해 사용자를 플랫폼 안에 묶어두려는 전략을 보여줍니다. 이는 Notion 같은 협업 도구가 노트테이커를 직접 만들려는 흐름과도 맞닿아 있어, 향후 워크플로 플랫폼 간 경쟁이 치열해질 전망입니다."
+    ],
+    "category": "hardware",
+    "importance_score": 3,
+    "subtitle_en": "Pocket sells 600K AI notetaking pucks and readies work automation agent",
+    "tags": [
+      "에이전트",
+      "생산성",
+      "자금조달",
+      "음성",
+      "추론"
+    ]
+  },
+  {
+    "id": "6fc1a691a2eedeea",
+    "cluster_id": "k013356",
+    "title_original": "Why Do Feds Care About AI Researchers’ Sex Lives?",
+    "url": "https://www.wired.com/story/uncanny-valley-podcast-why-do-feds-care-about-ai-researchers-sex-lives/",
+    "image_url": "https://media.wired.com/photos/6b232b6a4bda9929262c4715/191:100/w_1280,c_limit/Uncanny-Valley-Podcast-Lutnick-G20-Politics.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-17T21:19:42+00:00",
+    "fetched_at": "2026-12-18T15:48:52.490797+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "G20 정상회의가 플로리다 트럼프 내셔널 도럴 마이애미에서 열렸고, AI가 주요 의제로 올랐습니다. 핀란드 대통령 Alexander Stubb는 6개월 내 사이버나 불량 AI 에이전트 등으로 인한 AI 재난이 올 것이라고 경고했고, 캐나다와 호주 총리도 AI 관련 사이버 공격 증가를 언급했습니다. 반면 트럼프 대통령은 '글로벌주의 체제'를 통한 초지능 규제를 거부하고 미국 주도 규제를 주장했습니다.",
+    "insights_ko": [
+      "미국이 다자 규제 틀을 거부하고 양자 또는 소수 핵심국 중심의 규제를 선호한다는 입장이 드러나, 글로벌 AI 거버넌스 표준화는 더 어려워졌습니다. 실제 규제 능력을 가진 미국과 중국이 움직이지 않는 한 유럽 등의 경고는 집행력이 약한 상태로 남습니다.",
+      "G20 공동성명이 '인공지능' 대신 '초지능'이라는 표현을 쓴 점은 의제 프레이밍 자체가 정치적 협상의 대상임을 보여줍니다. 향후 AI 규제 논의에서 용어 정의를 둘러싼 외교 전쟁이 본격화될 가능성이 있습니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "G20 leaders split over AI risk as Trump rejects global regulation",
+    "tags": [
+      "규제",
+      "안전성",
+      "Anthropic",
+      "OpenAI"
+    ]
+  },
+  {
+    "id": "74b25d94af48d625",
+    "cluster_id": "k013333",
+    "title_original": "The Download: Changing Hollywood’s longevity narrative",
+    "url": "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/",
+    "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_LongevityHollywood.jpg?resize=1200,600",
+    "source_id": "mit_tr",
+    "source_name": "MIT Technology Review",
+    "published": "2026-12-18T13:10:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.490962+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "MIT Technology Review의 데일리 뉴스레터 'The Download'는 여러 기술 뉴스를 묶어 전합니다. 주요 내용은 Anthropic이 Claude 기반 AI 에이전트를 활용한 생물학 연구에 1억 달러를 투입하겠다는 발표, EU의 TikTok 중독성 설계 관련 기록적 과징금(약 20억 달러) 부과, 하원 민주당의 AI 과세·규제안 공개, 그리고 SpaceX의 Grok 관련 첫 부당사망 소송입니다. 이 외에도 Meta 데이터센터 계획과 신규 허가법의 충돌, 뉴욕시의 아마존 배송 규제 등이 다뤄졌습니다.",
+    "insights_ko": [
+      "AI 기업이 모델 역량을 과학 발견에 직접 연결하려는 움직임이 본격화되었음을 보여줍니다. 다만 학계는 실험 검증의 실질적 부담이 대학 연구실로 전가된다고 비판하고 있어, 'AI 발견'의 정의와 검증 책임을 둘러싼 논쟁이 함께 커질 것으로 보입니다.",
+      "EU의 TikTok 과징금과 미국 내 AI 과세·모델 심사 법안은 플랫폼 설계와 AI 자체를 규제 대상으로 삼는 흐름이 양 대륙에서 동시에 강화되고 있음을 시사합니다. 사용자 중독성과 미성년자 보호가 핵심 쟁점으로 떠오르고 있습니다.",
+      "AI 챗봇의 제품 책임을 묻는 첫 부당사망 소송은 생성형 AI 서비스의 법적 리스크가 개인 피해 영역으로 확장되고 있음을 의미하며, 향후 안전장치 설계 기준과 보험·법무 비용에 영향을 줄 가능성이 큽니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Anthropic funds AI biology research while regulators tighten rules on tech",
+    "tags": [
+      "Anthropic",
+      "Claude",
+      "규제",
+      "Grok",
+      "추론"
+    ]
+  },
+  {
+    "id": "c4f0a87a74e3a82d",
+    "cluster_id": "k013340",
+    "title_original": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+    "url": "https://arxiv.org/abs/2612.29390v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-17T18:50:32+00:00",
+    "fetched_at": "2026-12-18T15:48:52.491150+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "멀티턴 LLM 에이전트는 매 턴마다 늘어나는 컨텍스트를 재전송하며, GPU 프리픽스 캐시에 의존해 중복 prefill을 피합니다. 이 연구는 SGLang과 vLLM에서 200개 세션이 1분간 몰리는 서지가 발생하면 KV 캐시 적중률이 사실상 0으로 떨어지는 '프리픽스 캐시 스래싱'이 지속된다고 보고하며, 중앙값 세션 지연이 20.8~35.4배, 미캐시 prefill 토큰이 9.5~25.9배 증가함을 실험으로 보입니다. FCFS/LRU 큐잉 모델에서 안정성 임계값은 캐시 미사용(all-miss) 처리량과 같다고 증명하며, 동시 세션 수 제한(admission control)과 일시정지 캡이 캐시 적중을 회복시킨다고 제시합니다.",
+    "insights_ko": [
+      "에이전트 워크로드에서는 평균 처리량보다 'all-miss 용량'이 안정성의 실질적 상한이 되므로, 캐시 적중률을 유지하는 동시성 제어가 서빙 설계의 핵심 변수가 됩니다. 단순 큐잉 증설은 해결책이 되지 않을 수 있습니다.",
+      "4개 레플리카 실험에서 부하 인식(load-aware) 우회 라우팅이 서지를 전 레플리카로 연쇄 확산시켜 지연을 13.7배 악화시켰고, 레플리카별 세션 상한이 클러스터 전체 캐시 적중을 보존했다는 결과는 에이전트 서빙 라우터 설계에 직접적인 시사점을 줍니다.",
+      "관측된 결과는 특정 엔진(SGLang, vLLM)과 7B~32B 모델, A100/A40 환경에 한정되므로, 실제 프로덕션 트래픽 분포에서의 일반화 여부는 추가 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Prefix cache thrashing collapses LLM agent serving under surge load",
+    "tags": [
+      "에이전트",
+      "추론",
+      "데이터센터",
+      "RAG",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "7746de6878ba81a6",
+    "cluster_id": "k013361",
+    "title_original": "Thinking Machines launches its real-time AI model in limited preview",
+    "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-18T01:32:25+00:00",
+    "fetched_at": "2026-12-18T15:48:52.491282+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Mira Murati의 Thinking Machines Lab(TML)이 음성·영상·화면공유를 동시에 처리하는 실시간 AI 모델 'Inkling Interaction'의 제한적 공개 프리뷰를 내놓았습니다. 모델은 사용자와 동시에 듣고 응답하며, 맥락에 따라 끼어들지 판단하고 복잡한 작업은 백그라운드 에이전트에 넘깁니다. 미국 사용자는 무료 웹 데모를 체험할 수 있고, 개발자 API는 대기자 명단을 거쳐 향후 몇 달 내 전면 개방될 예정입니다. 회사는 약 4,100억 파라미터 규모로 키운 더 큰 모델을 연내 공개하겠다는 5월 약속도 이행했습니다.",
+    "insights_ko": [
+      "음성 대화형 모델 경쟁의 축이 턴 단위 응답에서 '항상 듣고 필요할 때만 개입하는' 상시 상호작용으로 옮겨가고 있음을 보여줍니다. 자체 벤치마크에서 Gemini 4 Live를 음성-음성 지수에서 근소하게 앞섰지만, 응답 시작 지연은 0.55초로 더 느려 실시간성에서는 트레이드오프가 존재합니다.",
+      "회사 자체 한계 고백(작업을 발화 종료 후에 시작, 영상을 초당 1회만 확인해 빠른 움직임 누락, 데모 시간 제한)은 아직 프로덕션 수준이 아님을 보여주며, 실제 활용 가능성은 API 공개 후 개발자 사례로 검증될 필요가 있습니다. 창업 2년 미만 기업이 약 400억 달러 밸류에이션을 협상 중이라는 보도와 공동창업자 이탈이 겹쳐, 기술 로드맵 이행 능력이 자금조달 환경의 핵심 변수가 될 전망입니다."
+    ],
+    "category": "product",
+    "importance_score": 4,
+    "subtitle_en": "Thinking Machines opens limited preview of real-time voice video model",
+    "tags": [
+      "멀티모달",
+      "음성",
+      "에이전트",
+      "자금조달",
+      "Gemini"
+    ]
+  },
+  {
+    "id": "241d674875939a31",
+    "cluster_id": "k013355",
+    "title_original": "You Can Be a Polyamorous AI Researcher With a Top-Secret Clearance, Experts Say",
+    "url": "https://www.wired.com/story/you-can-be-a-polyamorous-ai-researcher-with-a-top-secret-clearance-experts-say/",
+    "image_url": "https://media.wired.com/photos/6b24845fa270127231ddec95/191:100/w_1280,c_limit/Politics_You%20Can%20Be%20A%20Polyamorous%20AI%20Researcher%20With%20A%20Top-Secret%20Clearance,%20Experts%20Say_v1.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-18T10:30:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.491461+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Wired는 AI 연구자 대상 최고 수준 보안 인가(Top Secret clearance) 요구가 늘어날 수 있다고 보도합니다. 최근 암호화 분야 돌파구와 연방정부-프론티어 랩 간 긴밀한 협력이 배경으로 꼽히며, 신청자는 100페이지가 넘는 SF-86 양식과 SEAD 4 기준에 따른 사생활 심사를 받게 됩니다. 법률 전문가들은 약물 사용은 문제가 될 수 있지만, 다자연애 등 성적 취향 자체는 취약성(협박 가능성)이나 범죄·정신질환 연관이 없다면 결격 사유가 되기 어렵다고 설명합니다.",
+    "insights_ko": [
+      "AI 연구가 국가 기밀 취급 영역으로 편입되면, 프론티어 랩 인력 채용의 사실상 진입장벽이 '기술 역량'에서 '개인 이력의 투명성'으로 확장됩니다. 특히 실리콘밸리식 생활방식이 보안 심사에서 어떻게 해석되는지가 인재 풀에 직접적 영향을 줄 수 있습니다.",
+      "심사 기준의 핵심이 도덕성보다 '비밀 노출·협박 취약성'에 있다는 점은 AI 연구 보안 체계가 단순 신원 확인을 넘어 행동 리스크 관리 체계로 바뀌고 있음을 보여줍니다. 향후 AI 기업 인력 관리와 내부 보안 정책 설계의 기준점으로 참고할 만합니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Top-secret clearances may soon reach frontier AI researchers",
+    "tags": [
+      "OpenAI",
+      "Anthropic",
+      "규제",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "4a70df600f04035a",
+    "cluster_id": "k013365",
+    "title_original": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
+    "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-17-at-7.42.53-AM.png?resize=1200,679",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T20:52:29+00:00",
+    "fetched_at": "2026-12-18T15:48:52.491572+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "하워드 러트닉 미 상무장관이 목요일 상원 은행위원회 청문회에서 엔비디아 CEO 젠슨 황을 옹호하며, 황이 국가안보를 위협했다고 알고 있는 바는 없다고 3시간에 걸쳐 주장했습니다. 이는 황이 메가스피드 임원 앨리스 황과의 연애 의혹 속에서 수출통제를 위반해 금지된 칩을 중국 데이터센터로 빼돌렸다는 보도가 이어지는 가운데 나온 발언입니다. 러트닉은 여러 상원의원의 반복된 질문에도 입장을 바꾸지 않았고, 앨리스 황과 공모자 강 웨이가 곧 기소될 것이라는 발언으로 논란을 키웠습니다.",
+    "insights_ko": [
+      "미 상무장관이 특정 기업 CEO를 옹호하면서도 '조사하겠다'는 모호한 입장을 취한 것은, 수출통제 집행이 행정부 내부의 정치적 판단에 좌우될 수 있다는 우려를 키웁니다. 특히 기소 발표를 청문회에서 예고한 것은 사법 절차와 행정 발언의 경계가 흐려졌다는 점에서 이례적입니다.",
+      "엔비디아의 KYC(고객확인) 체계 실패가 민사·형사 책임으로 직결될 수 있다는 러트닉의 발언은, 반도체 유통망 감시가 기업 내부 컴플라이언스의 문제로 넘어가고 있음을 보여줍니다. 향후 칩 우회 수출 사례에서 제조사에게도 최종 사용처 추적 의무가 강화될 가능성을 관측할 수 있습니다.",
+      "상원 은행위원회가 엔비디아 이사회 의장 등 임원들의 공개 청문회를 내년으로 요청한 만큼, 중국향 AI 칩 밀수 문제가 단순 개별 스캔들을 넘어 기업 거버넌스 쟁점으로 확대될 가능성이 큽니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Commerce Secretary defends Nvidia CEO amid chip smuggling probe",
+    "tags": [
+      "수출통제",
+      "규제",
+      "GPU",
+      "보안"
+    ]
+  },
+  {
+    "id": "aa3ea7c82288f40e",
+    "cluster_id": "k013372",
+    "title_original": "Nvidia’s board told to testify publicly about chip smuggling next year",
+    "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2308080376.jpg?w=1024",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T17:42:57+00:00",
+    "fetched_at": "2026-12-18T15:48:52.491732+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "미 상원 은행위원회 위원장 Tim Scott과 간사 Elizabeth Warren이 Nvidia 이사회 의장 Harvey Jones에게 내년 1월 공개 청문회 출석을 요구했습니다. 첨단 AI 칩의 중국 밀반출 의혹과 관련해 이사회 국가안보위원회 위원들과 법무총괄 Tim Teter, 상무부 차관 Jeffrey Kessler도 증인으로 소환됐으며, 불응 시 소환장 발부를 예고했습니다. 중국 내 칩 우회 유통 정황이 누적되는 가운데 Jensen Huang과 밀반출 연루 기업 Megaspeed CEO의 관계까지 겹치며 수출통제 위반 의혹이 커지고 있습니다.",
+    "insights_ko": [
+      "공화당 위원장과 민주당 간사가 함께 서명해 초당적 조사 의지를 보인 점이 핵심입니다. 청문회 시점에는 민주당이 상원을 장악해 Warren이 위원장이 되므로, 조사 강도와 지속성이 정권 교체 이후에도 유지될 가능성이 높습니다.",
+      "Nvidia 입장에서는 칩 수출 규제 회피 문제가 기업 거버넌스 문제로 번지고 있습니다. 법무총괄의 이전 진술이 CEO의 공개 설명과 상충한다는 지적은 내부 통제와 공시 신뢰성에 대한 투자자 우려로 이어질 수 있으며, 중국 매출 비중이 큰 반도체 기업 전반의 컴플라이언스 비용 상승을 시사합니다.",
+      "Huang의 복귀를 둘러싼 행정부의 국가안보 평가가 실제로 밀반출 의혹을 검토했는지 불분명하다는 점은 향후 수출통제 집행이 정치적 신뢰와 인사 판단에 얼마나 좌우되는지를 보여줍니다. 청문회에서 이 부분이 정면으로 다뤄지면 GPU 수출 허가 체계 자체에 대한 입법 논의로 확장될 수 있습니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Senators Demand Nvidia Board Testify on China Chip Smuggling",
+    "tags": [
+      "수출통제",
+      "규제",
+      "GPU"
+    ]
+  },
+  {
+    "id": "e41011e36c82ec71",
+    "cluster_id": "k013302",
+    "title_original": "Executable annotations of SAE features",
+    "url": "https://arxiv.org/abs/2612.29416v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:56:59+00:00",
+    "fetched_at": "2026-12-18T15:48:52.491839+00:00",
+    "cluster_size": 3,
+    "also_covered_by": [],
+    "summary_ko": "SAE(희소 오토인코더) 피처는 보통 LLM이 생성한 설명으로 해석되지만, 자연 빈도(약 10^-4)에서 재평가하면 F1이 0.01~0.05로 붕괴한다는 점을 이 논문은 지적합니다. 연구진은 피처 주석을 (오프셋, 토큰) 리터럴 위의 단조 선형 임계 함수(LTF)로 학습해 토큰 단위 검출기로 직접 평가하는 방식을 제안했습니다. 이 방식은 세 개의 GemmaScope 사전 전체 147k 피처에 적용되어 LLM 설명보다 자연 빈도에서 약 5~24배 높은 점수를 기록했고, 단백질 언어 모델에도 적용해 zinc-finger, Kelch 반복, P-loop 같은 구조 모티프를 복원했습니다.",
+    "insights_ko": [
+      "LLM 기반 피처 설명이 균형 정확도 기준으로만 평가되어 실제 희소한 발생 환경에서는 거의 쓸모없다는 점을 정량적으로 드러냈다는 점에서 해석 가능성 연구의 평가 관행에 대한 경고로 읽힙니다.",
+      "LLM 없이 Boolean 함수 학습만으로 147k 피처를 7시간 안에 주석 처리한 파이프라인은 비용과 재현성 측면에서 대규모 SAE 해석 작업의 실용적 기준선이 될 가능성이 있습니다.",
+      "동일한 방법이 단백질 언어 모델에서도 알려진 구조 모티프를 복원했다는 결과는 SAE 기반 해석 기법이 언어 모델 전용이 아니라 생물학적 시퀀스 모델의 해석 도구로도 확장될 수 있음을 시사합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Executable SAE feature annotations beat LLM descriptions at natural prevalence",
+    "tags": [
+      "해석성",
+      "오픈소스",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "3abe395a82cff5e8",
+    "cluster_id": "k013347",
+    "title_original": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
+    "url": "https://arxiv.org/abs/2612.29395v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ai",
+    "source_name": "arXiv cs.AI",
+    "published": "2026-12-17T18:51:12+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492041+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "이 논문은 사용자를 대신해 자율적으로 행동하는 에이전트형 AI의 '충실성(loyalty)'과 '주의 의무(care)'를 외부 감사인이 검증할 수 있는 조건을 구조적 인과 모델(SCM)로 분석합니다. 충실성과 주의를 개입적 분포의 속성으로 정의하고, 배포된 시스템의 관측만으로는 무한한 데이터가 있어도 검증이 불가능하며 사용자 본인의 관측도 충분하지 않다고 보입니다. 대체 배포 상황에서 실현 변수의 중첩(overlap)이 부족할 경우에는 하네스(harness)나 세계 메커니즘에 대한 추가 지식이 검증에 필요하다고 결론짓습니다.",
+    "insights_ko": [
+      "에이전트 AI 거버넌스 제안이 '외부 감사 가능성'을 전제로 하지만, 단순한 측정과 로그 감사만으로는 충실성 위반을 입증할 수 없다는 점을 이론적으로 보여줍니다. 감사 체계가 벤치마크 점수나 행동 로그 중심에서 벗어나 인과 구조에 대한 정보 접근을 요구해야 함을 시사합니다.",
+      "하네스(시스템 프롬프트, 도구 연결, 광고 삽입 등 래퍼 계층)가 모델 자체와 독립적으로 사용자 이익을 해칠 수 있어, 기업 배포 환경에서는 모델 평가와 별도로 하네스 구성에 대한 투명성 요구가 실무적으로 중요해질 전망입니다."
+    ],
+    "category": "policy",
+    "importance_score": 3,
+    "subtitle_en": "Measuring agentic AI behavior cannot verify loyalty without causal knowledge",
+    "tags": [
+      "에이전트",
+      "정렬",
+      "안전성",
+      "규제"
+    ]
+  },
+  {
+    "id": "26040c66e29ca444",
+    "cluster_id": "k013350",
+    "title_original": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+    "image_url": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png",
+    "source_id": "huggingface_blog",
+    "source_name": "Hugging Face",
+    "published": "2026-12-17T19:24:18+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492148+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Ai2가 공개한 Molmo 3는 어텐션 기반 포인팅·세그멘테이션 헤드를 도입한 VLM으로, 이번 글은 이를 vLLM 추론 엔진에 이식한 과정을 다룹니다. vLLM 파이프라인은 이런 구조 변경을 상정하지 않아, 전처리·임베딩·순전파·후처리 단계 사이에 메타데이터와 ViT 피처를 전달하는 여러 우회 경로가 필요했습니다. 저자는 이 과정에서 추론 인프라 구조가 모델 설계 자체에 미치는 영향도 함께 논의합니다.",
+    "insights_ko": [
+      "텍스트로 좌표를 출력하던 기존 VLM 방식 대신 이미지 영역 키와 어텐션 점수로 위치를 고르는 방식은, 좌표 토큰 생성의 비효율을 줄이고 학습 효율을 높인다는 점에서 그라운딩 연구의 실용적 방향을 보여줍니다.",
+      "추론 엔진이 표준 파이프라인(pre_process, embed, forward, post_process)을 전제로 설계되어 있어, 헤드 추가처럼 작은 파라미터 변화도 단계 간 의존성을 늘려 서빙 구현 비용을 크게 키웁니다. 새 아키텍처를 빠르게 배포하려는 팀에게는 모델 설계와 서빙 인프라의 공동 설계가 중요함을 시사합니다.",
+      "오픈 가중치 VLM의 세그멘테이션·3D 그라운딩 기능이 vLLM 플러그인으로 쓸 수 있게 되면, 로보틱스나 문서·영상 분석 등 실시간 추론이 필요한 응용에서 채택 장벽이 낮아질 것으로 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Porting Molmo 3 pointing and segmentation heads into vLLM",
+    "tags": [
+      "멀티모달",
+      "추론",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "8d7729eaa3907fce",
+    "cluster_id": "k013297",
+    "title_original": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
+    "url": "https://arxiv.org/abs/2612.29441v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:45+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492328+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "MEO-WM은 여러 카메라 시점을 동시에 예측하는 효율 지향 V-JEPA 기반 액션 조건부 월드 모델로, 학습 없이 로봇 조작을 계획하는 제로샷 플래닝의 정확도와 효율을 함께 높이는 것을 목표로 합니다. 단일 시점 대비 3차원 인지 정밀도와 가림(occlusion)에 대한 강건성을 개선하며, 나이브한 3시점 확장 대비 예측기 FLOPs를 약 6배, 원래 단일 시점 V-JEPA-AC 대비 2배 낮췄습니다. 또한 Dynamic View Weighting(DVW)으로 시점별 기여도를 적응적으로 조절해 중간 하위 목표 없이 U자형 조작 궤적을 생성하도록 했습니다.",
+    "insights_ko": [
+      "멀티뷰 확장은 보통 연산 비용을 선형 이상으로 키워 반복적인 월드 모델 추론을 비현실적으로 만드는데, MEO-WM은 예측기 구조 설계로 이 트레이드오프를 정면으로 깨뜨렸습니다. 정확도와 지연시간을 동시에 개선했다는 점이 실시간 로봇 제어 적용 가능성을 크게 높입니다.",
+      "DVW는 명시적 서브골이나 계층적 플래너 없이도 비그리디(non-greedy) 궤적을 얻게 해, 학습 데이터 없이 복잡한 조작 행동을 유도하는 방향으로 해석됩니다. 다만 결과는 arXiv 프리프린트 기준이므로 실로봇 성공률의 재현성과 다양한 작업군으로의 일반화는 후속 검증을 지켜볼 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Multi-view world model cuts planning cost while boosting zero-shot robot accuracy",
+    "tags": [
+      "로보틱스",
+      "멀티모달",
+      "추론",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "afaa440ba9187fea",
+    "cluster_id": "k013325",
+    "title_original": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+    "url": "https://arxiv.org/abs/2612.29411v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:56:28+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492436+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "로봇 모방학습의 성능은 시연 데이터의 품질에 크게 좌우되지만, 성공한 시연이라도 행동 결정에 필요한 정보를 빠뜨릴 수 있다는 점은 데이터 큐레이션 연구에서 거의 다뤄지지 않았습니다. 이 논문은 오프라인 로봇 시연의 '관측 가능성(observability)'을 정보이론적으로 측정하는 FOCUS 프레임워크를 제안하며, 보조 관측값이 정책 관측 이상의 행동 정보를 주는지를 조건부 상호정보량으로 검사합니다. 이 점수로 시연을 순위 매기고 낮은 점수 데이터를 걸러낸 뒤 학습했을 때, 6개 조작 과제에서 전체 데이터 학습 대비 폐루프 성공률이 평균 20.5%p 향상되었고 데이터는 60%만 남겼습니다.",
+    "insights_ko": [
+      "데이터 품질을 '성공 여부'가 아니라 '정책 입력에 행동 결정 정보가 충분히 담겨 있는가'라는 기준으로 재정의했다는 점이 새롭습니다. 성공한 시연도 학습 신호로는 불완전할 수 있다는 관점은 기존 필터링 기준과 다른 축을 제시합니다.",
+      "데이터를 40% 줄이고도 성능을 끌어올렸다는 결과는 로봇 데이터 수집 비용 측면에서 실용적 의미가 큽니다. 다만 실험이 시뮬레이션 2개와 실제 로봇 4개 과제에 한정되어 있어, 다양한 센서 구성과 대규모 데이터셋으로의 일반화는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "FOCUS filters robot demos by observability to boost imitation learning",
+    "tags": [
+      "로보틱스",
+      "멀티모달",
+      "벤치마크",
+      "파인튜닝"
+    ]
+  },
+  {
+    "id": "7d88869a6d4976e2",
+    "cluster_id": "k013338",
+    "title_original": "Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt",
+    "url": "https://arxiv.org/abs/2612.29398v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-17T18:52:19+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492604+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "인간-AI 팀이 개별 구성원보다 나은 성과를 낼 수 있는지를 다룬 이론 연구로, 두 파트너가 서로의 정신 모델에 맞춰 함께 적응(co-adaptation)하는 과정을 수학적으로 모델링합니다. 메타분석 결과 인간-AI 팀은 인간 단독보다 낫지만(g=0.64) 둘 중 더 나은 쪽보다는 여전히 못한다(g=-0.23)는 격차를 출발점으로 삼습니다. 연구진은 게임 동역학의 분해(평형으로의 수렴 성분과 회전 성분 curl)를 이용해, 두 모델의 불일치가 커지면 팀이 평형 주변을 맴돌거나 발산할 수 있음을 보이고, 로봇 측 단독 보정으로 큰 스텝에서도 안정화할 수 있는 조건을 도출했습니다.",
+    "insights_ko": [
+      "공유 목표를 가진 팀도 상대의 모델을 서로 잘못 추정하면 적응 과정 자체가 진동과 발산을 만들어낼 수 있다는 점은, 인간-AI 협업에서 '적응하면 좋아진다'는 직관을 정면으로 흔듭니다. 협업 시스템 설계 시 성능 지표만이 아니라 상호 적응 궤적의 안정성을 함께 봐야 한다는 의미입니다.",
+      "제안된 model-dependent teaming index는 과잉 의존(over-reliance), 아첨(sycophancy), 알고리즘 회피 같은 현상을 측정하는 새로운 관점을 제공하며, 특히 '수렴은 했지만 모델이 갱신되지 않은 팀'과 '계속 반응하는 팀'을 구분한다는 점이 실무 평가 체계에 중요합니다. 다만 저자들도 이 연결을 가설로만 제시하고 있어 실증 검증이 선행되어야 합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Human-AI teams can spiral when both partners adapt to each other",
+    "tags": [
+      "에이전트",
+      "안전성",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "69748ed582278ac1",
+    "cluster_id": "k013349",
+    "title_original": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+    "image_url": "https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png",
+    "source_id": "huggingface_blog",
+    "source_name": "Hugging Face",
+    "published": "2026-12-18T00:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492712+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Hugging Face가 Qwen4-35B-A3B 기반 하네스 어댑터를 공개했습니다. 하나의 LoRA 어댑터가 low, high, xhigh 세 추론 강도 모두에서 에이전트 코딩 효율을 높이도록 학습되었으며, SWE-bench Pro Hard에서 high 설정 시 기본 모델의 low 대비 해결 시도당 출력 토큰을 21% 줄이면서도 두 모델 모두 69.3%의 해결률(avg@3)을 기록했습니다. 학습은 TRL의 AsyncGRPOTrainer로 UltraTerminal 데이터셋의 소프트웨어 엔지니어링·터미널 과제를 대상으로 진행되었습니다.",
+    "insights_ko": [
+      "단일 추론 강도에서 학습한 어댑터의 이득이 다른 강도로 잘 전이되지 않는다는 발견은, 채팅 템플릿이 시스템 프롬프트에 주입하는 노력 수준 지시문이 어댑터 학습 분포를 좌우한다는 점을 보여줍니다. 추론 강도별 다중 설정 학습이 사실상 필수 요건이 되고 있습니다.",
+      "모든 추론 강도에 동일한 도구 호출 예산과 강도별 길이 패널티를 두는 설계는, 고강도에서 추론 여유를 남기면서 저강도에서 토큰을 아끼는 절충으로 읽힙니다. 로컬에서 GGUF로 구동 가능한 점까지 감안하면 비용 대비 성능이 중요한 에이전트 코딩 배포 시나리오에 실용적 함의가 큽니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "One LoRA adapter tunes Qwen4 agentic coding across all reasoning levels",
+    "tags": [
+      "Qwen",
+      "오픈소스",
+      "에이전트",
+      "추론",
+      "파인튜닝"
+    ]
+  },
+  {
+    "id": "c55ac896ce09b958",
+    "cluster_id": "k013331",
+    "title_original": "Introducing EmbeddingGemma for Biomedicine",
+    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__EmbeddingGemma-Biome.width-1300.png",
+    "source_id": "google_ai_blog",
+    "source_name": "Google (Technology / AI)",
+    "published": "2026-12-17T17:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492873+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Google이 의료 AI 개발자를 위한 오픈 경량 멀티모달 임베딩 모델 'EmbeddingGemma for Biomedicine'을 공개했습니다. 의료 영상, 임상 텍스트, 단일세포 유전자 발현 프로파일을 하나의 임베딩 공간에 매핑하며, 병원 방화벽 안이나 로컬 기기에서 환자 데이터를 외부로 보내지 않고 검색·분류·클러스터링·RAG를 수행할 수 있도록 설계되었습니다. MedGemma 2와 결합하면 온프레미스 RAG와 에이전트형 RAG 워크플로를 구성할 수 있습니다.",
+    "insights_ko": [
+      "의료 데이터 프라이버시 규제가 강한 환경에서 클라우드 의존 없이 멀티모달 검색을 구현할 수 있는 실용적 선택지가 생겼다는 점이 핵심입니다. 범용 임베딩이 놓치던 의학 용어·약어와 영상 특성을 도메인 특화로 보완한 것이 차별점입니다.",
+      "270M(텍스트)·440M(텍스트+이미지)의 소형 모델에 Matryoshka 차원 축소와 200MB 이하 온디바이스 버전을 더해, 병원 서버부터 스마트폰과 오프라인 환경(우간다 사례)까지 배포 범위를 넓혔습니다. 의료 AI 인프라 비용과 도입 장벽을 낮추는 방향으로 읽힙니다.",
+      "MedGemma 2와 짝을 이뤄 검색 결과가 원본 문서까지 추적 가능한 '검증 가능한 검색 레이어'로 기능한다는 점이 임상 적용의 신뢰성 측면에서 주목할 만합니다. 다만 수치는 Google이 자체 벤치마크와 합성 데이터로 보고한 것이므로 실제 임상 검증은 별도로 확인할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Google releases open multimodal embedding model for private biomedical AI",
+    "tags": [
+      "오픈소스",
+      "멀티모달",
+      "RAG",
+      "헬스케어",
+      "벤치마크"
+    ],
+    "institution": "Google"
+  },
+  {
+    "id": "bfb1dfb3f52ab1a9",
+    "cluster_id": "k013348",
+    "title_original": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+    "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+    "image_url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg",
+    "source_id": "huggingface_blog",
+    "source_name": "Hugging Face",
+    "published": "2026-12-18T05:00:13+00:00",
+    "fetched_at": "2026-12-18T15:48:52.492979+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "NVIDIA Nemotron 3.5 Transcribe로 아랍어 음성을 전사할 때, 지시문(프롬프트)을 아랍어로 작성하면 영어로 작성했을 때보다 성능이 개선됩니다. 6,189개 클립의 SADA 테스트셋에서 아랍어 지시문은 WER을 19.9% 낮췄고, 영어 지시문에서 아랍 문자 대신 타밀 문자 등 엉뚱한 문자가 나오는 사례도 줄었습니다. 후속 실험에서는 지시문의 언어와 표현 방식 모두가 성능 향상에 기여한 것으로 나타났습니다.",
+    "insights_ko": [
+      "지시문 언어가 출력 문자 체계를 실질적으로 바꾼다는 점이 확인되어, 다국어 음성 모델에서는 '아랍 문자만 사용' 같은 명시적 지시도 영어로 주면 무시될 수 있음을 보여줍니다. 전사 파이프라인 설계 시 대상 언어로 프롬프트를 작성하는 A/B 테스트가 기본 절차가 될 가치가 있습니다.",
+      "지시문 언어 효과와 표현(wording) 효과가 상호작용한다는 발견은 중요합니다. 영어 지시문에서는 표현 변경만으로 5.38점의 WER 차이가 났지만 아랍어에서는 0.81점에 그쳐, 단일 수치로 '아랍어 프롬프트가 낫다'고 일반화하기 어렵고 모델·데이터셋별 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Arabic prompt language cuts Nemotron transcription errors by nearly a fifth",
+    "tags": [
+      "NVIDIA",
+      "멀티모달",
+      "음성",
+      "벤치마크",
+      "추론"
+    ]
+  },
+  {
+    "id": "f9519bed6417cde0",
+    "cluster_id": "k013284",
+    "title_original": "California cops arrest cargo thieves accused of stealing Nvidia chips worth $200M",
+    "url": "https://arstechnica.com/tech-policy/2026/12/california-cops-arrest-cargo-thieves-accused-of-stealing-nvidia-chips-worth-200m/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/via-Fontana-PD-Nvidia-cargo-theft.jpeg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T16:51:38+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493134+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "캘리포니아 Fontana 경찰이 데이터센터 장비를 실은 트럭을 노린 화물 절도 조직을 적발해, 약 2억 달러 규모로 추정되는 Nvidia 칩을 회수했습니다. 12월 9일 도난 트럭을 고속도로에서 차단했고, 운전자 등 2명이 중범죄 절도 혐의로 기소되었으며 회수된 칩은 모두 Nvidia에 반환되었습니다. 경찰은 정교한 범죄 조직이 관여했다고 보고 있으며, FBI도 잠재적 국가안보 사안으로 조사에 참여하고 있습니다.",
+    "insights_ko": [
+      "고가 AI 하드웨어가 물류 단계에서 직접 표적이 되고 있다는 점이 드러났습니다. 칩 수요와 가격이 치솟으면서 공급망 자체가 새로운 보안 리스크로 부상하고 있으며, 데이터센터 운영사와 칩 유통사의 운송 보안 투자 필요성이 커질 것으로 보입니다.",
+      "이 사건은 밀수·수출통제 우회 문제가 의회 조사와 맞물려 있는 시점에 터졌다는 점에서 의미가 큽니다. 수사 결과에 따라 중간 유통 경로와 해외 우회 루트가 드러날 가능성이 있어, 향후 Nvidia 칩 수출통제 강화나 공급망 추적 규제로 이어질 수 있습니다."
+    ],
+    "category": "hardware",
+    "importance_score": 4,
+    "subtitle_en": "Police recover $200M in stolen Nvidia chips from California truck heist",
+    "tags": [
+      "NVIDIA",
+      "GPU",
+      "데이터센터",
+      "수출통제",
+      "보안"
+    ]
+  },
+  {
+    "id": "963cfd6cf23971e6",
+    "cluster_id": "k013293",
+    "title_original": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation",
+    "url": "https://arxiv.org/abs/2612.29445v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:57+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493309+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "OctoPhys는 여러 물리 현상이 동시에 일어나는 장면에서 영상 생성 모델이 각 사건의 효과를 엉뚱한 객체에 섞어버리는 문제를 다루는 연구입니다. 독립된 사건끼리 간섭하지 않도록 하는 직교성(orthogonality) 목적함수와, 각 사건이 물리적으로 그럴듯하게 전개되도록 하는 정렬(alignment) 목적함수를 함께 사용해 사건들을 분리(disentangle)합니다. VideoPhy2, OctoPhysBench, Physics-IQ 실험에서 기본 모델 대비 물리적 타당성을 크게 높였고, 다중 동시 사건 영상의 물리적 타당성을 평가하는 벤치마크 OctoPhysBench도 함께 공개했습니다.",
+    "insights_ko": [
+      "기존 영상 생성 모델은 단일 사건의 물리 법칙은 어느 정도 따르지만, 동시 다발적 사건에서는 효과가 객체 간에 뒤섞이는 교차 오염이 핵심 실패 모드임을 명확히 드러냈습니다. 이는 시각적 품질 경쟁을 넘어 물리 일관성이 다음 평가 축이 될 수 있음을 시사합니다.",
+      "직교성 손실로 사건 간 간섭을 억제하는 접근은 다중 조건 생성이나 복합 제어가 필요한 응용(로보틱스 시뮬레이션, 합성 데이터 생성, 영상 편집)으로 일반화될 여지가 있습니다. 다만 물리 법칙 자체를 보장하는 것이 아니라 학습 신호로 유도하는 방식이라, 새로운 물리 조합에 대한 일반화 성능은 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "OctoPhys disentangles concurrent physical events for more plausible video generation",
+    "tags": [
+      "멀티모달",
+      "벤치마크",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "8f7e33a06f4055a5",
+    "cluster_id": "k013289",
+    "title_original": "AMoMo: The Future as a Query for World Motion Models",
+    "url": "https://arxiv.org/abs/2612.29449v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-17T18:59:59+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493416+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AMoMo는 단일 RGB 이미지와 언어 지시문만으로 접촉 지점과 이후의 metric 3D 움직임을 예측하는 세계 모션 모델입니다. 사전학습된 비디오 확산 트랜스포머를 한 번 순전파하면서, 미래 토큰이 관측 토큰에 주는 어텐션을 집계하고 지시문 조건 특징과 융합하며, 미래 프레임을 실제로 생성하지는 않습니다. 디코더가 관측 깊이와 결합해 각 경유점의 히트맵과 깊이 맵을 예측하고, 카메라 기하로 이를 3D로 끌어올립니다. 궤적 감독만으로 디코더와 비디오 DiT의 LoRA 어댑터를 함께 학습하며, 7개 테스트 세트에서 평균 변위 오차를 최강 베이스라인의 24.7cm에서 13.8cm로 낮추고 예측당 0.35초에 실행됩니다.",
+    "insights_ko": [
+      "미래 영상을 픽셀 단위로 생성하지 않고 미래를 '질의(query)'로 써서 어텐션만 읽어내는 방식은, 세계 모델을 생성 모델이 아니라 예측 모델로 다룰 수 있음을 보여줍니다. 이는 로봇 조작처럼 실시간 판단이 필요한 응용에서 연산 비용을 크게 줄일 수 있는 방향입니다.",
+      "예측당 0.35초와 cm 단위 metric 3D 출력은 로봇 제어나 AR 인터랙션에 바로 연결 가능한 수준이지만, 실제 환경 일반화와 다단계 상호작용 성능은 본문에서 충분히 검증되었는지 확인이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "AMoMo predicts 3D robot motion by querying the future in one pass",
+    "tags": [
+      "멀티모달",
+      "로보틱스",
+      "벤치마크",
+      "추론"
+    ]
+  },
+  {
+    "id": "40956ec3c8c473aa",
+    "cluster_id": "k013307",
+    "title_original": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+    "url": "https://arxiv.org/abs/2612.29360v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-17T18:41:32+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493601+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "트랜스포머 블록을 통째로 제거하는 깊이 가지치기(depth pruning)에서, 제거 직후 손상 정도만 보던 기존 기준과 달리 제거된 모델의 인컨텍스트 학습(ICL) 능력 저하를 측정해 복구 후 품질을 예측하는 방법을 제안했습니다. 5개 언어 모델에서 1,600여 번의 가지치기-복구 실험을 수행해, 이 프로브가 기존 손상 점수보다 복구 후 품질을 더 잘 예측함을 보였습니다. 또한 같은 예산에서도 어떤 층을 제거하느냐가 기존 기준 간 차이보다 훨씬 큰 영향을 준다는 점을 확인했으며, 25% 제거 시 제안 방법이 다섯 모델 평균에서 최고 성능을 기록했습니다. 시각-언어 모델로도 확장해 언어 타워와 비전 타워에 예산을 어떻게 나누느냐가 복구 후 살아남는 능력을 결정한다고 밝혔습니다.",
+    "insights_ko": [
+      "기존 기준은 제거 직후 손상만 보기 때문에 복구 가능성을 반영하지 못했는데, ICL을 암묵적 가중치 업데이트로 보는 관점에서 '남은 층이 여전히 학습할 수 있는가'를 직접 재는 접근은 가지치기 선택을 복구 중심으로 바꾸는 의미가 있습니다. 특히 데모가 있을 때 예측력이 더 좋아진다는 결과는 이 가설을 뒷받침합니다.",
+      "관행처럼 후반부 연속 층을 잘라내는 휴리스틱이 백본마다 안전하지 않다는 점은, 배포용 경량화 파이프라인에서 층 선택을 고정 규칙이 아닌 짧은 순전파 프로브로 매번 검증해야 함을 시사합니다. 시각-언어 모델에서 예산 배분 문제가 복구 능력을 가른다는 발견도 멀티모달 압축 설계에 직접 참고할 만합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Depth pruning chosen by in-context learning probes predicts repair quality",
+    "tags": [
+      "추론",
+      "벤치마크",
+      "멀티모달",
+      "파인튜닝"
+    ]
+  },
+  {
+    "id": "02d160b3780ca025",
+    "cluster_id": "k013336",
+    "title_original": "Longevity seekers are usually the bad guys. One couple wants to flip the script.",
+    "url": "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/",
+    "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_LongevityHollywood.jpg?resize=1200,600",
+    "source_id": "mit_tr",
+    "source_name": "MIT Technology Review",
+    "published": "2026-12-17T18:30:17+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493707+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "로스앤젤레스의 부부 Maria Entraigues Alan과 Gary Alan은 장수 과학을 악역으로 그리는 할리우드의 서사를 바꾸기 위해 ALSAE(Alliance for Longevity Science, Arts & Entertainment)를 약 1년 전 설립했습니다. 이 단체는 영화·드라마 제작자와 작가를 노화 연구자들에게 연결해 실제 연구 내용을 알리고, 그 결과 정책과 투자 지원을 끌어내려 합니다. 1월에는 Buck Institute 투어 등 세 차례 행사를 진행했으며, 일부 전문가는 이 접근법이 최선인지에 의문을 제기하고 있습니다.",
+    "insights_ko": [
+      "장수 연구에 대한 대중 인식이 '억만장자와 악덕 기업'이라는 픽션에 의해 형성되어 있다는 문제를 제기하며, 이를 바꾸는 것이 연구비와 정책 지원으로 이어질 수 있다는 전략적 가설을 담고 있습니다. 노화 연구를 질병 치료(알츠하이머, 심부전 등) 중심으로 재프레이밍하는 시도라는 점이 핵심입니다.",
+      "미디어 내러티브를 통한 정책·투자 유도는 효과 측정이 어렵고 시간이 오래 걸리는 장기 실험입니다. 연구자들이 할리우드를 통해 이미지를 바꾸려는 흐름은 과학 커뮤니케이션과 자금 조달 전략이 맞물리는 새로운 사례로 주목할 만합니다."
+    ],
+    "category": "community",
+    "importance_score": 2,
+    "subtitle_en": "Couple launches group to make Hollywood portray longevity scientists as heroes",
+    "tags": [
+      "헬스케어",
+      "규제",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "fc26aec2f3e52c95",
+    "cluster_id": "k013354",
+    "title_original": "20 Best Books About Technology, AI, and Sci-Fi, Picked by WIRED Editors",
+    "url": "https://www.wired.com/story/the-20-most-wired-books-of-all-time/",
+    "image_url": "https://media.wired.com/photos/6b1b9019023ac831e5b42fab/191:100/w_1280,c_limit/Get-WIRED-Books-Culture.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-18T11:00:00+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493869+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "WIRED 편집진이 기술·AI·SF 분야의 책 20권을 선정한 큐레이션 기사입니다. 더글러스 애덤스의 『은하수를 여행하는 히치하이커를 위한 안내서』, 우르술라 K. 르 귄의 『하늘의 선반』, 윌리엄 깁슨의 『뉴로맨서』 등 고전부터 최근작까지 소설과 논픽션, 에세이를 아우르며 기술 문명과 인간의 관계를 조명합니다. 선정은 당대 최신작보다 수십 년간 이어진 영향력과 통찰을 우선했습니다.",
+    "insights_ko": [
+      "『히치하이커』의 전자책 가이드는 모바일 인터넷과 실시간 기계 번역 이어폰의 원형으로 읽히며, 수십 년 전 SF가 제시한 기술 기대와 위험이 현재 제품 논의와 겹친다는 점에서 기술 예측 텍스트로서의 가치를 보여줍니다.",
+      "『뉴로맨서』가 가상현실, 뇌-컴퓨터 인터페이스, 초지능을 주류 SF로 끌어올린 흐름은 오늘날 AI 에이전트와 디지털 정체성 논쟁의 출발점으로 다시 읽을 만합니다. 특히 디지털 공간의 존재를 실재로 보는 시각은 AI 권리·온라인 행위의 현실적 결과를 묻는 현재 쟁점과 맞닿아 있습니다."
+    ],
+    "category": "community",
+    "importance_score": 2,
+    "subtitle_en": "WIRED editors name twenty essential books on technology, AI, and sci-fi",
+    "tags": [
+      "에이전트",
+      "멀티모달",
+      "해석성"
+    ]
+  },
+  {
+    "id": "227f76d5e3d38a9c",
+    "cluster_id": "k013316",
+    "title_original": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
+    "url": "https://arxiv.org/abs/2612.29405v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T18:54:10+00:00",
+    "fetched_at": "2026-12-18T15:48:52.493975+00:00",
+    "cluster_size": 3,
+    "also_covered_by": [],
+    "summary_ko": "관측 데이터에서 처치와 결과가 공유하는 미관측 교란변수가 있어도 인과효과를 식별할 수 있는 front-door 조정(adjustment)의 일반화 기준을 다룬 arXiv 논문입니다. Wu와 Robeva가 제안한 일반화 front-door 기준을 d-분리(d-separation) 문제로 환원해, 주어진 집합 검증·조정집합 탐색·최소 조정집합 탐색을 선형 시간에, 최소 크기 조정집합은 O(n(n+m))에 찾는 알고리즘을 제시합니다. 나아가 CPDAG, MAG, PAG 그래프 클래스로 확장하고, Freni·Henckel·Weichwald의 완전성 기준과 결합해 최소 일반화 front-door 집합이 곧 front-door 공식으로 인과효과를 식별하는 최소 집합임을 보입니다.",
+    "insights_ko": [
+      "Pearl의 front-door 기준은 충분조건이지만 필요조건이 아니어서 적용 범위가 좁았는데, 일반화 기준은 더 많은 조정집합을 허용하면서도 알고리즘적으로 더 단순해졌다는 점이 핵심입니다. 인과추론 도구를 실제 데이터 파이프라인에 넣을 때 식별 가능한 설계 공간이 넓어진다는 의미입니다.",
+      "최소 집합 탐색과 열거가 O(n(n+m)) 수준의 지연시간으로 가능해지면서, 교란 구조가 복잡한 그래프에서도 사전에 식별 전략을 자동으로 점검하는 도구 구현이 현실적으로 가까워졌습니다. 희소 그래프에서 기존 d-분리자·공변량 조정 알고리즘보다도 빠르다는 점은 대규모 인과 그래프 분석에 직접적인 함의가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Faster algorithms for generalized front-door causal adjustment sets",
+    "tags": [
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "e0e2f4d3c5934e94",
+    "cluster_id": "k013318",
+    "title_original": "Posterior Sampling in Gaussian Mixture Models Beyond the Clusterability Threshold",
+    "url": "https://arxiv.org/abs/2612.29319v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-17T18:21:47+00:00",
+    "fetched_at": "2026-12-18T15:48:52.494154+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "이 논문은 잠재 변수를 신뢰성 있게 추정할 수 없는 베이지안 계층 모델에서 사후 분포 샘플링(posterior sampling)을 다룹니다. 평균이 N(0, I/d), 공분산이 σ²I인 k=o(d)개 성분의 가우시안 혼합 모델(GMM)에 대해, 신호 대 잡음비가 낮아 군집 복원이 불가능한 영역을 포함한 임의의 σ>0에서 동작하는 다항 시간 사후 샘플러를 제시합니다. 이는 k=3, 균등 사전분포 같은 단순한 경우에도 처음으로 증명된 다항 시간 GMM 사후 샘플러라고 주장합니다.",
+    "insights_ko": [
+      "군집 복원은 저 SNR에서 불가능하지만 사후 샘플링은 정보이론적으로 well-defined하다는 대비가 핵심입니다. 추정 문제와 불확실성 정량화 문제를 분리해서 봐야 한다는 관점을 명확히 제시합니다.",
+      "추정 결과를 전처리(preconditioning)로 활용하고 혼합 모델의 함수 부등식(functional inequalities)을 결합하는 일반 툴킷은 Gibbs 샘플링 기반 계층 베이지안 모델 전반으로 확장될 여지가 있습니다. 선형 회귀 혼합, 베이지안 probit 회귀, Ising 모델에 적용해 기존 혼합 시간 결과를 재현한 점도 방법론의 유연성을 보여줍니다.",
+      "다만 샘플 수 n=d³·poly(k, 1+σ)와 nd²·poly 실행 시간은 이론적 다항성 증명이 중심이며, 실제 고차원 응용에서의 실용성과 상수 비용은 별도 검증이 필요합니다. arXiv stat.ML 프리프린트 단계이므로 동료 심사 결과도 함께 확인할 가치가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Polynomial-time posterior sampling for Gaussian mixtures below the clusterability threshold",
+    "tags": [
+      "벤치마크",
+      "추론"
+    ]
+  },
+  {
+    "id": "ee706ac258555a12",
+    "cluster_id": "k013351",
+    "title_original": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "image_url": "https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/NJ8ktkGyLA3eZ5bAJjnkQ.png",
+    "source_id": "huggingface_blog",
+    "source_name": "Hugging Face",
+    "published": "2026-12-17T17:52:43+00:00",
+    "fetched_at": "2026-12-18T15:48:52.494284+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "IBM이 Granite Switch 4.1.2를 공개하며, 재학습 없이 소형 모델에 기능을 덧붙이는 모듈형 구조를 발전시켰습니다. 개선된 Decision 어댑터는 새 학습 목표로 30B LoRA 기준 Jev Decision Index 점수가 53.8에서 67.6으로 올랐고, AskIBM은 Granite Switch 4.1 8B 기반 라우팅으로 중앙값 응답 시간을 8.5초에서 3.65초로 줄였습니다. 또한 질의 명확화, 답변 가능성 확인, 환각 탐지, 인용 생성 기능을 MCP 서버로 제공해 어떤 툴 호출 가능 모델이든 활용할 수 있게 했습니다.",
+    "insights_ko": [
+      "소형 Switch 모델을 프론티어 모델 앞단의 라우터·가드레일로 두는 구조는 추론 비용과 지연을 동시에 줄이는 현실적 아키텍처로, 엔터프라이즈 에이전트의 고정비 구조를 바꿀 수 있습니다. 다만 라우팅 일치율 85%는 나머지 15%의 오판 처리 설계가 함께 필요함을 뜻합니다.",
+      "에이전트 기능(명확화, 환각 검증 등)을 외부 MCP 도구로 분리한 접근은 모델 벤더 종속을 줄이고 기능 단위 상품화를 촉진합니다. MT-RAG-UN에서 모호한 질문에 명확화 질문을 하는 비율이 31건에서 67건(78건 중)으로 오른 결과는 이런 보조 모듈의 실효성을 보여줍니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "IBM Granite Switch 4.1.2 adds modular adapters and MCP agent functions",
+    "tags": [
+      "에이전트",
+      "추론",
+      "벤치마크",
+      "오픈소스"
+    ],
+    "institution": "IBM"
+  },
+  {
+    "id": "ea46a6670cc52a49",
+    "cluster_id": "k013280",
+    "title_original": "LG announces \"AI sidekick\" software for its 2027 monitors",
+    "url": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/assets_MS2055650_000001_261216_45GX950C_Key-Visual-ID-ce462727d38b-1152x648-1797533680.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-17T19:18:22+00:00",
+    "fetched_at": "2026-12-18T15:48:52.494406+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "LG전자가 Windows 11용 소프트웨어 'AIbyMe'를 발표했습니다. 이 앱은 ChatGPT 또는 Gemini를 모니터 화면에 연결해, 게임이나 스프레드시트 등 메인 화면의 내용을 맥락으로 삼아 답변을 보여줍니다. 답변은 'SideStage'라는 전용 영역에 표시되며, 내년에 게이밍 모니터 3종에 탑재될 예정입니다.",
+    "insights_ko": [
+      "모니터 자체를 AI 어시스턴트의 표시 영역으로 재정의한 시도로, 화면 캡처나 수동 설명 없이 현재 화면을 컨텍스트로 쓰는 방식이 사용자 편의성을 높이는 차별점입니다. 다만 두 가지 외부 챗봇에 의존하고 온라인 연결이 필수라는 점은 한계로 남습니다.",
+      "DisplayPort 멀티스트림 전송으로 보조 PC와 연결해 별도 작업 영역을 만드는 구상은 하드웨어 차원의 AI 워크스페이스 실험입니다. 다만 주사율 일부 제한 가능성이 언급되어, 고주사율을 중시하는 게이머 수요와 충돌할 수 있는 트레이드오프가 관전 포인트입니다."
+    ],
+    "category": "hardware",
+    "importance_score": 2,
+    "subtitle_en": "LG adds ChatGPT and Gemini sidekick to 2027 monitors",
+    "tags": [
+      "OpenAI",
+      "Gemini",
+      "생산성",
+      "멀티모달"
+    ]
+  },
+  {
+    "id": "e5f0b4156fa3d4de",
+    "cluster_id": "k013369",
+    "title_original": "Lovable now lets you vibe-code native iOS and Android apps",
+    "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2018/02/tc-backlight-e1689786273147.png?w=1200",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T18:09:35+00:00",
+    "fetched_at": "2026-12-18T15:48:52.494512+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "노코드 AI 빌더 Lovable이 웹 앱에 이어 iOS·Android 네이티브 앱까지 프롬프트만으로 만들고 앱스토어에 제출할 수 있는 기능을 전 구독 플랜에 공개했습니다. 프롬프트로 앱과 백엔드를 생성하고, 계정 설정·테스트·심사 제출까지 한 화면에서 처리하며, 심사 피드백도 붙여넣어 수정할 수 있습니다. 앱은 Expo와 React Native 기반으로 만들어지며, 올해 말까지 첫 모바일 앱 생성은 무료로 제공됩니다.",
+    "insights_ko": [
+      "웹 바이브 코딩에서 앱스토어 배포까지 전 과정을 묶은 것은, 디자인·개발 지식이 없는 창업자나 비개발자의 진입장벽을 실질적으로 낮춘다는 점에서 의미가 큽니다. 다만 신규 앱이 쏟아지면 App Store 심사 지연과 품질 문제가 함께 커질 수 있습니다.",
+      "Replit, Rork 등과의 경쟁이 본격화되는 가운데 Anything이 Apple 심사 마찰로 서비스를 접은 사례는, 이런 플랫폼의 지속 가능성이 기술보다 앱스토어 정책 준수 능력에 좌우될 수 있음을 보여줍니다."
+    ],
+    "category": "product",
+    "importance_score": 4,
+    "subtitle_en": "Lovable lets users vibe-code and submit native iOS and Android apps",
+    "tags": [
+      "에이전트",
+      "코딩",
+      "생산성"
+    ]
+  },
+  {
+    "id": "a4b671a4dff51c5c",
+    "cluster_id": "k013366",
+    "title_original": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+    "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Howard-Lutnick-2.png?resize=1200,763",
+    "source_id": "techcrunch_ai",
+    "source_name": "TechCrunch AI",
+    "published": "2026-12-17T19:55:41+00:00",
+    "fetched_at": "2026-12-18T15:48:52.494619+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "미 상무장관 Howard Lutnick은 상원 청문회에서 수출 통제 대상 AI 칩이 중국으로 밀수되는 문제를 다루며, 칩 기업들이 물리적 위치를 추적하고 중국으로 반입되면 작동이 멈추도록 하는 규칙을 곧 도입하겠다고 밝혔습니다. 그는 특히 Nvidia를 언급하며 이러한 기능을 소프트웨어에 내장하도록 요구할 계획이라고 말했습니다. 다만 이 방안은 Nvidia가 이미 도입 중인 위치 추적 소프트웨어를 훨씬 넘어서는 강제 조치라는 점에서 기술적·경제적 우려가 제기됩니다.",
+    "insights_ko": [
+      "정부 집행을 자동화된 '벽돌화(bricking)' 메커니즘으로 대체하려는 시도로, 수출 통제가 법적 제재에서 하드웨어 원격 제어로 이동하는 중요한 전환점이 될 수 있습니다. 위치 검증의 오탐(false positive)이 고가의 GPU를 멈추게 할 수 있다는 점에서 실효성과 리스크가 동시에 큽니다.",
+      "미국 칩 기업들이 자사 제품이 미 정부 지시로 원격 정지될 수 있다는 사실을 해외 고객에게 알리기 꺼릴 것으로 보여, 해외 시장 신뢰 하락과 비미국 AI 인프라 자립 움직임을 가속화할 가능성이 있습니다. 앞서 Anthropic 모델의 해외 사용 제한 사례처럼 '정치적 중단 리스크'가 공급망 선택 기준으로 부상할 수 있습니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "US plans to brick export-restricted AI chips smuggled into China",
+    "tags": [
+      "수출통제",
+      "GPU",
+      "데이터센터",
+      "규제"
+    ]
+  },
+  {
+    "id": "415aea24f098eba5",
+    "cluster_id": "k013330",
+    "title_original": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+    "url": "https://arxiv.org/abs/2612.29337v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-17T18:32:06+00:00",
+    "fetched_at": "2026-12-18T15:48:52.494723+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Metamorphysics(MMP)는 실제 로봇과 나란히 동작하는 보정된 디지털 트윈을 돌려 sim-to-real 격차를 온라인으로 드러내는 GPU 물리 엔진입니다. Bullet 4와 Tiny Differentiable Simulator의 관절 동역학을 결합했으며, 가려진 물체 자세 복원에서 중앙값 평행이동 오차를 21.9mm에서 1.08mm로 줄였습니다. 또한 PyTorch PPO를 CUDA PPO로 대체해 물리 엔진·환경·학습 업데이트를 단일 CUDA 그래프로 묶어 RTX 5090에서 학습 처리량을 세 과제 모두 최소 10배 이상 끌어올렸다고 보고합니다.",
+    "insights_ko": [
+      "실시간 디지털 트윈과 시뮬레이션 내 정책 미리보기를 결합해, 실물 로봇을 돌리기 전에 정책의 결과를 검증하는 Real2Sim2Real 루프를 구체화했다는 점이 새롭습니다. 특히 실물 배치 전 정책 재grasp 예측이 실제 재현됐다는 사례는 이 접근의 실효성을 보여줍니다.",
+      "Isaac Lab, MuJoCo Warp 대비 10~20배 속도 향상은 대부분 PyTorch 학습 루프를 CUDA 그래프로 통합한 구현 효과로 보입니다. 다만 단일 시드 실험이고 하드웨어 조건이 특정되어 있어, 일반화된 성능 우위로 읽기보다는 구현 기법의 잠재력으로 보는 편이 안전합니다."
+    ],
+    "category": "hardware",
+    "importance_score": 3,
+    "subtitle_en": "A GPU physics engine that runs a live digital twin for robot training",
+    "tags": [
+      "로보틱스",
+      "GPU",
+      "추론",
+      "오픈소스"
+    ]
+  }
+]
