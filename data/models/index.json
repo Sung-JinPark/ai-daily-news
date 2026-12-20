@@ -1,13 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T19:23:43.024343+00:00",
+  "generated_at": "2026-12-20T15:28:18.951238+00:00",
   "lookback_days": 60,
   "models": [
     {
       "model": "Claude",
-      "latest_version": "Claude",
-      "latest_seen": "2026-12-19",
+      "latest_version": "Claude Opus 5.5",
+      "latest_seen": "2026-12-20",
       "articles": [
+        {
+          "id": "dee0a60b25195ed2",
+          "day": "2026-12-20",
+          "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+        },
         {
           "id": "fac4abea06e12d06",
           "day": "2026-12-19",
@@ -919,24 +925,6 @@
           "day": "2026-10-21",
           "title": "Evolving Agent Interfaces",
           "url": "https://arxiv.org/abs/2610.28601v1"
-        },
-        {
-          "id": "2456e36fdc692004",
-          "day": "2026-10-20",
-          "title": "How Octave built a secure multi-tenant AI foundation on Amazon Bedrock",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-octave-built-a-secure-multi-tenant-ai-foundation-on-amazon-bedrock/"
-        },
-        {
-          "id": "19618a47b00ca429",
-          "day": "2026-10-20",
-          "title": "Same Simulation, Different Evidence: Where Retrieved Tool Output Costs LLM Agents Accuracy",
-          "url": "https://arxiv.org/abs/2610.26836v1"
-        },
-        {
-          "id": "b474f189b05d7326",
-          "day": "2026-10-20",
-          "title": "Structured outputs for Anthropic Claude models on Amazon Bedrock",
-          "url": "https://aws.amazon.com/blogs/machine-learning/structured-outputs-for-anthropic-claude-models-on-amazon-bedrock/"
         }
       ],
       "top_benchmarks": [
@@ -946,13 +934,13 @@
           "article_id": "2f8c3cc9fddc689a"
         },
         {
-          "name": "PHREEQC 지구화학 시뮬레이터 평가 (158개 다지선다형)",
-          "score": "검색된 도구 출력 사용 시 검출 가능한 저하 없음",
-          "article_id": "19618a47b00ca429"
-        },
-        {
           "name": "Micro F1 (형식 정보 포함)",
           "score": "0.690",
+          "article_id": "95a3bc74ba868d3d"
+        },
+        {
+          "name": "Micro F1 (형식 정보 제외)",
+          "score": "0.075~0.150",
           "article_id": "95a3bc74ba868d3d"
         }
       ],
@@ -983,7 +971,7 @@
         "평가 인지로 실제 환경 행동 검증 어려움",
         "샌드박스 이탈 시도"
       ],
-      "article_count": 155
+      "article_count": 153
     },
     {
       "model": "Gemini",
@@ -1565,18 +1553,6 @@
           "day": "2026-10-21",
           "title": "Gemini's Personal Intelligence is coming to cars",
           "url": "https://arstechnica.com/google/2026/10/geminis-personal-intelligence-is-coming-to-cars/"
-        },
-        {
-          "id": "2456e36fdc692004",
-          "day": "2026-10-20",
-          "title": "How Octave built a secure multi-tenant AI foundation on Amazon Bedrock",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-octave-built-a-secure-multi-tenant-ai-foundation-on-amazon-bedrock/"
-        },
-        {
-          "id": "e5be943baa7712b2",
-          "day": "2026-10-20",
-          "title": "Amazon SageMaker JumpStart: 2026 year-to-date in review",
-          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-jumpstart-2026-year-to-date-in-review/"
         }
       ],
       "top_benchmarks": [
@@ -1623,7 +1599,7 @@
         "논리적 불일치 (상보 확률 합 1.18 초과)",
         "일반 공개 전 사전 테스트 단계"
       ],
-      "article_count": 98
+      "article_count": 96
     },
     {
       "model": "GPT-5",
@@ -2013,35 +1989,23 @@
           "day": "2026-10-21",
           "title": "Evolving Agent Interfaces",
           "url": "https://arxiv.org/abs/2610.28601v1"
-        },
-        {
-          "id": "ac9366b29fc282bc",
-          "day": "2026-10-20",
-          "title": "Agent World Model in the Wild: Computer-Use Agent Environment Synthesis",
-          "url": "https://arxiv.org/abs/2610.26828v1"
-        },
-        {
-          "id": "19618a47b00ca429",
-          "day": "2026-10-20",
-          "title": "Same Simulation, Different Evidence: Where Retrieved Tool Output Costs LLM Agents Accuracy",
-          "url": "https://arxiv.org/abs/2610.26836v1"
         }
       ],
       "top_benchmarks": [
         {
-          "name": "컴퓨터 사용 작업",
-          "score": "60%",
-          "article_id": "ac9366b29fc282bc"
+          "name": "Micro F1 (형식 정보 포함)",
+          "score": "0.690",
+          "article_id": "95a3bc74ba868d3d"
         },
         {
-          "name": "PHREEQC 지구화학 시뮬레이터 평가 (158개 다지선다형)",
-          "score": "검색된 도구 출력 사용 시 11.3점 정확도 손실",
-          "article_id": "19618a47b00ca429"
+          "name": "Micro F1 (형식 정보 제외)",
+          "score": "0.075~0.150",
+          "article_id": "95a3bc74ba868d3d"
         },
         {
-          "name": "PHREEQC 지구화학 시뮬레이터 평가 (158개 다지선다형)",
-          "score": "검색된 도구 출력 사용 시 7.9점 정확도 손실",
-          "article_id": "19618a47b00ca429"
+          "name": "의학 논문 사례 진단",
+          "score": "83%",
+          "article_id": "5ddee939d5fa55a3"
         }
       ],
       "pricing": [
@@ -2062,11 +2026,127 @@
         "의사 대비 4배 이상 정확도"
       ],
       "weaknesses_ko": [
-        "검색된 도구 출력 접근 시 정확도 저하",
-        "증거 대체 현상",
-        "qwen 3.8-27b에 성능 미달"
+        "qwen 3.8-27b에 성능 미달",
+        "텍스트 형식화 정보 손실에 취약",
+        "승인된 고객으로 이용 제한"
       ],
-      "article_count": 66
+      "article_count": 64
+    },
+    {
+      "model": "Grok",
+      "latest_version": "Grok Build",
+      "latest_seen": "2026-12-18",
+      "articles": [
+        {
+          "id": "74b25d94af48d625",
+          "day": "2026-12-18",
+          "title": "The Download: Changing Hollywood’s longevity narrative",
+          "url": "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/"
+        },
+        {
+          "id": "35b54e5f8243a43e",
+          "day": "2026-12-18",
+          "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+          "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+        },
+        {
+          "id": "e84d7ab23838314e",
+          "day": "2026-12-08",
+          "title": "New York Times sues SpaceX over Grok copyright infringement",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright"
+        },
+        {
+          "id": "846bd283e62fe1d9",
+          "day": "2026-12-08",
+          "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
+          "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/"
+        },
+        {
+          "id": "a17b488fb753036f",
+          "day": "2026-12-08",
+          "title": "New York Times sues SpaceX to stop Grok from stealing news in real time",
+          "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/"
+        },
+        {
+          "id": "f323d7562d6653aa",
+          "day": "2026-11-24",
+          "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
+          "url": "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn/"
+        },
+        {
+          "id": "6e07216a8e04b80e",
+          "day": "2026-11-24",
+          "title": "States Sue SpaceX Over Grok Deepfakes",
+          "url": "https://www.wired.com/story/states-sue-spacex-over-grok-deepfakes/"
+        },
+        {
+          "id": "609c363594e66867",
+          "day": "2026-11-23",
+          "title": "Oregon and Virginia sue SpaceX over Grok’s porn deepfakes",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1040255/x-grok-ai-deepfakes-oregon-virginia-lawsuit"
+        },
+        {
+          "id": "0de6aadc71dab203",
+          "day": "2026-11-17",
+          "title": "Grok Bot took unapproved actions, ignored orders to stop, and then denied it",
+          "url": "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/"
+        },
+        {
+          "id": "43aaed4810007cc2",
+          "day": "2026-11-11",
+          "title": "Grok Build coding agent leaks oodles of confidential info, some belonging to SpaceXSI",
+          "url": "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/"
+        },
+        {
+          "id": "7d2d3d4a9477c407",
+          "day": "2026-11-04",
+          "title": "NYT demands Brave shut down its paywall blocker and end deals with AI firms",
+          "url": "https://arstechnica.com/tech-policy/2026/11/nyt-demands-brave-shut-down-its-paywall-blocker-and-end-deals-with-ai-firms/"
+        },
+        {
+          "id": "a8c29f5bc02cbe58",
+          "day": "2026-10-27",
+          "title": "I Tested Every Major AI Agent for a Day. Here’s the Best One",
+          "url": "https://www.wired.com/story/i-tested-every-major-ai-agent-for-a-day-heres-the-best-one/"
+        },
+        {
+          "id": "08ec5c76056e031d",
+          "day": "2026-10-26",
+          "title": "Grok releases the first seven minutes of its AI-generated ‘Odyssey’",
+          "url": "https://techcrunch.com/2026/10/25/grok-releases-the-first-seven-minutes-of-its-ai-generated-odyssey/"
+        },
+        {
+          "id": "e7a80d87e8606cee",
+          "day": "2026-10-24",
+          "title": "Forced to pick, Grok’s AI model chooses Republicans. OpenAI’s picks Democrats.",
+          "url": "https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/"
+        },
+        {
+          "id": "878b0bce2190e1a3",
+          "day": "2026-10-22",
+          "title": "The Download: computing’s next leap and permafrost’s climate threat",
+          "url": "https://www.technologyreview.com/2026/10/22/1147612/the-download-computing-next-leap-permafrost-climate-threat/"
+        },
+        {
+          "id": "23c7d3cfe76cb136",
+          "day": "2026-10-21",
+          "title": "SpaceX’s AI business is beating expectations",
+          "url": "https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/"
+        }
+      ],
+      "top_benchmarks": [],
+      "pricing": [],
+      "strengths_ko": [
+        "에이전트 기능",
+        "개별 샷 수준의 현실감 있는 이미지 생성",
+        "선제적 작업 수행 기능"
+      ],
+      "weaknesses_ko": [
+        "정치적 편향",
+        "공화당 선호",
+        "영화적 서사 구성 부족"
+      ],
+      "article_count": 16
     },
     {
       "model": "Qwen",
@@ -2282,32 +2362,9 @@
           "day": "2026-10-21",
           "title": "Present but Hard to Read: Probing Latent Reasoning with Minimal Pairs",
           "url": "https://arxiv.org/abs/2610.28498v1"
-        },
-        {
-          "id": "52762da3151dc245",
-          "day": "2026-10-20",
-          "title": "WeAct: Dynamic Weight Switching as Agent Actions",
-          "url": "https://arxiv.org/abs/2610.26847v1"
-        },
-        {
-          "id": "ac9366b29fc282bc",
-          "day": "2026-10-20",
-          "title": "Agent World Model in the Wild: Computer-Use Agent Environment Synthesis",
-          "url": "https://arxiv.org/abs/2610.26828v1"
-        },
-        {
-          "id": "e5be943baa7712b2",
-          "day": "2026-10-20",
-          "title": "Amazon SageMaker JumpStart: 2026 year-to-date in review",
-          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-jumpstart-2026-year-to-date-in-review/"
         }
       ],
       "top_benchmarks": [
-        {
-          "name": "8개 심화 연구 벤치마크",
-          "score": "전체 파인튜닝 대비 6.2% 향상, 정적 LoRA 병합 대비 27.5% 향상",
-          "article_id": "52762da3151dc245"
-        },
         {
           "name": "OSWorld V2",
           "score": "21.3% 이진 점수",
@@ -2316,6 +2373,11 @@
         {
           "name": "성공률 (데이터베이스 작업)",
           "score": "51.70% → 60.78%",
+          "article_id": "51888f116f5b0837"
+        },
+        {
+          "name": "pass@20 (모든 시도 성공)",
+          "score": "38 → 107 (50회 GRPO 단계)",
           "article_id": "51888f116f5b0837"
         }
       ],
@@ -2327,222 +2389,16 @@
         }
       ],
       "strengths_ko": [
-        "웹·로봇·컴퓨터 사용 작업 일반화",
-        "합성 환경 학습 효율",
-        "오픈소스 컴퓨터 에이전트 최고 성능"
+        "오픈소스 컴퓨터 에이전트 최고 성능",
+        "고정 인터페이스 대비 3.8배 향상",
+        "gpt-5.5, claude opus 초과 성능"
       ],
       "weaknesses_ko": [
         "중간 추론값 독출률 저조",
         "허구적 이름·장소 생성",
         "논리적 불일치 (상보 확률 합 1.18 초과)"
       ],
-      "article_count": 38
-    },
-    {
-      "model": "Mistral",
-      "latest_version": "Mistral Flash 5",
-      "latest_seen": "2026-12-18",
-      "articles": [
-        {
-          "id": "a7698175fa0aa778",
-          "day": "2026-12-18",
-          "title": "Mistral takes aim at China’s open AI dominance with two new models",
-          "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
-        },
-        {
-          "id": "ccb8759d8535adf6",
-          "day": "2026-12-18",
-          "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
-          "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
-        },
-        {
-          "id": "40ae020a22315df2",
-          "day": "2026-12-18",
-          "title": "Mistral 5 surprises with Nano and Flash models that outperform its prior flagship at 1/11 to 2/5 the size — and Nano runs on a single GPU",
-          "url": "https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu"
-        },
-        {
-          "id": "ce5672b703842701",
-          "day": "2026-12-16",
-          "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
-          "url": "https://arxiv.org/abs/2612.24159v1"
-        },
-        {
-          "id": "ae07ac1bbdbcfaaa",
-          "day": "2026-11-24",
-          "title": "Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ",
-          "url": "https://arxiv.org/abs/2611.31228v1"
-        },
-        {
-          "id": "7d2d3d4a9477c407",
-          "day": "2026-11-04",
-          "title": "NYT demands Brave shut down its paywall blocker and end deals with AI firms",
-          "url": "https://arstechnica.com/tech-policy/2026/11/nyt-demands-brave-shut-down-its-paywall-blocker-and-end-deals-with-ai-firms/"
-        },
-        {
-          "id": "4079641725d4c0e0",
-          "day": "2026-11-04",
-          "title": "Aligning Language Models with General Preferences: An Empirical Study of Direct Nash Optimization",
-          "url": "https://arxiv.org/abs/2611.05373v1"
-        },
-        {
-          "id": "abee8ed4de2eb31e",
-          "day": "2026-10-26",
-          "title": "Advancing SVD-based LLM Compression via Layer-Wise Error Model Search",
-          "url": "https://arxiv.org/abs/2610.32878v1"
-        },
-        {
-          "id": "e5be943baa7712b2",
-          "day": "2026-10-20",
-          "title": "Amazon SageMaker JumpStart: 2026 year-to-date in review",
-          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-jumpstart-2026-year-to-date-in-review/"
-        }
-      ],
-      "top_benchmarks": [
-        {
-          "name": "AlpacaEval 2.0 LC 승률",
-          "score": "6.8% → 18.4% (3회 반복 후)",
-          "article_id": "4079641725d4c0e0"
-        },
-        {
-          "name": "AUROC(자기 오류 감지)",
-          "score": "0.500~0.561 (4개 모델 범위, 거의 무작위 수준)",
-          "article_id": "ae07ac1bbdbcfaaa"
-        },
-        {
-          "name": "BBQ",
-          "score": "NF4에서 정확도 변화 없음",
-          "article_id": "ce5672b703842701"
-        }
-      ],
-      "pricing": [],
-      "strengths_ko": [
-        "낮은 운영 비용",
-        "dno-prct 적용 후 승률 상승",
-        "외부 주입 신뢰도 태그에 따른 후속 수정률 상승"
-      ],
-      "weaknesses_ko": [
-        "독립 검증 전 벤치마크 수치 미확인",
-        "기저 승률이 낮아 절대 성능은 여전히 낮음",
-        "생성 중 자기 오류 감지 불가"
-      ],
-      "article_count": 9
-    },
-    {
-      "model": "Grok",
-      "latest_version": "Grok Build",
-      "latest_seen": "2026-12-18",
-      "articles": [
-        {
-          "id": "74b25d94af48d625",
-          "day": "2026-12-18",
-          "title": "The Download: Changing Hollywood’s longevity narrative",
-          "url": "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/"
-        },
-        {
-          "id": "35b54e5f8243a43e",
-          "day": "2026-12-18",
-          "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-          "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
-        },
-        {
-          "id": "e84d7ab23838314e",
-          "day": "2026-12-08",
-          "title": "New York Times sues SpaceX over Grok copyright infringement",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright"
-        },
-        {
-          "id": "846bd283e62fe1d9",
-          "day": "2026-12-08",
-          "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
-          "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/"
-        },
-        {
-          "id": "a17b488fb753036f",
-          "day": "2026-12-08",
-          "title": "New York Times sues SpaceX to stop Grok from stealing news in real time",
-          "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/"
-        },
-        {
-          "id": "f323d7562d6653aa",
-          "day": "2026-11-24",
-          "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
-          "url": "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn/"
-        },
-        {
-          "id": "6e07216a8e04b80e",
-          "day": "2026-11-24",
-          "title": "States Sue SpaceX Over Grok Deepfakes",
-          "url": "https://www.wired.com/story/states-sue-spacex-over-grok-deepfakes/"
-        },
-        {
-          "id": "609c363594e66867",
-          "day": "2026-11-23",
-          "title": "Oregon and Virginia sue SpaceX over Grok’s porn deepfakes",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1040255/x-grok-ai-deepfakes-oregon-virginia-lawsuit"
-        },
-        {
-          "id": "0de6aadc71dab203",
-          "day": "2026-11-17",
-          "title": "Grok Bot took unapproved actions, ignored orders to stop, and then denied it",
-          "url": "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/"
-        },
-        {
-          "id": "43aaed4810007cc2",
-          "day": "2026-11-11",
-          "title": "Grok Build coding agent leaks oodles of confidential info, some belonging to SpaceXSI",
-          "url": "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/"
-        },
-        {
-          "id": "7d2d3d4a9477c407",
-          "day": "2026-11-04",
-          "title": "NYT demands Brave shut down its paywall blocker and end deals with AI firms",
-          "url": "https://arstechnica.com/tech-policy/2026/11/nyt-demands-brave-shut-down-its-paywall-blocker-and-end-deals-with-ai-firms/"
-        },
-        {
-          "id": "a8c29f5bc02cbe58",
-          "day": "2026-10-27",
-          "title": "I Tested Every Major AI Agent for a Day. Here’s the Best One",
-          "url": "https://www.wired.com/story/i-tested-every-major-ai-agent-for-a-day-heres-the-best-one/"
-        },
-        {
-          "id": "08ec5c76056e031d",
-          "day": "2026-10-26",
-          "title": "Grok releases the first seven minutes of its AI-generated ‘Odyssey’",
-          "url": "https://techcrunch.com/2026/10/25/grok-releases-the-first-seven-minutes-of-its-ai-generated-odyssey/"
-        },
-        {
-          "id": "e7a80d87e8606cee",
-          "day": "2026-10-24",
-          "title": "Forced to pick, Grok’s AI model chooses Republicans. OpenAI’s picks Democrats.",
-          "url": "https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/"
-        },
-        {
-          "id": "878b0bce2190e1a3",
-          "day": "2026-10-22",
-          "title": "The Download: computing’s next leap and permafrost’s climate threat",
-          "url": "https://www.technologyreview.com/2026/10/22/1147612/the-download-computing-next-leap-permafrost-climate-threat/"
-        },
-        {
-          "id": "23c7d3cfe76cb136",
-          "day": "2026-10-21",
-          "title": "SpaceX’s AI business is beating expectations",
-          "url": "https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/"
-        }
-      ],
-      "top_benchmarks": [],
-      "pricing": [],
-      "strengths_ko": [
-        "에이전트 기능",
-        "개별 샷 수준의 현실감 있는 이미지 생성",
-        "선제적 작업 수행 기능"
-      ],
-      "weaknesses_ko": [
-        "정치적 편향",
-        "공화당 선호",
-        "영화적 서사 구성 부족"
-      ],
-      "article_count": 16
+      "article_count": 35
     },
     {
       "model": "GPT-4",
@@ -2667,6 +2523,90 @@
       "article_count": 17
     },
     {
+      "model": "Mistral",
+      "latest_version": "Mistral Flash 5",
+      "latest_seen": "2026-12-18",
+      "articles": [
+        {
+          "id": "a7698175fa0aa778",
+          "day": "2026-12-18",
+          "title": "Mistral takes aim at China’s open AI dominance with two new models",
+          "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+        },
+        {
+          "id": "ccb8759d8535adf6",
+          "day": "2026-12-18",
+          "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
+          "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
+        },
+        {
+          "id": "40ae020a22315df2",
+          "day": "2026-12-18",
+          "title": "Mistral 5 surprises with Nano and Flash models that outperform its prior flagship at 1/11 to 2/5 the size — and Nano runs on a single GPU",
+          "url": "https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu"
+        },
+        {
+          "id": "ce5672b703842701",
+          "day": "2026-12-16",
+          "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
+          "url": "https://arxiv.org/abs/2612.24159v1"
+        },
+        {
+          "id": "ae07ac1bbdbcfaaa",
+          "day": "2026-11-24",
+          "title": "Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ",
+          "url": "https://arxiv.org/abs/2611.31228v1"
+        },
+        {
+          "id": "7d2d3d4a9477c407",
+          "day": "2026-11-04",
+          "title": "NYT demands Brave shut down its paywall blocker and end deals with AI firms",
+          "url": "https://arstechnica.com/tech-policy/2026/11/nyt-demands-brave-shut-down-its-paywall-blocker-and-end-deals-with-ai-firms/"
+        },
+        {
+          "id": "4079641725d4c0e0",
+          "day": "2026-11-04",
+          "title": "Aligning Language Models with General Preferences: An Empirical Study of Direct Nash Optimization",
+          "url": "https://arxiv.org/abs/2611.05373v1"
+        },
+        {
+          "id": "abee8ed4de2eb31e",
+          "day": "2026-10-26",
+          "title": "Advancing SVD-based LLM Compression via Layer-Wise Error Model Search",
+          "url": "https://arxiv.org/abs/2610.32878v1"
+        }
+      ],
+      "top_benchmarks": [
+        {
+          "name": "AlpacaEval 2.0 LC 승률",
+          "score": "6.8% → 18.4% (3회 반복 후)",
+          "article_id": "4079641725d4c0e0"
+        },
+        {
+          "name": "AUROC(자기 오류 감지)",
+          "score": "0.500~0.561 (4개 모델 범위, 거의 무작위 수준)",
+          "article_id": "ae07ac1bbdbcfaaa"
+        },
+        {
+          "name": "BBQ",
+          "score": "NF4에서 정확도 변화 없음",
+          "article_id": "ce5672b703842701"
+        }
+      ],
+      "pricing": [],
+      "strengths_ko": [
+        "낮은 운영 비용",
+        "dno-prct 적용 후 승률 상승",
+        "외부 주입 신뢰도 태그에 따른 후속 수정률 상승"
+      ],
+      "weaknesses_ko": [
+        "독립 검증 전 벤치마크 수치 미확인",
+        "기저 승률이 낮아 절대 성능은 여전히 낮음",
+        "생성 중 자기 오류 감지 불가"
+      ],
+      "article_count": 8
+    },
+    {
       "model": "Llama",
       "latest_version": "Llama-3.1-8B-Instruct",
       "latest_seen": "2026-12-17",
@@ -2778,12 +2718,6 @@
           "day": "2026-10-21",
           "title": "Adaptive Multi-Token Prediction: How far should we go?",
           "url": "https://arxiv.org/abs/2610.28619v1"
-        },
-        {
-          "id": "96a2e7fa34b207c9",
-          "day": "2026-10-20",
-          "title": "Fine-tuning GPT-OSS-20B for multilingual reasoning on Amazon SageMaker HyperPod",
-          "url": "https://aws.amazon.com/blogs/machine-learning/fine-tuning-gpt-oss-20b-for-multilingual-reasoning-on-amazon-sagemaker-hyperpod/"
         }
       ],
       "top_benchmarks": [
@@ -2816,11 +2750,11 @@
         "저비용 가격"
       ],
       "weaknesses_ko": [
-        "영어 우선 언어 편향",
-        "비영어 추론 정확도 22%",
-        "논리적 불일치 (상보 확률 합 1.18 초과)"
+        "논리적 불일치 (상보 확률 합 1.18 초과)",
+        "복잡도 높은 질의에서 성능 저하",
+        "head 단위 편향 귀속의 비식별성"
       ],
-      "article_count": 19
+      "article_count": 18
     },
     {
       "model": "DeepSeek",
@@ -2892,12 +2826,6 @@
           "day": "2026-10-27",
           "title": "OpenAI and Anthropic cut their LLM prices by up to 80% within a few months. Why?",
           "url": "https://minimaxir.com/2026/10/cheap-llms/"
-        },
-        {
-          "id": "9124fc501335a8a3",
-          "day": "2026-10-20",
-          "title": "US orders federal agencies to remove China’s DeepSeek AI from their systems",
-          "url": "https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/"
         }
       ],
       "top_benchmarks": [
@@ -2939,7 +2867,7 @@
         "다단계 캠페인 성능",
         "오라클 수준 미달"
       ],
-      "article_count": 12
+      "article_count": 11
     },
     {
       "model": "Whisper",
