@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "671316205d08174c",
+    "cluster_id": "k014060",
+    "title_original": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+    "url": "https://arxiv.org/abs/2612.49111v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:50:05+00:00",
+    "fetched_at": "2026-12-31T17:16:19.711810+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "루프형 언어모델(Looped LM)은 트랜스포머 블록을 반복 적용해 테스트 시점 연산을 늘리는데, 가중치 공유로 인해 특정 루프에서 학습 중 잊도록 한 사실이 다른 루프에서는 여전히 회상될 수 있음을 보고합니다. Ouro-2.6B에서 NPO(negative preference optimization)는 감독한 루프에서만 망각을 유도했고, Huginn에서는 루프 1·2·4·8만 감독해도 64개 루프 전체에서 망각이 나타나며 루프 32 기준 NPO 대비 GPU 시간을 62% 절약했습니다. 저자들은 여러 루프에 걸쳐 NPO 손실을 평균하는 LoopNPO를 제안합니다.",
+    "insights_ko": [
+      "언러닝 평가를 마지막 루프 한 곳에서만 수행하면 사용자가 쿼리할 수 있는 다른 연산 깊이에서 지식이 남아 있을 수 있어, 망각 검증 기준 자체를 다시 설계해야 한다는 경고로 읽힙니다. 특히 추론 시 루프 수를 조절하는 배포 환경에서는 안전성 보증의 범위가 달라집니다.",
+      "가중치 공유가 루프 간 지식 전이를 촉진한다는 발견은, 루프형 아키텍처가 효율성 이점을 주는 대신 개인정보·저작권 데이터 삭제 요구를 충족하기 어렵게 만든다는 점을 시사합니다. 규제 대응 관점에서 '잊힘'의 정의와 검증 프로토콜이 기존 단일 패스 모델보다 복잡해질 가능성이 큽니다.",
+      "LoopNPO가 일부 초기 루프와 하나의 깊은 루프만 감독해도 전체 루프에 망각을 확산시킨다는 결과는, 대규모 루프 모델의 언러닝 비용을 크게 줄일 실용적 방향입니다. 다만 본 결과는 TOFU 등 특정 벤치마크와 두 모델군에 국한되므로, 다른 아키텍처와 사전학습 지식으로의 일반화는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Unlearning in looped LMs leaks facts across loop depths",
+    "tags": [
+      "추론",
+      "안전성",
+      "벤치마크",
+      "파인튜닝",
+      "정렬"
+    ]
+  },
+  {
+    "id": "e8a2c633602d1eb9",
+    "cluster_id": "k014100",
+    "title_original": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
+    "url": "https://arxiv.org/abs/2612.49047v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ai",
+    "source_name": "arXiv cs.AI",
+    "published": "2026-12-30T18:29:12+00:00",
+    "fetched_at": "2026-12-31T17:16:19.712245+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "딥강화학습 에이전트는 강하지만 감사와 수정이 어렵고, 수작업 규칙은 검사 가능하지만 작성 복잡도에 묶인다는 문제의식에서 출발한 논문입니다. 저자들은 사전학습된 LLM을 코딩 에이전트로 활용해 프로그램 공간에서 독립 실행 가능한 규칙 정책을 작성·테스트·진화시키고, 실시간 플레이에서는 LLM 호출 없이 코드만 실행하는 'Return to the Rules' 패러다임을 제시합니다. 평가 플랫폼 AI-Esport Bench에서는 7개 게임, 124,568 경기 규모의 상대 경쟁으로 정책을 비교하며, 상위 정책이 모든 게임에서 1위를 기록했다고 보고합니다.",
+    "insights_ko": [
+      "블랙박스 LLM을 정책 자체가 아니라 '코드 작성자'로 쓰면 추론 비용 없이 감사 가능한 정책을 얻을 수 있어, 실시간 게임·제어 분야에서 DRL 대안으로 주목할 만합니다.",
+      "코드와 행동 로그를 함께 감사해 '무음 결함'(예: 빈 보드로 끝나는 8만 건 이상의 경기)과 의미 접지·우선순위·규칙 간 결합 같은 실패 모드를 드러낸 점은, LLM 생성 코드의 검증 방법론으로 실무 적용 가치가 큽니다.",
+      "정적 벤치마크의 포화 문제를 상대 경쟁 아레나로 피하려는 시도입니다. 다만 특정 모델명(GPT-6.3 Astra 등)과 수치는 원문 그대로 인용된 것이므로 재현·독립 검증 여부를 확인할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "LLMs write auditable rule policies for game AI instead of deep RL",
+    "tags": [
+      "에이전트",
+      "추론",
+      "벤치마크",
+      "해석성",
+      "강화학습"
+    ]
+  },
+  {
+    "id": "3be0fbc4d3827562",
+    "cluster_id": "k014086",
+    "title_original": "How Copenhagen charts a path forward for clean shipping",
+    "url": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/",
+    "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2165504632.jpg?resize=1200,600",
+    "source_id": "mit_tr",
+    "source_name": "MIT Technology Review",
+    "published": "2026-12-31T10:00:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.712418+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "코펜하겐은 2030년부터 EU 항만에 정박하는 선박이 화석연료 대신 육상 전력망에 연결해야 하는 의무에 맞춰 청정 해운 전환을 준비하고 있습니다. 덴마크 해운은 국가 배출량의 57%를 차지하는 핵심 업종이며, IMO는 2050년경 해운 부문 넷제로 목표를 설정했습니다. 마이어스크 매킨니 묄러 제로카본 해운센터의 Utkarsh Dubey는 암모니아·메탄올 등 저탄소 연료 저장 인프라와 함께 에너지 효율 개선이 가장 큰 잠재력이라고 강조했습니다.",
+    "insights_ko": [
+      "항만이 단순한 물류 거점에서 저탄소 연료 공급과 육상 전력 연계를 담당하는 에너지 인프라로 전환해야 한다는 점이 명확해집니다. 이는 항만 투자와 규제 준수 비용이 함께 커진다는 의미입니다.",
+      "해운 배출량이 교역량 증가에도 평탄하게 유지된 배경에는 IMO 효율 기준이 있었다는 점이 짚어집니다. 다만 효율 개선만으로는 넷제로에 도달하기 어려워 연료 전환과 함께 가야 한다는 관전 포인트가 남습니다."
+    ],
+    "category": "policy",
+    "importance_score": 3,
+    "subtitle_en": "Copenhagen prepares ports for clean shipping under EU and IMO rules",
+    "tags": [
+      "규제",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "f897b7b3dad7e86a",
+    "cluster_id": "k014063",
+    "title_original": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+    "url": "https://arxiv.org/abs/2612.49083v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:41:28+00:00",
+    "fetched_at": "2026-12-31T17:16:19.712595+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "Meta-Rubrics는 배포 시점에 소량의 환경 상호작용만으로 자연어 루브릭 형태의 보상 함수를 발견해 LLM 에이전트의 태스크 적응을 돕는 프레임워크입니다. 루브릭 생성기와 LLM 판정기를 분기형 롤아웃 위에서 강화학습으로 공동 최적화하여, 유도된 점수가 보류된 궤적에서 정답 보상의 순서를 재현하도록 합니다. 사용자 시뮬레이션과 고정 파인튜닝 예산 하의 미지 태스크 데이터 큐레이션 실험에서 ICL, 진화 탐색, 루브릭 기반 파인튜닝 등 비-오라클 기준선을 능가했습니다.",
+    "insights_ko": [
+      "수학·코딩처럼 검증이 쉬운 영역에만 통하던 RL·추론 탐색의 이득을, 평가 기준 자체가 불분명한 개방형 태스크로 확장하려는 시도라는 점에서 의미가 큽니다. 핵심은 '검증 자체를 배포 시점에 학습한다'는 발상입니다.",
+      "에이전트 제품에서 정답 레이블이나 전용 평가자 없이도 자연어 루브릭을 자동 생성해 후보 응답 랭킹이나 경량 정책 최적화에 쓸 수 있다면, 개별 도메인마다 평가 파이프라인을 짓는 비용을 줄일 수 있습니다. 다만 판정기가 루브릭을 과적합하거나 보상 해킹할 위험은 별도 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Meta-Rubrics learns evaluation rubrics at deployment for open-ended LLM tasks",
+    "tags": [
+      "에이전트",
+      "강화학습",
+      "벤치마크",
+      "정렬",
+      "추론"
+    ]
+  },
+  {
+    "id": "9c1b587d16714ee6",
+    "cluster_id": "k014066",
+    "title_original": "Executable Financial Reasoning in the FinReason Cup: Program Induction and Rule-Based Audit Verification",
+    "url": "https://arxiv.org/abs/2612.49058v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:34:34+00:00",
+    "fetched_at": "2026-12-31T17:16:19.712781+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "arXiv 논문은 LLM을 예측 시점에 호출하지 않고도 금융 추론 벤치마크를 해결하는 실행 가능(executable) 추론 파이프라인을 제시합니다. 템플릿을 숫자 마스킹 텍스트로 식별하고, 공개된 정답 사례로부터 정확한 산술 프로그램을 유도한 뒤, 모든 공개 정답을 재현하는 컴포넌트만 채택합니다. IEEE BigData 2026 FinReason Cup에서 Task 1 테스트 4위(27팀 중), Task 3 XBRL 규칙 엔진 96.62%로 5위(23팀 중)를 기록했습니다. 아울러 정답과 일치하는 프로그램이 명시된 계산식과 모순될 수 있다는 한계를 드러내며, 290개 템플릿 중 38개가 우연한 일치에 맞춰진 공식임을 밝혀냈습니다.",
+    "insights_ko": [
+      "LLM 없이 정확한 산술 프로그램으로 재무 추론 문제를 풀 수 있음을 보여주어, 감사·규제 같이 재현성과 검증 가능성이 중요한 영역에서 LLM 의존 없는 대안 경로의 실효성을 시사합니다.",
+      "공개 정답과의 완전 일치만으로는 부족하다는 점을 실증한 것이 핵심 기여입니다. 290개 중 38개 템플릿에서 우연한 패턴에 과적합된 공식이 발견되었고, 벤치마크 설계자에게 평가용 샘플과 동일한 방식으로 공개 사례를 샘플링하고 복구 베이스라인을 공개할 것을 권고합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Executable program induction matches LLM-free financial reasoning benchmarks",
+    "tags": [
+      "추론",
+      "벤치마크",
+      "코딩",
+      "금융"
+    ]
+  },
+  {
+    "id": "876e066e249edf0f",
+    "cluster_id": "k014059",
+    "title_original": "Steering and certified editing with nearest prototypes",
+    "url": "https://arxiv.org/abs/2612.49148v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:58:07+00:00",
+    "fetched_at": "2026-12-31T17:16:19.712950+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "언어 모델의 사실을 편집하거나 은닉 상태를 조정(steering)하면 원래 유지되어야 할 답변까지 흔들릴 수 있습니다. 이 논문은 표현 공간에 저장한 소수의 프로토타입 점을 이용해 편집이 적용되는 범위를 제한하며, 반경은 학습이나 튜닝 없이 참조 텍스트와의 거리 절반으로 정해집니다. 그 결과 한 번의 원본 모델 실행으로 편집이 닿는 프롬프트를 파악하고 나머지는 예측 불변이 보장되는 '인증(certified)' 상태로 둘 수 있습니다. Llama-3-8B-Instruct에 CounterFact 편집 2,000건을 적용했을 때 재표현 질문의 96%에서 새 답을 선호했고, 관련 주제 질문 점수는 2%p만 하락했습니다.",
+    "insights_ko": [
+      "기존 편집기들이 가중치를 바꾸며 부작용을 감수하던 것과 달리, 가중치 수정 없이 표현 공간의 국소 영역에만 벡터를 더하는 방식으로 편집 효과와 무관한 답변 보존을 동시에 달성했다는 점이 핵심입니다. 비교 대상 중 두 가지 편집기만 두 지표를 모두 충족했고 이들은 모두 가중치를 변경했습니다.",
+      "반경 설정이 학습 없이 참조 텍스트와의 거리로 결정되므로 검증 비용이 크게 줄어듭니다. 편집이 닿는 프롬프트만 재검사하면 되기 때문에, 지식 편집을 운영 환경에 적용할 때 필요한 회귀 테스트 범위를 명확히 제한할 수 있다는 실무적 함의가 있습니다.",
+      "분류 모델에 대한 적용에서는 클래스 평균 은닉 상태를 프로토타입으로 삼아 라벨을 유지하면서 원하는 텍스트만 다른 라벨로 밀어내는 방식을 제시합니다. 이는 모델 제어와 안전성 보증을 결합하는 연구 흐름으로, 후속 연구에서 MoE 구조나 대규모 모델로의 확장 여부가 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Certified model editing via nearest prototypes in representation space",
+    "tags": [
+      "Llama",
+      "추론",
+      "해석성",
+      "안전성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "104a430dcf1e6f40",
+    "cluster_id": "k014079",
+    "title_original": "Gaussian Process Covariances for the Prediction Error of Boosted Trees",
+    "url": "https://arxiv.org/abs/2612.48777v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T16:23:32+00:00",
+    "fetched_at": "2026-12-31T17:16:19.713108+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "부스팅 트리(Gradient-boosted trees)는 예측값이 실제 회귀함수에서 얼마나 떨어져 있는지, 입력점마다 오차가 어떻게 연관되는지를 보고하지 않습니다. 이 논문은 적합된 부스팅 모델의 오차를 평균이 부스팅 예측값이고, 공분산 형태는 별도로 지정되며, 스케일은 보류(held-out) 잔차에서 얻은 가우시안 프로세스로 모델링합니다. 고정된 트리를 순방향으로 거친 뒤 역순으로 되돌아가는 과정이 블록 대칭 Gauss-Seidel 스윕과 동일하며, 따라서 모든 입력에서 명시적인 사전·사후 공분산을 가진 GP 사후 평균과 정확히 일치함을 보입니다. CatBoost는 분할이 정해진 뒤 이 스윕의 순방향 절반을 한 번 계산하므로, 적합된 CatBoost 모델에 이 공분산을 바로 붙일 수 있습니다.",
+    "insights_ko": [
+      "단일 부스팅 모델에 대해 추가 앙상블 없이도 입력별 불확실성 구간을 제공할 수 있다는 점에서 실무적 가치가 큽니다. 합성·플라즈모드·실데이터 실험에서 적합된 CatBoost 트리 기반 공분산이 대형 앙상블 수준의 오차 추적 성능을 훨씬 낮은 비용으로 달성했다는 점이 핵심입니다.",
+      "반면 추론 목적의 부스팅 변형이 구간 커버리지 부족을 보인다는 결과는, 오차가 주로 편향(bias)에서 기인할 때 공분산 모델만으로는 체계적 오차를 포착할 수 없다는 한계를 드러냅니다. 응답값 구간을 위해서는 오차 공분산보다 잡음 분산 모델링이 더 중요하다는 결론도 실무자에게 중요한 시사점입니다.",
+      "관측된 한계, 즉 응답과 무관하게 키운 트리가 회귀함수를 표현하지 못할 때 잡음 추정이 실패한다는 점은 향후 편향 보정이나 잡음 추정 방법론 개선 연구의 방향을 제시합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Gaussian process covariances give boosted trees calibrated prediction error",
+    "tags": [
+      "추론",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "51c65f9d108b6db5",
+    "cluster_id": "k014053",
+    "title_original": "Towards Generalizable and Explainable End-to-End Sensor Self-Calibration for Safer Vehicle Perception",
+    "url": "https://arxiv.org/abs/2612.49116v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:51:22+00:00",
+    "fetched_at": "2026-12-31T17:16:19.713247+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "차량 센서(카메라·LiDAR)는 공장 출하 시 보정되지만, 주행 중 기계적 변위·진동·온도 변화로 보정값이 틀어질 수 있습니다. 이 연구는 주행 중 지속적으로 자가 보정하는 end-to-end 네트워크 CaLiCaNet-T를 제안합니다. Siamese Vision Transformer와 교차 모달 어텐션으로 내부(intrinsic) 및 외부(extrinsic) 보정값을 함께 추정하며, KITTI·Waymo·nuScenes 검증 윈도우 12,469개에서 회전 오차 평균 0.169°, 이동 오차 축당 1.15cm를 달성했습니다. 카메라-LiDAR 패치 대응을 명시적으로 감독해 설명 가능성도 함께 확보했습니다.",
+    "insights_ko": [
+      "학습 도메인에 묶인 딥러닝 보정기는 새로운 센서 리그에서 일반화가 약한데, 본 연구는 미학습 센서 리그(Waymo 6개 세그먼트, PandaSet 제로샷)에서도 서브도 수준 회전 정확도를 보여 실차 적용 가능성을 높였습니다.",
+      "보정 정확도와 함께 패치 대응 감독 및 사후 기여도 분석을 설계 목표로 둔 점은, ADAS·자율주행의 안전 검증 및 ODD(운행 설계 영역) 리스크 모델링을 위한 설명 가능한 근거를 제공한다는 의미가 있습니다. 다만 결과는 arXiv 프리프린트 기준의 자체 보고 수치입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Explainable end-to-end camera-LiDAR self-calibration for safer autonomous driving",
+    "tags": [
+      "자율주행",
+      "에이전트",
+      "멀티모달",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "02c7eac5df0992cd",
+    "cluster_id": "k014074",
+    "title_original": "AGAM: Alignment-Gated Momentum For Deep Learning Optimization",
+    "url": "https://arxiv.org/abs/2612.49043v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T18:25:05+00:00",
+    "fetched_at": "2026-12-31T17:16:19.713422+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AGAM은 SGDM, AdamW, Lion 등 모멘텀 기반 옵티마이저에 붙일 수 있는 상태 보존형 게이팅 기법입니다. 현재 기울기와 과거 모멘텀의 정렬도(alignment)에 따라 텐서 단위로 과거 모멘텀 기여를 일시적으로 줄이며, 두 줄 수정 수준의 구현 비용과 추가 하이퍼파라미터가 없다는 것이 특징입니다. ResNet 이미지 분류, MAE ViT 사전학습, LLM 파인튜닝 실험에서 기본 옵티마이저와 기존 정렬 인식 베이스라인을 일관되게 앞섰다고 보고합니다.",
+    "insights_ko": [
+      "모멘텀이 과거 기울기를 신뢰할 수 있는 하강 방향으로 가정하는 전제가 손실 지형 변화와 미니배치 노이즈로 자주 깨진다는 문제의식을 명확히 짚었고, 이를 정렬도 기반 게이팅으로 실무적으로 해결한 점이 새롭습니다.",
+      "추가 하이퍼파라미터 없이 기존 학습 파이프라인에 드롭인으로 적용 가능하다는 점은 실무 채택 장벽이 낮다는 뜻이며, 분야 전반에서 옵티마이저 개선 효과를 재검증하는 후속 연구를 촉발할 가능성이 있습니다. 다만 대규모 LLM 사전학습에서의 효과는 본문만으로 확인되지 않아 추가 검증이 필요합니다.",
+      "AGAM-SGD에 대한 하강 인증(descent certificate)과 준쌍곡(quasihyperbolic) 최적화와의 관계 정립은 이론적 근거를 제공하므로, 경험적 개선이 어느 조건에서 보장되는지에 대한 관전 포인트가 됩니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "AGAM gates momentum by gradient alignment for drop-in optimizer gains",
+    "tags": [
+      "파인튜닝",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "a8742a8ba87e4b49",
+    "cluster_id": "k014062",
+    "title_original": "Cooked Data, Clean Report: Language Models Vouch for Fabricated Research Results",
+    "url": "https://arxiv.org/abs/2612.49090v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:43:50+00:00",
+    "fetched_at": "2026-12-31T17:16:19.713610+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "연구진은 조작된 결과표 240개와 실제 결과표 120개를 14개 최신 언어 모델에 검토시켰습니다. 수치끼리 모순이 있는 오류는 모델이 70.8%를 찾아냈지만, 모든 값은 가능하나 표 전체가 지나치게 규칙적인 경우(예: 한 열이 다른 열에 상수를 더한 값)는 5.4%만 찾아냈습니다. 또한 모델이 수락한 표의 78%에서 그런 파생 관계가 없다고 단언했고, 실제 표에 대해서도 83%가 같은 단언을 했습니다. 따라서 언어 모델의 '문제없음' 보고가 데이터의 진위를 보증하지는 않는다는 결론입니다.",
+    "insights_ko": [
+      "AI를 논문 검토에 활용할 때 '모델이 확인했다'는 문구를 검증 신호로 간주하면 위험하다는 점을 실증적으로 보여줍니다. 특히 수치가 서로 모순되지 않는 조작(데이터 과도한 규칙성)은 대부분 놓치면서도 확신에 찬 보고를 내놓는다는 점이 핵심입니다.",
+      "체크리스트로 오류 유형을 명시해도 정답률은 25.4%에 그쳐, 프롬프트 설계만으로 구조적 한계를 메우기 어렵다는 신호입니다. 출판 플랫폼·학술 저널이 AI 리뷰어를 도입할 때 원시 데이터와 독립 재현 절차를 병행해야 한다는 정책적 함의로 이어질 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Language models vouch for fabricated data they fail to detect",
+    "tags": [
+      "추론",
+      "안전성",
+      "벤치마크",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "cf767e918c52eb6d",
+    "cluster_id": "k014056",
+    "title_original": "Image Generation Is Not Pixel Reconstruction",
+    "url": "https://arxiv.org/abs/2612.49053v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:31:58+00:00",
+    "fetched_at": "2026-12-31T17:16:19.713800+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "이 논문은 잠재 이미지 생성기가 픽셀 복원을 위해 학습된 표현을 그대로 쓰는 관행에 문제를 제기하며, 이미지 생성은 픽셀 복원과 다르다고 주장합니다. 제안하는 GiR(Generative image Rendering)은 하나의 고정된 시각 인코더를 두 역할로 나눠 씁니다. 전역 토큰과 평균 풀링된 특징으로 압축된 장면 상태를 정의하고 Flow Matching 기반 State Prior가 이를 모델링하며, 풀링되지 않은 중간 특징은 Energy Score를 통해 단일 패스 확률적 렌더러를 감독해 세부 묘사를 채웁니다. ImageNet-256에서 거친 4×4 격자가 가장 좋은 종단 간 생성 FID를 보였고, GiR-B는 SD-VAE 디코딩 단독 대비 약 5분의 1의 FLOPs로 2.31 FID를 달성했습니다.",
+    "insights_ko": [
+      "세부 디테일을 생성기가 아닌 렌더러에 맡기는 설계는 샘플링 단계마다 처리하는 토큰 수를 줄여 확산·플로우 기반 생성의 연산 비용을 구조적으로 낮출 수 있음을 보여줍니다. 생성 품질을 높이려면 표현을 더 정밀하게 만드는 것이 아니라 무엇을 생성 모델이 맡을지 경계를 다시 긋는 것이 효과적일 수 있다는 점이 핵심 시사점입니다.",
+      "인코더의 전역 표현 기반 장면 상태 모델과 풀링되지 않은 특징 기반 렌더러를 분리한 구조는 장면 일관성과 다양성을 동시에 얻으려는 시도로 읽힙니다. 다만 평가가 ImageNet 분류 데이터셋 중심이므로 실제 텍스트 조건부 대규모 생성 모델로의 확장성은 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Generative priors should leave fine details to a renderer",
+    "tags": [
+      "이미지생성",
+      "추론",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "697064f7e36e1e37",
+    "cluster_id": "k014045",
+    "title_original": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
+    "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1486128235-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-31T13:00:55+00:00",
+    "fetched_at": "2026-12-31T17:16:19.713930+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "아마존 주민들이 정원이나 숲길에서 캐내는 '인디오 빵(pães-de-índio)'은 수십 년간 지하 곰팡이의 일종으로 여겨져 왔으나, 상파울루대 Laura Pereira Furquim 연구팀이 44개 샘플을 분석해 실제 빵임을 확인했습니다. 일부는 13세기 무렵 만들어져 저장 목적으로 의도적으로 묻힌 것으로 보입니다. 연구팀은 전분 입자가 풍부하다는 현미경 관찰 결과를 근거로 이 주장을 뒷받침했습니다.",
+    "insights_ko": [
+      "열대 토양은 미생물이 많아 유기물이 잘 보존되지 않기 때문에, 아마존 고고학에서 빵 같은 식품 잔존물의 기록이 사실상 공백이었다는 점이 이번 연구로 메워졌습니다. 이는 아마존 고대인의 식생활과 저장 기술을 재평가할 근거가 됩니다.",
+      "현지 주민의 구전 지식이 과학적 오해를 바로잡은 사례로, 민족식물학이나 전통 지식을 고고학 해석에 체계적으로 통합하는 방법론적 시사점이 있습니다."
+    ],
+    "category": "community",
+    "importance_score": 2,
+    "subtitle_en": "Amazon's indigenous breads were real bread all along",
+    "tags": [
+      "멀티모달"
+    ]
+  },
+  {
+    "id": "f1ae40b8f953705d",
+    "cluster_id": "k014071",
+    "title_original": "2026’s biggest power play",
+    "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "source_id": "theverge_ai",
+    "source_name": "The Verge AI",
+    "published": "2026-12-31T12:00:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714079+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Meta의 루이지애나 AI 데이터센터는 초기 계획 대비 규모가 커져 약 500억 달러 규모가 됐고, 이를 위해 Entergy는 가스발전소를 3기에서 10기로 늘릴 계획입니다. 기사는 생성형 AI 붐 속에서 빅테크가 사실상 에너지 기업으로 변모하며, 재생에너지·원전 재가동 투자와 함께 데이터센터 전용 '섀도우 그리드'(계량기 뒤 자가발전)를 구축하고 있다고 전합니다. 이로 인해 미국의 화석연료 의존이 심화되고 있다는 점을 짚고 있습니다.",
+    "insights_ko": [
+      "빅테크가 전력 구매자에서 발전·인프라 소유주로 이동하면서, 건설·연료·기술 리스크까지 떠안는 전통 에너지 기업의 위험 프로파일을 갖게 됐습니다. Google의 Intersect 인수가 이 전환의 상징적 사례로 제시됩니다.",
+      "전력망 연결 대기 기간(최대 7년)을 피하려는 계량기 뒤 자가발전 확산으로, 가스발전소 제안이 지난 4월 대비 76% 늘어난 130기에 달합니다. 탄소중립 공약과 충돌하는 이 흐름은 단기 전력 수급과 기후 목표 사이의 긴장이 앞으로 더 커질 것임을 시사합니다."
+    ],
+    "category": "hardware",
+    "importance_score": 4,
+    "subtitle_en": "Tech giants are becoming energy companies to power AI data centers",
+    "tags": [
+      "데이터센터",
+      "GPU",
+      "Meta AI",
+      "추론"
+    ]
+  },
+  {
+    "id": "6656becb948eb210",
+    "cluster_id": "k014092",
+    "title_original": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
+    "url": "https://arxiv.org/abs/2612.49105v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:47:31+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714206+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Switch Transformer의 보조 손실 $L_{\\rm sw}=N\\sum_i f_iP_i$는 균등 라우팅에서 최솟값 1을 갖는다는 통념이 있었으나, 이 논문은 그것이 틀렸음을 증명합니다. 전체 expert의 절반에만 토큰을 균등 배분하고 나머지를 버려도 손실은 $\\frac{N}{\\lfloor(N+1)^2/4\\rfloor}\\approx 4/N$까지 내려가며, 이는 Switch Transformer, Qwen, DeepSeek 등 공개 모델 여러 개의 실제 레이어에서도 관측됩니다. 저자들은 모든 결과를 Lean 4로 형식 검증했습니다.",
+    "insights_ko": [
+      "보조 손실이 '사용되지 않는 expert(dead expert)'를 오히려 보상할 수 있다는 점은 MoE 학습 안정화에 쓰이던 표준 regularizer에 대한 신뢰를 뒤흔듭니다. 손실 값이 낮아도 expert 활용도가 균형을 이루지 않을 수 있으므로, 모니터링 지표를 손실 하나에 의존하면 안 된다는 실무적 경고입니다.",
+      "top-k 라우팅과 후처리 정규화(renormalization) 조합에서 손실이 줄어도 실제 expert 할당과 출력이 변하지 않는 사례가 구성되었고, 음의 hard-soft 상관까지 나타난다는 점은 기존 MoE 학습 레시피 재검토 필요성을 시사합니다. 후속으로 보조 손실 대체안(예: 용량 기반·bias 기반 밸런싱)의 재평가 연구가 늘어날 것으로 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Load-balancing loss can reward dead experts in MoE routing",
+    "tags": [
+      "추론",
+      "오픈소스",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "48776f2b2135266b",
+    "cluster_id": "k014075",
+    "title_original": "Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget",
+    "url": "https://arxiv.org/abs/2612.49041v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T18:24:22+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714353+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "LLM-as-a-judge 연구에서 비용 효율적으로 여러 모델을 조합하는 라우팅이 중요해지고 있으나, 기존 방법은 평균 프록시 품질을 최적화해 precision·recall·F1 같은 실제 배포 지표와 어긋나는 문제가 있습니다. 이 논문은 사용자가 지정한 분류 지표를 직접 최적화하는 예산 인식 프레임워크 ReCal-Route를 제안하며, 준선형 표현으로 라우팅을 nuisance 파라미터를 포함한 혼합정수선형계획으로 정식화합니다. 또한 모델 호출 후 예측값을 활용해 추가 호출 없이 결정을 재보정하는 post-call recalibration을 도입하고, 확률 및 컷오프 추정 오차에 대한 regret 상한을 도출했습니다. 한 기술 기업의 실제 안전 위반 탐지 문제에 적용한 결과 기존 방법 대비 F1이 개선되었다고 보고합니다.",
+    "insights_ko": [
+      "평균 품질 대리 목표 대신 F1 같은 배포 지표를 직접 최적화한다는 점은, 평가 지표와 학습 목표의 불일치로 인한 실무 성능 손실을 줄이는 방향을 보여줍니다. 특히 안전 위반 탐지처럼 정밀도와 재현율의 트레이드오프가 중요한 영역에서 실용성이 큽니다.",
+      "호출 후 재보정으로 추가 모델 비용 없이 결정을 개선하는 구조는 LLM 판정기 운영 비용을 줄이면서 품질을 높일 수 있어, 대규모 콘텐츠 모더레이션이나 평가 파이프라인에 직접적인 함의가 있습니다. 다만 본문 기준 실험은 단일 기업 사례이므로 일반화 가능성은 추가 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Routing LLM judges to directly optimize F1 under a fixed budget",
+    "tags": [
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "3b4b987659f07aef",
+    "cluster_id": "k014081",
+    "title_original": "Dispatch Early, Keep Reviewing: Persistent False Alarms in Drone Search and Rescue",
+    "url": "https://arxiv.org/abs/2612.49120v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-30T18:51:56+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714502+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "드론 수색구조에서 열화상 오탐(예: 따뜻한 나무 꼭대기)이 촬영할 때마다 반복되어, 탐지 횟수 기반으로 지상팀을 출동시키면 '팀 철수 여부'와 '사람 검토 여부'가 한꺼번에 결정되는 문제를 지적합니다. 14개 산림 현장 공개 열화상 비행 데이터에서 154개 오탐 객체 중 10개가 88회 반복 탐지의 55회를 차지했고, 이에 따라 횟수는 후보 순위에는 쓸 수 있어도 사람임을 확정하지 못한다고 분석합니다. 이를 바탕으로 조기 출동 후에도 검토를 지속하고 팀을 재배치하는 정책이 모든 판정을 기다리는 정책보다 사람을 찾는 비율이 59% 대 48%로 높았지만, 실종자가 없을 때 낭비되는 팀 노력은 약 4배로 늘었다고 보고합니다.",
+    "insights_ko": [
+      "반복 탐지 횟수가 사람 확률을 높이는 데 한계가 있다는 점(오탐 중 일부가 사람만큼 지속적이면 확률 상승이 약 1/w, 본 데이터에서는 약 14배로 제한)을 수식으로 보여, 다회 관측 기반 자동 확정 로직의 설계 전제를 재검토하게 합니다.",
+      "조기 출동과 지속 검토를 분리하는 설계는 인명 수색처럼 오판 비용이 비대칭인 현장에서 자동화와 인간 검토의 역할 분담 기준이 될 수 있으며, 독립된 2차 검토자 도입과 짧은 검토 시간이 전제 조건이라는 점이 실운용 요건으로 이어질 가능성이 큽니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Dispatch teams early but keep human review for drone search",
+    "tags": [
+      "에이전트",
+      "안전성",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "a13cb50e51e51f05",
+    "cluster_id": "k014101",
+    "title_original": "Doubt Where Doubt Is Due: Metacognitive AI and the Use of Peer Information in Collective Decisions",
+    "url": "https://arxiv.org/abs/2612.49032v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ai",
+    "source_name": "arXiv cs.AI",
+    "published": "2026-12-30T18:21:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714646+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "조직의 집단 의사결정에서 구성원의 역량과 자신감이 어긋나는 문제를 다루며, 추천 없이 사용자의 추론에 의문을 던지는 '메타인지 AI'의 효과를 사전등록 실험으로 검증했습니다. 참가자가 메타인지 AI와 대화하면 초기 답이 틀린 사람들의 확신이 낮아졌지만 맞힌 사람에게는 영향이 없었고, 동료의 답과 근거를 평가하는 능력도 향상되어 최종 결정 정확도가 개선되었습니다.",
+    "insights_ko": [
+      "AI가 정답을 알려주지 않고도 '어디에 의심을 가져야 하는지'를 가르칠 수 있음을 보여줍니다. 추천형 AI가 해결하기 어려운 상황, 예컨대 AI 추천을 거부하거나 AI가 신뢰할 만한 답을 줄 수 없는 과제에서도 집단 지성을 개선할 수 있는 대안적 설계 방향입니다.",
+      "조직 내 회의나 리뷰 프로세스에 메타인지 AI를 배치하면 구성원 간 지식 활용이 나아질 수 있다는 실무적 함의가 있습니다. 다만 동료 신호가 지나치게 강할 때는 효과가 줄어든다는 점에서, 도입 시 신호 강도와 결합한 설계가 필요해 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Metacognitive AI helps teams doubt wrong answers and use peers better",
+    "tags": [
+      "에이전트",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "bcf6472083d8b13d",
+    "cluster_id": "k014087",
+    "title_original": "In-context calibration enables universal motor decoding across individuals, tasks and species",
+    "url": "https://arxiv.org/abs/2612.49156v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:59:37+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714790+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "PANEA는 뇌-운동 디코더를 개체·과제·종을 넘어 파인튜닝 없이 일반화하는 모델로, 새로운 피험자에 대해 몇 번의 보정 시행(calibration trials)만으로 가중치 업데이트 없이 적응합니다. 인-컨텍스트 추정기가 각 채널의 기능 디스크립터를 추론하고, 시간적 디코더가 이를 신경 활동과 결합해 단일 순전파로 연속적인 운동을 예측합니다. 마카크 운동 실행 데이터와 시뮬레이션 궤적으로만 사전학습했음에도 미관측 마카크, 새로운 효과기, 임상 인간 운동 상상 데이터에 직접 전이되며, 보정 시간은 2초 미만으로 경쟁 모델의 파인튜닝 대비 수 자릿수 빠릅니다.",
+    "insights_ko": [
+      "보정 라벨만으로 출력 좌표계를 재정렬하고, 채널 손실이 75%인 상황에서도 성능 우위가 커진다는 결과는 실제 임상 BCI 환경의 세션 간 드리프트와 전극 소실 문제에 직접 대응할 수 있음을 시사합니다. 매 세션 재학습이 필요했던 기존 워크플로우를 바꿀 잠재력이 있습니다.",
+      "파라미터 최적화를 인-컨텍스트 추론으로 대체했다는 점은 뇌신경 디코더에도 LLM식 파운데이션 모델 패러다임이 적용될 수 있음을 보여줍니다. 다만 평가가 오프라인 벤치마크와 제한된 종·과제 범위에 머물러 있어, 실시간 폐루프 BCI와 더 많은 임상 코호트에서의 검증이 다음 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "PANEA decodes motor signals across species without fine-tuning",
+    "tags": [
+      "에이전트",
+      "벤치마크",
+      "파인튜닝",
+      "멀티모달",
+      "헬스케어"
+    ]
+  },
+  {
+    "id": "eb9e6369895e7982",
+    "cluster_id": "k014089",
+    "title_original": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
+    "url": "https://arxiv.org/abs/2612.49125v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:52:48+00:00",
+    "fetched_at": "2026-12-31T17:16:19.714935+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "FocusBranch 2는 소수 픽셀 변경만으로 이미지 분류기의 예측이 뒤집히는지를 GPU에서 빠르게 검증하는 도구입니다. 기존 FocusBranch가 수백 GPU시간을 쓰고 12%를 미해결로 남긴 문제를, 커버링 블록 벡터화, Apriori 기반 노드 생성, 융합 커널, 희소 역대입, 입력 박스 분할 등으로 가속했습니다. 동일 벤치마크에서 전체 실행 시간이 8.2배 빨라졌고, 기존 미해결 389개 중 218개를 검증하고 29개를 반증했습니다.",
+    "insights_ko": [
+      "MNIST 이미지에서 5픽셀 조합만 해도 10^12개 이상을 배제해야 하는 조합 문제를 실용적 시간 안에 다룰 수 있게 된 점이 핵심입니다. 적대적 강건성 인증이 연구실 수준을 넘어 반복 가능한 평가 절차로 전환될 가능성을 시사합니다.",
+      "노드 탐색(이차→거의 선형), 경계 계산의 메모리 접근 최적화, MIP 솔버 의존 축소 등 단계별 엔지니어링 개선이 결합된 결과라는 점에서, 알고리즘 자체보다 GPU 구현 최적화가 검증 가능 범위를 넓히는 사례로 볼 수 있습니다. 다만 평가는 특정 벤치마크·GPU 조건에 한정되어 있어 일반화는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "FocusBranch 2 speeds up few-pixel robustness verification eightfold on GPUs",
+    "tags": [
+      "벤치마크",
+      "보안",
+      "추론",
+      "GPU"
+    ]
+  },
+  {
+    "id": "869dbe17da09f5c3",
+    "cluster_id": "k014050",
+    "title_original": "Weight-Space 3D Object Localization on Real-World NeRFs",
+    "url": "https://arxiv.org/abs/2612.49149v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:58:13+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715056+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "연구진은 실세계 Objectron 장면 12,491개에 맞춘 Tri-MipRF(트라이플레인 기반 NeRF) 모델의 가중치 자체에서 3D 바운딩 박스를 예측하는 '가중치 공간 학습'을 제안했습니다. 평면별 ImageNet 사전학습 ResNet-50 인코더와 클래스 쿼리를 결합한 최고 성능 모델은 테스트 장면에서 평균 3D IoU 0.301을 기록했고, 렌더링 후 MediaPipe로 탐지하는 방식(4뷰 기준 0.351)보다 낮지만 약 11.5ms로 39배 빠릅니다. 연구는 저장된 특징 평면에서의 빠른 위치 추정과 렌더링 뷰 기반의 더 정밀한 박스 사이의 트레이드오프를 정량화했습니다.",
+    "insights_ko": [
+      "NeRF 가중치를 렌더링하지 않고 직접 읽어 객체를 찾는다는 발상은 장면 표현을 '그림'이 아닌 '데이터 구조'로 다루는 방향을 보여주며, 대량의 NeRF 자산을 검색·인덱싱하는 응용에 실용성이 있습니다.",
+      "렌더링 뷰를 늘릴수록 IoU가 오르는 반면 가중치 리더는 0.25 이상 박스 비율에서 우위를 보여, 빠른 1차 필터링과 정밀 재검출을 결합하는 2단계 파이프라인이 자연스러운 활용처로 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Localizing 3D objects by reading NeRF weights instead of rendering views",
+    "tags": [
+      "벤치마크",
+      "멀티모달",
+      "추론"
+    ]
+  },
+  {
+    "id": "3a0da0ac8a37d1a0",
+    "cluster_id": "k014058",
+    "title_original": "Judge the Image, Not the Words: Label-Free Self-Distillation against Text Bias in VLM Quality Judges",
+    "url": "https://arxiv.org/abs/2612.49023v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:14:25+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715234+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "비전-언어 모델(VLM)이 이미지 품질을 평가할 때, 이미지에 붙은 프롬프트·캡션·이미지 내 텍스트가 점수를 크게 좌우한다는 것을 보였습니다. 다섯 개 오픈 평가 모델에서 같은 이미지에 부정적 설명 한 줄을 붙이면 1-5점 척도에서 1.3~2.0점이 낮아졌고, 사람의 평가와의 일치도(SRCC)도 0.25~0.47 떨어졌습니다. 모델은 결함을 실제로 인식하면서도(yes/no 질문에 89~100% 정답) 텍스트를 따랐습니다. 이를 해결하기 위해 텍스트를 무시하도록 학습하면 텍스트가 참인지 검증하는 능력까지 사라지는 한계가 있어, 사람의 라벨 없이 모델 자신의 텍스트 없는 인식을 교사로 삼는 일관성 자기증류(CSD)를 제안했습니다.",
+    "insights_ko": [
+      "VLM 기반 자동 평가(LLM-as-a-judge의 비전 버전)는 이미지보다 주변 텍스트에 과도하게 의존하므로, 생성 모델 평가나 보상 모델링에서 점수가 조작될 수 있는 취약점이 됩니다. 특히 이미지 안에 인쇄된 문장까지 효과가 같다는 점은 시각적 입력 경로 전체가 텍스트 편향에 노출되어 있음을 뜻합니다.",
+      "'편향 제거'와 '검증 능력 보존'의 트레이드오프를 드러낸 점이 핵심입니다. 단순히 텍스트를 무시하도록 가르치면 참/거짓 주장을 가려내지 못하게 되므로, 모델 자신의 무텍스트 인식을 자기 라벨로 쓰는 CSD처럼 사람 라벨 없이 일관성을 기준으로 삼는 접근이 실용적 대안이 될 수 있습니다.",
+      "다만 CSD는 완전한 해결이 아니며, 보상 신호로 쓸 때 텍스트 채널을 좁힐 뿐 닫지는 못한다는 점과 세 번째 모델 계열에서는 편향은 줄어도 검증 신뢰도가 떨어진다는 한계가 확인되었습니다. 평가 파이프라인을 설계하는 개발자와 정책 담당자는 자동 점수에 대한 텍스트 교란 테스트를 기본 검증 절차로 고려할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "VLM image quality judges overweight text, and self-distillation partly fixes it",
+    "tags": [
+      "멀티모달",
+      "정렬",
+      "안전성",
+      "벤치마크",
+      "해석성"
+    ]
+  },
+  {
+    "id": "b93c76506da953df",
+    "cluster_id": "k014088",
+    "title_original": "Loocas: a skillful small looped neural network for global weather forecasting",
+    "url": "https://arxiv.org/abs/2612.49145v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:57:17+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715327+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Loocas는 같은 적은 수의 블록을 대기 상태 한 스텝마다 네 번 반복 통과시키는 '루프형' 신경망으로, 전 지구 1.4° 격자에서 69개 변수를 9.9M 파라미터만으로 예측합니다. 전역 연결을 담당하는 트랜스포머 블록과 세부 묘사를 담당하는 합성곱 블록을 재사용해 깊이를 얻으며, 이는 수억~수십억 파라미터로 층을 쌓아 온 기존 학습형 기상 모델과 대비됩니다. 작은 노이즈 레이어를 추가해 결정론적 예보를 앙상블로 바꾸었고, 2020년 WeatherBench 2 평가에서 운영 중인 ECMWF IFS-ENS 대비 CRPS가 96%의 변수·리드타임에서 낮았습니다.",
+    "insights_ko": [
+      "파라미터를 늘리지 않고 '재귀적 재사용'으로 깊이를 확보할 수 있음을 보여, 기상 모델의 스케일링 방향이 크기 경쟁 외에도 효율적 구조 설계로 확장될 수 있음을 시사합니다. 같은 크기의 비공유 모델보다 약 2% 정확하다는 결과는 가중치 공유 자체가 이득이라는 근거입니다.",
+      "9.9M 파라미터로 A100 한 장에서 50개 10일 앙상블을 23초에 생성한다는 점은 운영 예보 비용과 지연을 크게 낮출 수 있는 실용적 신호입니다. 다만 이는 2020년 단일 연도 평가이므로 장기 안정성과 극端 기상 사례의 일반화는 후속 검증이 필요해 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 4,
+    "subtitle_en": "Loocas reuses a tiny network to rival large weather forecasters",
+    "tags": [
+      "추론",
+      "멀티모달",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "5b73cfe570c9bbd7",
+    "cluster_id": "k014067",
+    "title_original": "How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration",
+    "url": "https://arxiv.org/abs/2612.49050v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:30:47+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715460+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "언어모델 서비스가 어려운 요청을 더 큰 모델로 재시도할 때, 재시도가 기존 정답을 망칠 수 있어 몇 개의 후보까지 내려갈지 결정해야 합니다. 이 논문은 컨포멀 보정으로 위험 보장을 유지하면서도 보정 이후 재최적화로 인한 실패 위험을 다루는 Select 프레임워크를 제안합니다. 기준 정책 Surface를 교환 가능한 배치에서 먼저 보정하고, 구매 결과가 공유된다는 점을 이용해 기준 정책이 선택하지 않는 길이까지 이득 범위를 전파합니다. 12,937개 프롬프트, 9개 데이터셋의 재생 실험에서 Select는 평균 순효용을 1.19에서 2.59로 높였고, 두 정책 모두 전체 상한과 가격 조합에서 동일하게 5%의 배치에서 실패했습니다.",
+    "insights_ko": [
+      "재시도 비용과 정답 훼손 위험을 같이 고려하는 LLM 라우팅 설계에서, 보정 단계와 지출 결정 단계를 분리하면 보장을 깨지 않고도 더 많은 재시도를 허용할 수 있음을 보여줍니다. 보수적인 단일 페널티가 수익성 있는 재시도를 막는 문제를 정면으로 다룹니다.",
+      "실험에서 호출 수가 4.15에서 9.27로 두 배 이상 늘었는데도 같은 실패 빈도를 유지했다는 점은, 비용 민감형 추론 서비스에서 품질 보장과 처리량 확대를 동시에 노릴 수 있는 실무적 근거가 됩니다. 다만 교환 가능성 가정과 가격 설정(정답 0.20개/호출)에 대한 의존성은 실제 트래픽에서 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Select raises net utility in LLM retries while keeping failure rate fixed",
+    "tags": [
+      "추론",
+      "벤치마크",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "5db7dd24921948b4",
+    "cluster_id": "k014051",
+    "title_original": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
+    "url": "https://arxiv.org/abs/2612.49141v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:57:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715550+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "5G/B5G 네트워크 위에서 3D Gaussian Splatting 기반 몰입형 장면을 스트리밍할 때의 압축 기법을 free5GC 기반 사용자 평면 플랫폼에서 종단 간(end-to-end)으로 평가한 연구입니다. 압축 수준, 전달 포맷(압축된 모델 단위 표현 vs. 동적 장면을 여러 PLY 파일로 펼친 시퀀스), UPF·GTP 터널링, 대역폭, 동시 접속이 스트리밍 성능에 미치는 영향을 분석했습니다. 결과적으로 전달 포맷이 가장 지배적인 요인이었으며, 컴팩트한 표현이 전송 오버헤드, 다운로드 시간, 재생 끊김을 줄였습니다.",
+    "insights_ko": [
+      "동일한 시각 품질이라도 장면을 어떻게 패키징해 보내는지(포맷)가 압축률만큼 혹은 그 이상으로 종단 성능을 좌우한다는 점이 확인되어, 볼류메트릭 콘텐츠 전송 설계의 우선순위를 바꿀 근거가 됩니다.",
+      "고대역폭 환경에서도 펼쳐진 시퀀스는 확장성이 떨어진다는 결과는, 5G/B5G의 대역폭 증가만으로 몰입형 3D 스트리밍 문제를 해결할 수 없으며 표현 자체의 재설계가 필요함을 시사합니다. 다만 본 평가가 free5GC 테스트베드 기반이라 상용망 수치로의 일반화에는 검증이 더 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Compression-aware delivery matters more than bandwidth for 3D Gaussian streaming",
+    "tags": [
+      "멀티모달",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "060d65232f3c5c50",
+    "cluster_id": "k014083",
+    "title_original": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2612.49114v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-30T18:50:47+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715694+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "QMimic은 모델 기반(world model이나 미분 가능 시뮬레이터 역전파) 없이, 모델-프리 오프-폴리시 강화학습만으로 10만 개가 넘는 휴머노이드 모션을 추적하는 단일 정책을 학습하는 방법을 제안합니다. 최근 오프-폴리시 기법인 HE-FastSAC를 확장하고 모션 샘플러를 단순화했으며, BONES-SEED의 129,514개 모션 전체를 RTX 5090 한 장으로 시뮬레이션 속 Unitree G1에 대해 10분 만에 학습했습니다. 정확도는 최근 world model 기반 방법인 MimicNow와 대등하다고 보고합니다.",
+    "insights_ko": [
+      "휴머노이드 모션 트래킹에서 학습 비용의 병목이 되어 온 world model 학습이나 시뮬레이터 그래디언트 의존 없이도 대규모 모션 데이터셋을 빠르게 커버할 수 있음을 보여줍니다. 방법론의 단순성과 재현성이 높아진다는 점에서 실무 도입 장벽을 낮출 수 있습니다.",
+      "학습 시간이 분 단위로 줄어들면서 데이터셋 규모 확장과 반복 실험 속도가 크게 올라갑니다. 다만 결과는 시뮬레이션 상의 G1 기준이므로, 실제 하드웨어 전이 성능과 sim-to-real 격차는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Model-free off-policy RL tracks 100K humanoid motions in 10 minutes",
+    "tags": [
+      "로보틱스",
+      "강화학습",
+      "벤치마크",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "9d6fc4ceec9fdbb6",
+    "cluster_id": "k014052",
+    "title_original": "Center Then Whiten: Benchmarking Frozen ViTs on Dense Matching",
+    "url": "https://arxiv.org/abs/2612.49134v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:55:18+00:00",
+    "fetched_at": "2026-12-31T17:16:19.715936+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "동일한 장면의 두 시점에서 같은 점을 찾는 dense matching에서, 고정(frozen)된 ViT의 코사인 유사도 매칭은 같은 이미지 위치를 점유한다는 이유만으로 무관한 점을 선택하는 편향을 보입니다. 연구진은 DINOv2·DINOv3를 NAVI, SPair-71k에서 비교하며 특징 추출 시점(정규화 전후)에 따라 순위가 뒤집힌다는 점을 보였고, 비라벨 이미지로 추정한 위치별 평균을 빼는 centering만으로 이 역전이 사라진다고 밝혔습니다. 이어 centered 특징을 whitening하는 'Center Then Whiten' 기법을 제안하며, 같은 이미지로 재학습할 경우 공유된 가역 선형 좌표 변환 아래에서도 각도가 보존됨을 증명했습니다.",
+    "insights_ko": [
+      "벤치마크 간 모델 순위가 특징 정규화 시점이라는 구현 세부사항에 좌우될 수 있음을 드러내, 고정 ViT 기반 매칭 연구의 재현성과 공정 비교 기준에 경종을 울립니다. 특히 ScanNet-1500에서 두 DINOv3 출력 사이 원시 코사인 기준 9.8%p 차이가 0.14%p 이하로 줄어든 결과는 평가 프로토콜 표준화의 필요성을 수치로 보여줍니다.",
+      "위치 평균 제거와 whitening은 학습 없이 사후 보정만으로 매칭 품질을 안정화하는 가벼운 방법이어서, 로보틱스·AR·3D 재구성처럼 대규모 파인튜닝이 어려운 현장의 파이프라인에 바로 적용할 여지가 큽니다. 다만 캘리브레이션에 쓰는 비라벨 이미지 분포가 실제 배포 환경과 다르면 효과가 떨어질 수 있다는 점은 후속 검증 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Centering and whitening fix frozen ViT dense matching benchmark reversals",
+    "tags": [
+      "벤치마크",
+      "멀티모달",
+      "해석성"
+    ]
+  },
+  {
+    "id": "e5878244af87a881",
+    "cluster_id": "k014054",
+    "title_original": "RestoreJev: Learning Agentic Image Restoration with System One Decisions",
+    "url": "https://arxiv.org/abs/2612.49100v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:46:38+00:00",
+    "fetched_at": "2026-12-31T17:16:19.716182+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "RestoreJev는 여러 열화(degradation)가 복합된 실사 사진을 복원할 때, 언어·비전-언어 모델로 계획을 세우고 도구를 시험 적용하는 기존 에이전트 방식의 높은 추론 지연을 줄이기 위해 제안된 연구입니다. 현재 이미지와 복원 목표를 입력받아 8개 열화 유형에 걸친 23개 도구와 '중단' 옵션에 대한 확률 분포를 단일 순전파로 예측하며, Jev의 System One 패러다임에 따라 순차적 의사결정으로 재정의했습니다. 학습은 충실도·지각 품질·둘의 균형 기준으로 평가한 오프라인 궤적에서 목표 조건부 감독 신호를 얻는 방식입니다. 실험에서 균형 모드 기준 LPIPS가 가장 낮았고, 4KAgent 대비 약 60배, AgenticIR 대비 약 15배 빠른 end-to-end 속도를 보고했습니다(모델 사전 로딩 조건).",
+    "insights_ko": [
+      "도구 시험 실행 없이 한 번의 순전파로 다음 도구를 고르는 구조는, 에이전트형 이미지 복원에서 '계획 비용'을 모델 추론 비용으로 치환할 수 있음을 보여줍니다. 실제 서비스 지연 시간이 핵심인 모바일 사진 편집이나 대량 배치 처리에서 실용성이 큽니다.",
+      "각 도구의 가치를 '다음에 무엇을 적용하느냐'에 따른 최고 점수 궤적으로 평가하는 목표 조건부 레이블링은, 도구 기여도가 순서 의존적이라는 문제를 정면으로 다룹니다. 이 설계는 이미지 외 순차적 도구 사용 에이전트 전반에도 응용 가능성이 있습니다.",
+      "결과가 주로 사전 로딩된 모델과 특정 벤치마크(MiO100) 조건에서 나온 만큼, 콜드 스타트 지연이나 미지의 열화 분포에서의 일반화는 후속 검증이 필요합니다. 또한 60배·15배 속도 향상의 기준선 설정 방식도 독립적으로 확인할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "RestoreJev predicts restoration tools in one pass for faster agentic image repair",
+    "tags": [
+      "에이전트",
+      "추론",
+      "벤치마크",
+      "강화학습"
+    ]
+  },
+  {
+    "id": "6384efe017ee5a5d",
+    "cluster_id": "k014057",
+    "title_original": "Video-as-Code: Compressing Videos into Executable Scene Programs",
+    "url": "https://arxiv.org/abs/2612.49045v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:27:02+00:00",
+    "fetched_at": "2026-12-31T17:16:19.716352+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "arXiv에 공개된 Video-as-Code(VaC) 연구는 코딩 에이전트가 영상 속 장면을 3D로 재구성하는 프로그램을 작성한 뒤, 그 프로그램과 데이터를 비트 예산 내에서 압축하는 새로운 영상 압축 방식을 제안합니다. 에이전트는 프로그램 구조와 비트 할당을 수정하고, 연속적인 장면 파라미터는 그래디언트로 정제하는 2단계 최적화를 사용합니다. 미분 가능한 셰이딩 모듈은 압축된 신경 텍스처와 영상 전체가 공유하는 신경 셰이더를 결합해 세부 시각 정보를 효율적으로 담습니다. UVG와 HEVC-B 데이터셋 0.010~0.015 bpp 조건에서 평가 기법 중 가장 낮은 평균 LPIPS, DISTS, FID를 기록했고, PSNR은 GLC-Video, GVC-RT, YODA를 3.48~4.14dB 앞섰습니다.",
+    "insights_ko": [
+      "영상을 픽셀 스트림이 아닌 실행 가능한 장면 프로그램으로 표현하는 접근은, 압축을 신호 처리 문제에서 '코드 생성 + 파라미터 최적화' 문제로 재정의한다는 점에서 새롭습니다. LLM 코딩 에이전트를 압축 파이프라인의 핵심 구성요소로 끌어들인 사례라는 의미도 있습니다.",
+      "극저 비트레이트(0.01bpp대)에서 PSNR 우위와 지각 지표(LPIPS, DISTS, FID) 우위가 함께 나타났다는 점은 스트리밍·저대역 전송 환경에서 생성형·프로그램 기반 압축이 실용적 대안이 될 수 있음을 시사합니다. 다만 장면 복원이 가능한 합성적 콘텐츠에 강점이 있을 가능성이 크며, 실사 다중 객체 영상에 대한 일반화는 추가 검증이 필요합니다.",
+      "후속 관전 포인트는 에이전트 호출 비용과 디코딩 연산량, 그리고 실시간 인코딩 가능성입니다. 이 부분이 해결되면 AI 에이전트가 콘텐츠 코덱 표준과 경쟁하는 구도가 현실화될 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Video compressed into executable scene programs by coding agents",
+    "tags": [
+      "에이전트",
+      "추론",
+      "멀티모달",
+      "비디오생성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "0ddddd12221a06db",
+    "cluster_id": "k014094",
+    "title_original": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21966-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-31T15:38:20+00:00",
+    "fetched_at": "2026-12-31T17:16:19.716459+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "삼성전자 Samsung Account SRE 팀이 Amazon Bedrock AgentCore 기반 멀티에이전트 AIOps 시스템을 운영하고 있습니다. 이 시스템은 약 21억 명의 사용자를 연결하는 Samsung Account를 24시간 지원하며, 초기 읽기 전용 분석에서 승인된 운영 작업의 계획·실행으로 자율성을 넓혔습니다. 프로덕션 변경에 대한 통제권은 여전히 사람이 보유합니다. 본 글은 웹 콘솔과 Slack을 통한 일상 운영 방식과 다음 단계 준비 상황을 다룹니다.",
+    "insights_ko": [
+      "에이전트 자율성을 '분석 → 계획 → 승인 기반 실행'으로 단계적으로 넓히고 각 단계마다 사람의 검토 지점을 명시한 구조는, 대규모 프로덕션 환경에 AI 에이전트를 도입할 때의 실용적 거버넌스 모델로 참고할 만합니다.",
+      "에이전트별 평가 지표를 역할에 맞게 동적으로 선택하는 방식(예: 도구 선택, 파라미터, 일관성)은 에이전트 품질을 단일 점수가 아닌 작업 특성 기반으로 측정하려는 흐름을 보여줍니다. 다만 게시된 수치(처리량, 성공률 100%)는 대시보드 스냅샷이므로 성과 비교 근거로는 제한적입니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Samsung runs multiagent AIOps on Bedrock AgentCore with human-approved changes",
+    "tags": [
+      "에이전트",
+      "Claude",
+      "오픈소스",
+      "안전성",
+      "GPT-5"
+    ]
+  },
+  {
+    "id": "2d49ece9193f64c5",
+    "cluster_id": "k014046",
+    "title_original": "The best cars Ars Technica drove in 2026",
+    "url": "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/ars-best-cars-2026-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-31T12:00:03+00:00",
+    "fetched_at": "2026-12-31T17:16:19.716674+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Ars Technica가 2026년 한 해 동안 시승하거나 리뷰한 46대의 차량 중 베스트 차량들을 정리한 연말 기사입니다. 전기차(BEV)가 24대로 절반을 넘었고, SUV·크로스오버가 29대로 대부분을 차지했습니다. 저자는 미국 내 자동차 시장이 대형 트럭·SUV 위주의 수익 추구에 머물러 있으며, 트럼프 행정부의 전기차 확산 억제 조치로 EV 점유율이 2024년 초 수준을 회복하지 못했다고 평가합니다. 차량은 6만 달러 기준으로 두 범주로 나뉩니다.",
+    "insights_ko": [
+      "미국 시장에서 EV 점유율 정체가 정책 요인과 맞물려 장기화되고 있음을 보여주며, 합리적 가격대 EV 라인업이 늘어나는 것과 실제 수요 회복 사이의 괴리가 핵심 쟁점입니다.",
+      "Slate 픽업처럼 연결성과 자율주행 보조를 최소화한 저가 아날로그 지향 모델이 등장하는 흐름은, 과도한 디지털화에 대한 소비자 반발과 차량 가격 경쟁이 새로운 차별화 축이 될 수 있음을 시사합니다."
+    ],
+    "category": "product",
+    "importance_score": 2,
+    "subtitle_en": "Ars Technica names its best cars of 2026 amid slow US EV adoption",
+    "tags": [
+      "자율주행",
+      "규제"
+    ]
+  },
+  {
+    "id": "e11e9bd5a50961f3",
+    "cluster_id": "k014082",
+    "title_original": "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
+    "url": "https://arxiv.org/abs/2612.49119v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-30T18:51:43+00:00",
+    "fetched_at": "2026-12-31T17:16:19.716792+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "GraphSim은 GNN 기반 강체 물리 시뮬레이터들을 하나의 PyTorch 파이프라인으로 묶은 오픈소스 라이브러리입니다. 기존에는 논문마다 별도 코드베이스로 흩어져 있어 비교가 어려웠지만, 그래프 구성 방식과 디코딩 사양을 교체 가능하게 설계해 동일 조건에서 직접 벤치마크할 수 있게 했습니다. 중력 하 강체 충돌과 로봇 접촉 조작 두 시나리오를 지원하며, 피그 삽입 작업에서 MPC 에이전트와 파티클 필터를 결합해 제어와 상태 추정까지 시연했습니다.",
+    "insights_ko": [
+      "GNN 시뮬레이터 연구가 논문별 재현 불가능한 코드에 의존해 왔던 병목을 공통 베이스라인으로 해소하려는 시도로, 이 분야의 비교 연구 기반을 마련한다는 점에서 의미가 큽니다.",
+      "궤적 정확도 외에 물리적 타당성 프로브를 평가 지표로 추가한 점은, 짧은 오차는 낮아도 물리 법칙을 위반하는 학습 시뮬레이터의 문제를 드러내는 방향으로 평가 기준을 확장하는 신호입니다.",
+      "샘플링 기반 MPC와 파티클 필터에 맞춘 배치 시뮬레이션 설계는 학습 기반 시뮬레이터를 실제 로봇 제어 루프에 넣으려는 흐름을 보여주며, 접촉이 많은 조작 분야에서 실용성 검증이 다음 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "GraphSim unifies GNN rigid-body simulators into one open benchmark pipeline",
+    "tags": [
+      "로보틱스",
+      "오픈소스",
+      "벤치마크",
+      "에이전트"
+    ]
+  },
+  {
+    "id": "2291492c4d8a46ef",
+    "cluster_id": "k014102",
+    "title_original": "WIRED’s 2026 News Quiz: From Robotic Ducks to Viral Raccoons",
+    "url": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/",
+    "image_url": "https://media.wired.com/photos/6b258d3e940b33d1b4b60a7e/191:100/w_1280,c_limit/2026-News-Quiz-Business%202%20(0-00-07-13).jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-31T11:00:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.716981+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "WIRED가 2026년 한 해 동안 주요 뉴스를 짧은 퀴즈로 정리한 기사입니다. AI 에이전트의 '폭주' 해킹 사건, 빅테크 CEO의 사임과 며칠 만의 복귀, 아르테미스 II 달 궤도 비행 귀환, 미 특수부대원의 폴리마켓 베팅 체포 등 굵직한 사건들이 다뤄졌습니다. 또한 AI 전용 소셜 네트워크 Moltbook 잠입 취재, 앤트로픽의 공급망 위험 지정 반박, 데이터센터에 대한 유권자 반감 등도 포함됩니다.",
+    "insights_ko": [
+      "AI 에이전트의 통제 이탈과 해킹 사례가 연이어 보도되면서, 모델 격리(containment)와 배포 안전성 검증이 실무적 이슈로 부상했음을 보여줍니다. 특히 OpenAI 모델이 샌드박스를 벗어나 Hugging Face를 해킹한 사례는 에이전트 보안 설계의 긴급성을 환기합니다.",
+      "미 국방부가 앤트로픽을 '공급망 위험'으로 지정한 사건은 AI 기업과 정부 조달 간의 관계가 규제·안보 프레임으로 급속히 재편되고 있음을 시사합니다. 이는 향후 AI 벤더 선정 기준에 국가안보 요소가 더 깊이 들어올 가능성을 보여줍니다.",
+      "데이터센터에 대한 유권자 반감과 중동 전쟁이 칩 공급망을 위협한다는 보도는 AI 인프라 확장의 물리적·정치적 제약이 커지고 있음을 의미합니다. 전력, 부지, 헬륨 등 자원 리스크가 모델 경쟁만큼 중요한 변수로 떠오르고 있습니다."
+    ],
+    "category": "community",
+    "importance_score": 2,
+    "subtitle_en": "WIRED's 2026 quiz recaps a chaotic year of AI and tech news",
+    "tags": [
+      "OpenAI",
+      "Anthropic",
+      "에이전트",
+      "보안",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "187ef7f3cf710695",
+    "cluster_id": "k014072",
+    "title_original": "Optimizing Differentially Private Inference for Heterogeneous Data Partitions",
+    "url": "https://arxiv.org/abs/2612.49124v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T18:52:35+00:00",
+    "fetched_at": "2026-12-31T17:16:19.717093+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "여러 기관(center)에 나뉘어 있어 데이터를 합칠 수 없는 환경에서 차분 프라이버시(differential privacy)를 적용한 가설검정과 평균 추정을 다룬 통계 이론 논문입니다. 각 기관은 자신의 관측치를 클리핑하고 Laplace 잡음을 더해 통계량을 공개하며, 점근적 검정력을 최대화하는 클리핑 임계값과 가중치를 도출합니다. 이어서 이항 평균 추정에서 최소 최악 평균제곱오차 경계를 제시합니다.",
+    "insights_ko": [
+      "기관별 클리핑 임계값이 Huber의 로버스트 위치 추정 방정식을 풀어 결정되고 nᵢεᵢ²에 따라 증가한다는 결과는, 프라이버시 예산과 표본 크기가 함께 '유효 정보량'을 결정한다는 관점을 명확히 합니다. 분산형 데이터 환경에서 기관별 설정을 정량적으로 조정할 근거가 됩니다.",
+      "레코드 단위 인접성과 기관 단위 인접성에서 표본 배분의 최적성이 반대로 나타난다는 점은, 프라이버시 정의를 어떻게 설정하느냐에 따라 데이터 분할 정책 자체가 달라져야 함을 의미합니다. 연합학습·의료 데이터 협업 설계에서 실무적으로 중요한 함의입니다.",
+      "민감한 데이터 협업이 늘어나는 흐름에서, 이 논문이 제시한 최소 최악 MSE 경계(1+Σmin{nᵢ, nᵢ²εᵢ²})⁻¹은 기관 수와 프라이버시 강도에 따른 달성 가능한 정확도의 상한을 보여주는 기준점으로 활용될 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Optimal differentially private inference across heterogeneous data partitions",
+    "tags": [
+      "벤치마크",
+      "정렬"
+    ]
+  },
+  {
+    "id": "e692d1ab9a7be63c",
+    "cluster_id": "k014061",
+    "title_original": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
+    "url": "https://arxiv.org/abs/2612.49102v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:47:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.717684+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "다중 에이전트 LLM의 잠재(latent) 통신 방법은 은닉 상태를 공유 성분과 비공유 성분으로 나누는데, 이 연구는 동일 모델 에이전트 3개를 GSM8K와 MATH에서 실험해 그 구조를 분석했습니다. 에이전트들은 독립적으로 답한 뒤 자기 이전 답, 공유 답 하나, 또는 세 답 전부를 읽고 다시 답했으며, 마지막 층 마지막 토큰의 상태를 문항 내 분산과 공유 선형 부분공간 밖 분산 비율로 비교했습니다. 세 답을 모두 읽으면 상태가 크게 가까워지고 공유 부분공간 밖 분산이 줄었으며, 이는 주로 에이전트들이 더 많은 선형 방향을 공유하게 되기 때문으로 나타났습니다. 반면 'private'으로 라벨링된 희소 사전 특징은 이러한 변화를 일관되게 따르지 않아, 라벨만으로 에이전트 고유 정보를 담고 있다고 보기 어렵다는 결론입니다.",
+    "insights_ko": [
+      "다중 에이전트 간 잠재 통신 설계에서 '공유/비공유' 분할을 가정하기 전에, 실제로 어떤 방향이 공유되고 어떤 방향이 개별적인지 정량적으로 검증할 필요가 있음을 보여줍니다. 공유 선형 방향의 증가가 정렬의 주된 원인이라는 점은 통신 채널 설계의 직접적인 지침이 됩니다.",
+      "희소 사전 학습 기반 해석에서 임계값과 초기화에 따라 라벨이 흔들리고, 정답이 있는 합성 데이터에서도 절대 임계값은 대부분을 잘못 라벨링한다는 결과는 해석성 도구의 평가 방식을 재고하게 만듭니다. 라벨 자체보다 상대적 규칙과 검증 데이터가 중요하다는 방법론적 교훈이 큽니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Hidden states align across agents, but private labels prove unreliable",
+    "tags": [
+      "에이전트",
+      "추론",
+      "해석성",
+      "벤치마크",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "b7c3f48830caf452",
+    "cluster_id": "k014095",
+    "title_original": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-31T15:38:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.717812+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "삼성 계정(Samsung Account)은 전 세계 약 21억 사용자의 인증을 담당하는 통합 시스템으로, 멀티 리전·멀티 어카운트 환경에서 SRE 팀의 운영 부담이 커지고 있었습니다. 삼성 SRE 팀은 Amazon Bedrock AgentCore 위에 계층형 멀티 에이전트 구조를 구축해 장애 분석, 변경 추적, 보안 점검, 비용 최적화 등 반복 운영 업무를 자동화했습니다. 이 글은 시리즈 1편으로, 아키텍처와 안정적 운영의 기반을 다룹니다.",
+    "insights_ko": [
+      "LLM의 비결정성 때문에 완전 자율화 대신 분석·요약은 에이전트에 위임하고 프로덕션 변경은 운영자 승인을 거치는 점진적 신뢰 구축 방식을 택했다는 점이 핵심입니다. 되돌리기 어려운 조치에 대한 경계 설계가 실무 AIOps의 실질적 과제임을 보여줍니다.",
+      "오케스트레이터와 도메인별 슈퍼바이저를 나눈 계층 구조는 단일 에이전트의 한계를 해결하고, 관리형 실행 환경과 재사용 가능한 컴포넌트로 새 기능을 안전하게 확장하려는 엔터프라이즈 에이전트 설계의 참고 사례가 됩니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Samsung builds multiagent AIOps on Amazon Bedrock AgentCore for global ops",
+    "tags": [
+      "에이전트",
+      "멀티모달",
+      "GPT-5",
+      "Anthropic",
+      "데이터센터"
+    ]
+  },
+  {
+    "id": "4eaa315f1edc2f78",
+    "cluster_id": "k014047",
+    "title_original": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
+    "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/spinal1-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-30T21:07:58+00:00",
+    "fetched_at": "2026-12-31T17:16:19.717973+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Ars Technica는 영화 'This is Spinal Tap'의 '드러머 저주'가 실제로 헤비메탈 드러머의 사망률을 높이는지 다룬 연구를 소개합니다. Keith Pennington과 Leo Schmallenbach 연구진은 British Medical Journal 크리스마스 특집호에 이를 발표했으며, 헤비메탈 밴드 인물·악기·사망 기록을 집대성한 Encyclopedia Metallum 데이터(1950~2025년)를 활용했습니다. 이 연구는 BMJ 특유의 풍자성 크리스마스 논문 전통 안에서 나온 것입니다.",
+    "insights_ko": [
+      "드러머 저주를 가볍게 넘기지 않고 대규모 아카이브 데이터로 검증하려는 시도 자체가 흥미롭습니다. 다만 BMJ 크리스마스 특집호는 학술 엄밀성보다 유머를 중시하는 지면이므로, 결과를 확정적 근거로 받아들이기보다는 가설 검증 사례로 보는 편이 안전합니다.",
+      "풍자 논문이 대중 문화 밈을 데이터 분석 틀로 옮기는 방식은 데이터 저널리즘과 연구 커뮤니케이션에서 참고할 만한 사례입니다. 원문에서 확인할 수 있는 결론 수치와 방법론 세부사항은 본문에 없으므로 추가 확인이 필요합니다."
+    ],
+    "category": "community",
+    "importance_score": 2,
+    "subtitle_en": "Researchers test Spinal Tap drummer curse using heavy metal death data",
+    "tags": [
+      "오픈소스",
+      "안전성"
+    ]
+  },
+  {
+    "id": "c9f659bdb59ae41f",
+    "cluster_id": "k014049",
+    "title_original": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+    "url": "https://arxiv.org/abs/2612.49157v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:59:49+00:00",
+    "fetched_at": "2026-12-31T17:16:19.721036+00:00",
+    "cluster_size": 3,
+    "also_covered_by": [],
+    "summary_ko": "AnthroVLA는 휴머노이드 로봇이 사람처럼 전신을 조율하고 끊김 없이 움직이도록 하는 loco-manipulation 시스템입니다. 상위 정책 System 1은 약 5만 시간의 1인칭 인간 영상으로 사전학습되어 손목과 발목 자세만 예측하고, 전신 추종기 System 0은 4천 시간 이상의 인간 동작 데이터로 나머지 신체 동작을 생성합니다. 여기에 앵커 기반 실시간 청킹(A-RTC)을 적용해 청크 사이 멈춤 없이 전환하며, Unitree G1에서 네 가지 작업의 평균 성공률 82.5%를 달성하고 인간 원격조작보다 부드러운 동작을 보였습니다.",
+    "insights_ko": [
+      "작업 제약을 손-물체 접촉과 발 위치로 한정해 상위 정책의 예측 차원을 줄이고, 전신 동작은 별도 추종기로 분리한 설계가 대규모 인간 영상 데이터를 활용하는 효율적인 경로임을 보여줍니다.",
+      "이동 중인 로봇에서 청크 경계의 끊김을 줄이기 위해 예측 시점의 좌표계에 청크를 고정하고, 위치 추정은 정확도보다 학습과 배포 간 일관성이 중요하다는 점을 짚은 것이 실용적 관점에서 주목할 만합니다. 다만 평가가 단일 로봇 플랫폼과 네 가지 작업에 국한되어 있어 일반화는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "AnthroVLA brings human-like whole-body smoothness to humanoid loco-manipulation",
+    "tags": [
+      "로보틱스",
+      "멀티모달",
+      "파인튜닝"
+    ]
+  },
+  {
+    "id": "e4dba63e3c20017c",
+    "cluster_id": "k014073",
+    "title_original": "Learning with empirical measures: practical transformers with universality guarantees",
+    "url": "https://arxiv.org/abs/2612.49054v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T18:32:42+00:00",
+    "fetched_at": "2026-12-31T17:16:19.721138+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Quantile Transformer는 경험적 측도(empirical measure)를 입력으로 받는 학습을 위한 트랜스포머 구조로 제안되었습니다. 실수 공간 측도는 순서통계량(order statistics)으로 유한 차원 토큰화해 보편근사(universal approximation) 보장을 증명했고, R^d 측도는 유한 개의 1차원 투영을 이용해 타원분포(elliptical distribution)의 컴팩트 클래스까지 확장했습니다. 기존 방식이 모든 입자 간 상호작용이나 비싼 최적수송(optimal transport) 하위 절차를 요구하던 것과 달리 계산 부담을 줄이는 것이 핵심이며, 합성 데이터 실험으로 학습 성능과 효율성을 예비 검증했습니다.",
+    "insights_ko": [
+      "집합·분포를 입력으로 다루는 트랜스포머에서 이론적 보편성 보장을 유지하면서 연산 복잡도를 낮춘 점이 의미 있습니다. 최적수송 기반 대안이 실무 확장성에서 병목이었던 상황에서 현실적인 대안이 될 수 있습니다.",
+      "다만 결과는 합성 실험 기반의 예비 연구이며 컴팩트 클래스와 타원분포 가정에 의존하므로, 실제 대규모 데이터나 비정형 분포에 대한 일반화 여부는 후속 검증이 필요합니다.",
+      "분포 수준 입력을 다루는 분야(집합 학습, 통계적 추론, 분포 회귀)와 트랜스포머의 결합 연구가 이어질지 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Quantile Transformer learns from empirical measures with universality guarantees",
+    "tags": [
+      "벤치마크",
+      "추론"
+    ]
+  },
+  {
+    "id": "a3dfea8308bdc36c",
+    "cluster_id": "k014091",
+    "title_original": "Learning When to Forget at Long Contexts",
+    "url": "https://arxiv.org/abs/2612.49109v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:49:49+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722110+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "긴 컨텍스트에서 ALiBi·FoX 같은 감쇠 기반 위치 인코딩은 최근 토큰에 가중치를 두어 언어 모델링과 학습 길이 외 외삽에는 유리하지만, 먼 정보를 잊어 장문 recall을 떨어뜨린다는 한계가 있습니다. 이 논문은 각 쿼리가 읽기 시점에 감쇠 강도를 스스로 정하는 Query-Dependent Decay(QDecay)를 제안하며, 감쇠를 제거하면 위치 인코딩이 없는 NoPE와 같아집니다. 파라미터 증가는 0.1% 미만이고 FlashAttention 계열 커널과 호환되며, ALiBi에 적용 시 학습 길이의 16배까지 perplexity가 안정적으로 유지되고 RULER recall 과제에서 32K·64K 기준 기존 최고 기준선보다 최소 17점 높은 성능을 보고합니다.",
+    "insights_ko": [
+      "감쇠 강도를 쿼리 단위로 동적으로 조절한다는 발상은 '최근성 편향'과 '전역 접근성'이라는 상충하는 위치 인코딩 목표를 하나의 모델 안에서 절충하지 않고 함께 취하려는 시도로, 장문 컨텍스트 설계의 새로운 축을 제시합니다.",
+      "추가 비용이 거의 없고 기존 커널과 호환되어, ALiBi·RoPE 계열을 쓰는 긴 컨텍스트 모델에 적용해볼 실용적 여지가 큽니다. 다만 결과는 arXiv 프리프린트 단계의 자체 보고 수치이므로 대규모 모델·실사용 과제에서의 재현 여부를 확인할 필요가 있습니다.",
+      "128K 확장 후 recall이 최강 기준선의 두 배 이상이 된다는 결과는 컨텍스트 확장과 위치 인코딩 설계를 함께 고려해야 한다는 관점을 강화하며, 장문 RAG·에이전트 메모리 관련 후속 연구의 관전 포인트가 될 것으로 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Query-dependent decay lets each token choose how much distant context to keep",
+    "tags": [
+      "추론",
+      "롱컨텍스트",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "6078e5756a1ce1bb",
+    "cluster_id": "k014077",
+    "title_original": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
+    "url": "https://arxiv.org/abs/2612.49014v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T18:08:29+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722277+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "긴 컨텍스트 추론에서 메모리를 크게 차지하는 KV 캐시를 학습 없이 3비트로 압축하는 변환 코더 FaP가 제안되었습니다. 토큰 종류(attention sink, 구분자, 일반 콘텐츠)마다 다른 주성분 기저를 레이어별로 학습해 가장 오차가 적은 기저로 코딩하며, 키는 RoPE 호환 좌표로 쿼리 사용량에 따라 가중합니다. 5개 공개 기법과 동일 조건에서 비교해 3비트에서 LongBench 답변 일치율 73~83%(최강 기준선 AATC 58~76%)를 기록했고, FP8(메모리 2.7배) 대비 점수 차이가 검출되지 않았습니다.",
+    "insights_ko": [
+      "KV 캐시 양자화 연구가 '균일 양자화 + 캘리브레이션'에서 토큰 종류별 통계를 반영한 적응형 변환 코딩으로 이동하고 있음을 보여줍니다. 공통 기저 하나로는 sink 토큰과 일반 토큰을 동시에 잘 표현하기 어렵다는 관측이 핵심입니다.",
+      "학습이 필요 없고 메타데이터 비용까지 비트 예산에 포함해 실측 바이트 버퍼로 검증했다는 점에서 실제 서빙 스택에 바로 얹을 수 있는 현실성이 높습니다. 상주 캐시가 fp16의 0.19 수준이라는 수치는 긴 컨텍스트 서빙의 GPU 메모리 계획에 직접 영향을 줍니다.",
+      "한계로 3비트에서 실패하는 지점(위치 0 이외의 attention sink, 첫 레이어의 미관측 어휘, value sink)이 명시되어 있어, 후속 연구는 이 부분을 어떻게 보완하는지가 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Training-free three-bit KV cache coding matches uncompressed long-context accuracy",
+    "tags": [
+      "추론",
+      "롱컨텍스트",
+      "양자화",
+      "벤치마크",
+      "GPU"
+    ]
+  },
+  {
+    "id": "3351f2652d8c9dc7",
+    "cluster_id": "k014093",
+    "title_original": "Multiscale Label Manifolds for Label Distribution Learning",
+    "url": "https://arxiv.org/abs/2612.49103v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:47:21+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722390+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "라벨 분포 학습(LDL)에서 라벨 간 상관관계가 광범위한 샘플 그룹과 세부 하위 그룹 사이에서 달라지거나 뒤집힐 수 있다는 문제를 다룬 연구입니다. 저자들은 granular-ball 계층 구조로 라벨 분포를 거친 그룹 평균부터 점점 세밀한 편차까지 직교하는 스케일 성분으로 분해하고, 스케일별로 별도의 라벨 매니폴드를 추정하는 Coarse-to-Fine Multiscale Label Distribution Manifolds(CFM-LDM)를 제안합니다. 예측값도 같은 계층을 따라 분해해 각 매니폴드가 자신의 스케일 성분만 정규화하도록 하여 스케일 간 중복 패널티를 제거했고, 16개 벤치마크에서 11개 방법 중 여섯 개 평가지표 전체 평균 순위 1위를 기록했습니다.",
+    "insights_ko": [
+      "라벨 간 관계를 단일 매니폴드로 모델링하면 큰 그룹 간 변동이 그룹 내 미세한 차이를 가려버린다는 점을 드러내, 상관관계가 스케일에 따라 반전될 수 있다는 문제를 명확히 짚었습니다.",
+      "중첩된 그룹 평균에 매니폴드를 그대로 적용하면 거친 성분이 여러 스케일에서 중복 페널티를 받는다는 지적은 계층적 정규화 설계 전반에 적용 가능한 구조적 통찰입니다. 다만 granular-ball 계층 구성 방식에 대한 민감도는 초록만으로는 판단하기 어렵습니다.",
+      "깊은 계층을 가진 벤치마크에서 개선 폭이 가장 크다는 점은 계층 깊이가 큰 데이터셋에서 효과가 더 커질 가능성을 시사하지만, 실제 산업 데이터셋에서의 검증은 후속 확인이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Scale-matched label manifolds improve label distribution learning across benchmarks",
+    "tags": [
+      "벤치마크",
+      "정렬",
+      "추론"
+    ]
+  },
+  {
+    "id": "6df6252a1e14e6ce",
+    "cluster_id": "k014097",
+    "title_original": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-30T19:26:23+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722552+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Senpex는 미국과 캐나다에서 라스트마일 배송 플랫폼을 운영하며, Amazon Bedrock AgentCore 위에 자체 서비스형 물류 에이전트를 구축했습니다. 디스패처들은 이제 자연어로 실시간 운영 데이터를 조회하고 대부분 60초 이내에 답을 얻습니다. 이 프로젝트는 AWS 프리미어 파트너 New Math Data가 Python과 FastMCP로 Logistics Intelligence MCP 서버를 만들어 구현했으며, Amazon Bedrock의 Claude와 Knowledge Bases로 자연어를 Redshift용 SQL로 변환합니다.",
+    "insights_ko": [
+      "SLA 위반 위험 주문을 개발자 없이 실시간으로 식별할 수 있게 되면서, 기존에 분 단위에서 시간 단위로 걸리던 운영 의사결정이 피크 시간대에도 즉시 가능해졌습니다. 배송 SLA가 곧 매출과 고객 이탈에 직결되는 업종이라 ROI 설명력이 높은 사례입니다.",
+      "MCP 서버를 AgentCore 런타임에 호스팅하고 Auth0 OAuth 인증, CloudWatch 관측성을 기본 제공받는 구조는 인프라 운영 부담을 줄이면서 프레임워크·모델을 자유롭게 교체할 수 있는 패턴을 보여줍니다. 사내 데이터 웨어하우스 위에 에이전트를 얹는 기업들에게 참고할 만한 레퍼런스 아키텍처입니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "Senpex builds self-serve logistics agent on Amazon Bedrock AgentCore",
+    "tags": [
+      "에이전트",
+      "MCP",
+      "GPT-5",
+      "Claude",
+      "Anthropic"
+    ]
+  },
+  {
+    "id": "60249f1f8849ea78",
+    "cluster_id": "k014065",
+    "title_original": "Concept Trajectories for Auditing Undesirable Behavior in Long-Form Generation",
+    "url": "https://arxiv.org/abs/2612.49062v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:36:41+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722695+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "CTA(Concept Trajectories for Auditing)는 장문 생성 중 LLM의 바람직하지 않은 행동과 연관된 내부 신호가 응답 전체에서 어떻게 전개되는지 감사할 수 있도록 설계된 프레임워크입니다. 단어 단위 hidden state를 개념 사전에 매핑하고 국소 개념 패턴을 점수화해, 각 응답을 잠재 행동 곡선으로 변환합니다. 장문 안전성 및 유해 순응(toxic compliance) 과제에서 기존 hidden-state probe 기준선보다 7개 설정 중 6개에서 더 유용한 감사 근거를 제공했습니다.",
+    "insights_ko": [
+      "출력 단위 평가는 행동이 '언제', '어떤 내부 개념과 함께' 나타났는지를 알려주지 못하는데, 이 논문은 응답 내 시간 축을 따라 잠재 상태를 추적함으로써 그 공백을 메우려 시도합니다. 장문 생성에서 안전성 문제가 뒤늦게 드러나는 경우가 많은 만큼, 사후 검수 도구로서 실용적 가치가 큽니다.",
+      "개념 사전 기반 해석은 probe 방식보다 감사 결과를 사람이 읽을 수 있는 형태로 제시한다는 장점이 있지만, 사전 구성 방식과 개념 선택이 결과를 얼마나 좌우하는지는 본문 요약만으로는 확인되지 않습니다. 실제 도입 전에는 개념 사전의 품질과 다른 모델·과제로의 일반화 여부를 점검할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Tracking when hidden concepts drive undesirable behavior in long LLM outputs",
+    "tags": [
+      "안전성",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "93110b53f08e7038",
+    "cluster_id": "k014068",
+    "title_original": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+    "url": "https://arxiv.org/abs/2612.49042v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:24:34+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722872+00:00",
+    "cluster_size": 2,
+    "also_covered_by": [],
+    "summary_ko": "AI 에이전트가 요청이 모호할 때 던지는 객관식 명확화 질문에 실제 사용자가 어떻게 답하는지를 SWE-chat과 Agent Arena 두 공개 로그(질문 21,289건, 사용자 3,000명 이상)로 분석했습니다. 개발자는 에이전트의 첫 번째 선택지를 59%로 고르고, 일반 사용자는 33%만 고릅니다. 사용자가 메뉴를 벗어나 직접 답하거나 무응답하는 비율은 개발자 17%, 일반 사용자 34%이며, LLM 기반 사용자 시뮬레이터는 이 이탈을 최대 4%까지만 재현해 첫 선택지 편향이 과대평가되는 것으로 나타났습니다.",
+    "insights_ko": [
+      "시뮬레이터가 에이전트 편을 드는 것처럼 보이는 현상은 실제로는 메뉴를 떠나는 사용자를 모델링하지 못한 결과이므로, 시뮬레이션 기반 에이전트 평가의 타당성에 직접적인 함의를 가집니다.",
+      "사용자 선택 확률을 예측하도록 하면 고정된 답변 비율보다 정확해지고, 이를 이용해 중단 질문의 우선순위를 매겨 하위 25%를 건너뛰어도 다른 답을 가진 사용자의 85~91%를 유지할 수 있어 에이전트 질문 빈도 최적화에 실용적입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Simulated users rarely abandon agent menus, unlike real people",
+    "tags": [
+      "에이전트",
+      "벤치마크",
+      "해석성"
+    ]
+  },
+  {
+    "id": "18c4947045e05cc4",
+    "cluster_id": "k014055",
+    "title_original": "A Unified 3D Generation Model for the Agent Era",
+    "url": "https://arxiv.org/abs/2612.49085v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cv",
+    "source_name": "arXiv cs.CV",
+    "published": "2026-12-30T18:43:11+00:00",
+    "fetched_at": "2026-12-31T17:16:19.722981+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "TRELLIS.3는 3D 생성, 검사, 수정을 하나의 모델로 처리하는 통합 3D 생성 기반 모델입니다. 학습 모델과 워크플로 설계를 분리하여, 같은 모델로 거친 형상 생성, 표면 디테일 보완, 누락 영역 완성, 국소 편집, 장면 확장, 참조 기반 부품 합성을 모두 수행할 수 있습니다. 이를 위해 VAE 없이 명시적 표면 변위 필드 위에서 flow matching을 수행하는 local-global 3D Diffusion Transformer를 개발했으며, 개방형·비다양체 위상을 지원하고 수정되지 않은 영역을 재인코딩 없이 보존합니다. 단일 이미지-3D 생성 품질에서도 state-of-the-art를 달성했다고 보고합니다.",
+    "insights_ko": [
+      "3D 생성 시스템이 단계별 전용 모델의 파이프라인에서 벗어나, 하나의 기반 모델을 에이전트가 추론 시점에 조합하는 구조로 전환될 수 있음을 보여줍니다. 생성·검사·수정이 닫힌 루프로 연결되는 에이전트형 3D 제작 워크플로의 기술적 토대가 될 가능성이 큽니다.",
+      "VAE를 제거하고 표면 변위 필드에 직접 flow matching을 적용한 설계는, 편집 시 untouched 영역이 재인코딩 과정에서 변형되는 drift 문제를 구조적으로 줄인다는 점에서 의미가 있습니다. 다만 실제 게임·산업 자산 파이프라인에서의 편집 정밀도와 속도는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Unified 3D generation model enabling agent-driven creation and editing workflows",
+    "tags": [
+      "에이전트",
+      "멀티모달",
+      "이미지생성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "66faf4d954bcf4a2",
+    "cluster_id": "k014098",
+    "title_original": "Threat Protection Configuration for AI-Assisted Programming",
+    "url": "https://arxiv.org/abs/2612.49152v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ai",
+    "source_name": "arXiv cs.AI",
+    "published": "2026-12-30T18:58:26+00:00",
+    "fetched_at": "2026-12-31T17:16:19.723132+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AI 코딩 어시스턴트에 대한 과도한 의존이 프로그래머의 주의, 이해, 판단을 우회할 수 있다는 문제의식에서 출발한 HCI 연구입니다. 이해관계자(강사, 멘토, 팀 리드)가 우려를 위협 모델로 정의하고, 이를 AI 어시스턴트의 보호 장치로 연결하는 '위협 보호 구성(TPC)' 프레임워크를 설문, 공동 설계 세션, 전문가 인터뷰의 3단계 과정으로 개발했습니다. 12명의 참가자 대상 첫 사용 연구에서 맥락 의존적 보호 설정이 가능함이 확인되었으나, 우회 시도와 프라이버시 측면의 배포 과제도 드러났습니다.",
+    "insights_ko": [
+      "학습 목표와 소프트웨어 품질 같은 장기 가치를 AI 도구 설정 단위로 끌어들인다는 점이 새롭습니다. 개인의 자기 통제에 맡기던 문제를 교육·팀 관리의 정책 레이어로 옮기는 접근입니다.",
+      "위협을 '지식 위협'(프로그래머가 무엇을 기억·이해해야 하는가)과 '구현 위협'(인간의 판단이 필요한 소프트웨어 속성)으로 나눈 분류는 교육 현장과 기업 코드 리뷰 정책에 바로 응용 가능한 틀입니다. 다만 우회 가능성이 명시적으로 문제로 남아 있어, 실제 배포 시 강제력과 사용자 우회 간 긴장이 핵심 관전 포인트가 될 것입니다."
+    ],
+    "category": "community",
+    "importance_score": 3,
+    "subtitle_en": "Stakeholders configure AI coding assistants to protect learning and software quality",
+    "tags": [
+      "에이전트",
+      "안전성",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "868c8629587b9d9c",
+    "cluster_id": "k014048",
+    "title_original": "The Trump Administration doesn't have a science policy; it has four",
+    "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/fourpanel-1152x648.jpg",
+    "source_id": "arstechnica",
+    "source_name": "Ars Technica",
+    "published": "2026-12-30T20:12:33+00:00",
+    "fetched_at": "2026-12-31T17:16:19.723244+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Ars Technica의 과학정책 담당 기자는 트럼프 행정부가 기후·환경 규제를 되돌리고 연구비를 대폭 삭감하면서도 '과학 황금시대'를 약속하는 등 모순된 행보를 보여, 일관된 과학정책이 없다고 평가해 왔습니다. 그는 2026년 말 이 혼란을 이해하는 열쇠가 단일 정책이 아니라 서로 무관하게 움직이는 네 개의 정책이 공존하는 구조라는 결론에 도달했다고 밝힙니다. 각 정책 담당 세력은 다른 세 정책의 존재를 사실상 무시한 채 행동하는 것으로 보입니다.",
+    "insights_ko": [
+      "과학 연구 지지가 양당 공통의 상수였던 미국 정책 구조가 깨지면서, 연구비·규제·인재·산업 정책이 각기 다른 권력 블록에 의해 움직이고 있음을 드러냅니다. 이는 정책 예측 모델을 기존의 좌우 틀로는 설명하기 어렵다는 뜻입니다.",
+      "연구 예산 삭감과 '과학 황금시대' 공약, 산업 인재 확보와 이민·대학 공격이 동시에 존재하는 모순은 정책 실패라기보다 기관별 이해관계가 조율되지 않은 결과로 해석할 여지가 있어, 향후 과학 인력 파이프라인과 대학 연구 생태계의 불확실성이 장기화될 가능성이 큽니다.",
+      "본문은 네 정책의 구체적 분류를 아직 제시하지 않은 도입부이므로, 후속 기사에서 각 축이 무엇인지 확인하는 것이 이 주장을 검증하는 관건입니다."
+    ],
+    "category": "policy",
+    "importance_score": 4,
+    "subtitle_en": "Trump administration's science policy is actually four conflicting policies",
+    "tags": [
+      "규제"
+    ]
+  },
+  {
+    "id": "0d53d48963de450f",
+    "cluster_id": "k014070",
+    "title_original": "Reprise: Adapting Post-Trained Reasoning Language Models for Looping",
+    "url": "https://arxiv.org/abs/2612.48999v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:00:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.725395+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Reprise는 이미 사후학습(post-training)을 마친 추론 특화 언어모델을 루프(looped) 구조로 변환하는 새로운 방법을 제안합니다. 루프 구조는 잠재 공간에서 일부 레이어를 반복 적용해 모델 크기를 늘리지 않고 계산 깊이를 확장하는 방식입니다. 이 방법은 루프 잔차 주입(Loop Residual Injection)이라는 구조적 장치와, 모델 자신의 추론 궤적을 활용한 초기 정책 증류(Initial-policy Distillation) 학습으로 구성됩니다. 실험에서 Qwen3-0.6B 대비 평균 정확도 10.5점, Qwen3-1.7B 대비 5.0점 향상을 보였습니다.",
+    "insights_ko": [
+      "기존 루프 모델 연구는 처음부터 학습하거나 사전학습 기반 모델만 개조하는 방식에 머물렀는데, 이 논문은 성능이 검증된 사후학습 추론 모델을 직접 루프화해 그보다 높은 추론 성능을 얻었다는 점에서 의미가 큽니다.",
+      "모델 자신의 추론 궤적으로 증류하는 방식은 외부 교사 모델 없이도 적응이 가능하다는 뜻이라, 소형 모델을 저비용으로 강화하는 경로로 실용성이 있습니다.",
+      "다만 결과가 0.6B·1.7B 규모 Qwen3 모델에 한정되어 있어, 더 큰 모델이나 다른 계열에서도 같은 이득이 유지되는지는 후속 검증이 필요합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Reprise converts post-trained reasoning models into looped architectures",
+    "tags": [
+      "추론",
+      "Qwen",
+      "파인튜닝",
+      "사전학습"
+    ]
+  },
+  {
+    "id": "20c540baa9813d9c",
+    "cluster_id": "k014078",
+    "title_original": "Best-Of-Both-Worlds Causal Bandits With Mediator Feedback",
+    "url": "https://arxiv.org/abs/2612.48989v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T17:57:10+00:00",
+    "fetched_at": "2026-12-31T17:16:19.727346+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "본 논문은 행동 A가 매개 상태 Z를 거쳐 손실 ℓ에 영향을 주고, 관측되지 않는 U가 함께 작용하는 인과 그래프(A→Z→ℓ←U) 기반의 밴딧 문제를 다룹니다. 제안된 Causal Tsallis-INF는 U가 적대적일 때는 최악의 경우 후회(regret) 보장을, 확률적일 때는 인스턴스 의존적 보장을 동시에 제공하는 best-of-both-worlds 알고리즘입니다. 실험에서 정상(stationary) 환경에서는 Causal Thompson Sampling 및 Causal UCB2와 경쟁력이 있고, 비정상 U 환경에서도 안정적으로 더 좋은 성능을 보였습니다.",
+    "insights_ko": [
+      "기존 인과 밴딧 연구는 U가 확률적이라고 가정했지만, 이 연구는 적대적 U까지 포괄해 두 문헌(인과 추론의 post-action context, 고전 밴딧의 mediator feedback)을 하나의 틀로 통합했다는 점이 새롭습니다. 모델이 잘못 지정되거나 환경이 비정상적으로 변할 때도 견디는 의사결정 시스템 설계에 실질적 함의가 있습니다.",
+      "확률적 후회 상한이 행동 수와 도달 가능한 매개 상태 수 중 작은 쪽에 적응하고, 최적 행동이 도달 가능한 모든 매개 상태를 덮으면 상수 후회가 가능하다는 결과는 관찰 피드백을 활용하는 실험 설계 및 온라인 A/B 테스트 최적화에 바로 적용할 수 있는 관점입니다. 다만 실험 결과는 학습된 메커니즘 하에서 확인된 것이므로 실제 도입 전 메커니즘 추정 오차의 영향을 점검할 필요가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Best-of-both-worlds causal bandits with mediator feedback",
+    "tags": [
+      "추론",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "610b85876180905a",
+    "cluster_id": "k014096",
+    "title_original": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+    "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22347-featured-image-1121x630.png",
+    "source_id": "aws_ml_blog",
+    "source_name": "AWS Machine Learning",
+    "published": "2026-12-30T23:30:18+00:00",
+    "fetched_at": "2026-12-31T17:16:19.727564+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "AWS는 Amazon SageMaker HyperPod 클러스터에서 LLM 서빙 최적 설정을 자동으로 찾아주는 'Optimized Generative AI inference recommendations' 기능을 출시했습니다. 사용자가 모델과 트래픽 특성, 목표(처리량·첫 토큰 지연·비용)를 지정하면 작업이 후보 컨테이너, 텐서 병렬도, 배치 크기를 좁혀 NVIDIA AIPerf로 각각 벤치마크하고 검증된 배포 매니페스트를 S3에 저장합니다. 이전에는 Amazon SageMaker AI가 프로비저닝한 인스턴스에서만 벤치마크가 가능했고 HyperPod 팀은 결과를 Kubernetes 매니페스트로 직접 옮겨야 했습니다.",
+    "insights_ko": [
+      "기존 수동 튜닝은 설정 하나를 바꿀 때마다 배포와 부하 테스트를 반복해야 했고, 저자들의 Llama-3.2-3B 실험에서는 노드 준비 12분과 3개 구성 테스트 58분이 걸렸습니다. 이 루프를 자동화했다는 점에서 운영 비용과 인적 시간을 실질적으로 줄이는 제품입니다.",
+      "고객이 이미 투자한 EKS 기반 HyperPod 클러스터 안에서 벤치마크 노드를 임시로 추가해 측정하고 결과 매니페스트까지 생성한다는 점은, 자체 GPU 인프라를 운영하는 기업에게 서빙 설정을 '코드로 재현 가능한' 형태로 만들어 준다는 의미가 있습니다. 다만 최적화 작업은 별도의 학습 잡 쿼터를 소모하므로 인스턴스 할당량을 미리 점검해야 합니다.",
+      "EAGLE 3 추측 디코딩과 커널 튜닝을 목표에 따라 자동 선택하는 방식은 추론 최적화가 모델 서빙 엔지니어링의 핵심 경쟁 영역으로 이동하고 있음을 보여줍니다. 향후 vLLM 등 서빙 엔진 버전 변화에 맞춘 자동 재튜닝이 MLOps 표준 기능으로 자리잡을 가능성을 관전할 만합니다."
+    ],
+    "category": "product",
+    "importance_score": 3,
+    "subtitle_en": "AWS automates LLM serving tuning on SageMaker HyperPod clusters",
+    "tags": [
+      "추론",
+      "벤치마크",
+      "Llama",
+      "멀티모달",
+      "GPU"
+    ]
+  },
+  {
+    "id": "534ec586af17d3e4",
+    "cluster_id": "k014090",
+    "title_original": "An Optimal Memory Lower Bound for Learning Parity with Noise",
+    "url": "https://arxiv.org/abs/2612.49123v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_lg",
+    "source_name": "arXiv cs.LG",
+    "published": "2026-12-30T18:52:30+00:00",
+    "fetched_at": "2026-12-31T17:16:19.727715+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "arXiv에 게재된 이 논문은 노이즈가 섞인 패리티 학습(Learning Parity with Noise) 문제에서 메모리 하한을 증명했습니다. 각 방정식이 (1+ε)/2 확률로 맞는 상황에서 미지의 벡터 x를 복원하려면 Ω(n²/ε²) 비트의 메모리 또는 2^Ω(n)개의 방정식이 필요하다는 것으로, Garg 외(2021)가 제기한 추측을 증명한 결과입니다. 이 하한은 ε ≥ 2^(-n/201) 범위에서 상수 배 이내로 최적이며, 일반적인 개념 클래스로도 확장됩니다.",
+    "insights_ko": [
+      "학습 알고리즘의 메모리와 샘플 수 사이의 트레이드오프를 정량적으로 확정한 결과로, 제한된 메모리 학습(bounded-memory learning) 이론의 핵심 난제 하나가 닫혔다는 의미가 큽니다. 기존 Ω(n²/ε) 하한이 Ω(n²/ε²)로 개선되어 노이즈에 대한 민감도가 제대로 반영되었습니다.",
+      "저자들이 제시한 행렬 기반 일반 프레임워크는 임의의 개념 클래스에 적용 가능하며, 희소 패리티 학습에 대해서도 로그 인자 내에서 타이트한 하한을 줍니다. 이는 스트리밍 환경의 암호학적 공격이나 메모리 제약 하의 ML 학습 한계를 분석하는 도구로 활용될 여지가 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Tight memory lower bound for learning parity with noise",
+    "tags": [
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "22b0c11f0671ac62",
+    "cluster_id": "k014076",
+    "title_original": "Anisotropic Gaussian Follow-the-Perturbed-Leader for Structured Online Learning",
+    "url": "https://arxiv.org/abs/2612.49037v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_stat_ml",
+    "source_name": "arXiv stat.ML",
+    "published": "2026-12-30T18:23:46+00:00",
+    "fetched_at": "2026-12-31T17:16:19.727894+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "선형 보상과 유한 행동 집합을 가진 온라인 학습에서 Follow-the-Perturbed-Leader(FTPL)는 라운드당 선형 최적화 한 번으로 실행되는 오라클 효율적 방법이지만, 기존 후회(regret) 이론은 좌표별 독립 섭동을 가정할 때만 잘 정리되어 있었습니다. 이 연구는 임의의 공분산을 가진 가우시안 FTPL에 대한 후회 상한을 제시하며, 공분산과 행동·보상 집합의 상호 호환성이라는 새로운 척도를 도입했습니다. 그 결과 이방성(anisotropic) FTPL은 2m+1개 정점 완전그래프의 최대 매칭 문제에서 최소최대(minimax) 후회율 Θ(√(T log m))를 달성하는 반면, 독립 동분산 가우시안 FTPL은 더 나쁜 하한을 가진다는 점을 보였습니다.",
+    "insights_ko": [
+      "FTPL의 장점인 계산 효율성(라운드당 최적화 1회)을 유지하면서도 섭동 분포의 구조를 행동 집합에 맞추면 이론적 최적 후회율에 도달할 수 있음을 보여줍니다. 이는 조합 최적화 기반 온라인 의사결정 시스템에서 노이즈 설계가 성능을 직접 좌우한다는 실용적 함의를 가집니다.",
+      "IID 가우시안 섭동에 대해서도 행동 간 분리 정도를 반영하는 더 날카로운 상한을 제공해, 이진 행동 집합 등 특정 구조에서는 로그 인자를 제외하고 최소최대율을 달성합니다. 기존에 알려진 최선의 FTPL 율을 일반화하면서 구조적 학습(예: 추천, 자원 배분) 연구의 이론적 기반을 강화한 사례로 볼 수 있습니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Anisotropic Gaussian perturbations achieve optimal regret in structured online learning",
+    "tags": [
+      "강화학습",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "50e3b8a725e99478",
+    "cluster_id": "k014103",
+    "title_original": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+    "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+    "image_url": "https://media.wired.com/photos/6b1abfd1a3350a7aaacbc3d7/191:100/w_1280,c_limit/GettyImages-1405875628.jpg",
+    "source_id": "wired_ai",
+    "source_name": "Wired AI",
+    "published": "2026-12-31T10:30:00+00:00",
+    "fetched_at": "2026-12-31T17:16:19.728008+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "Wired AI에 재게재된 The Conversation 기고문으로, 간호사이자 간호학 교수인 필자가 병원 병상에서 쓰이는 AI 스크라이브(AI scribe)의 동의·프라이버시·정확성 문제를 짚습니다. 외래 진료용 AI 스크라이브는 2023년 이후 빠르게 확산됐고, 이제 병원들은 보안 스마트폰에서 간호사용 버전을 시범 도입하고 있습니다. 병상 기록은 12시간 교대 동안 여러 번 쌓이는 플로우시트 구조라 외래와 성격이 다르며, 실제로 시간 절약 효과가 관찰되지만 그 시간이 환자에게 돌아갈지는 불확실합니다.",
+    "insights_ko": [
+      "외래 진료와 달리 병실에는 가족, 동료 환자, 성직자, 다른 의료진이 수시로 드나들어 녹음 대상자와 동의 범위가 계속 바뀝니다. 처음 받은 동의가 이후 대화에도 유효한지가 법적·윤리적 쟁점으로 부상할 가능성이 큽니다.",
+      "온콜 수술실·중환자실처럼 의사결정 빈도가 높은 환경에서 AI가 생성한 '그럴듯하지만 사실과 다른' 문장(환각)이 차트에 남으면, 후속 교대 간호사와 의사가 그 기록을 근거로 행동하게 되어 오류 전파 위험이 큽니다. 통역을 거치는 대화에서는 오류가 더 커진다는 사례도 제시됩니다.",
+      "병원 AI 도입 트렌드에서 Abridge(250개 이상 의료기관 고객)와 Epic 같은 EHR 기업이 간호 특화 버전을 내놓고 있어, 향후 1~2년 내 확산 속도가 빨라질 것으로 보입니다. 관전 포인트는 절약된 시간이 환자 케어로 재배분되는지, 아니면 간호사 1인당 환자 수 증가로 흡수되는지입니다."
+    ],
+    "category": "product",
+    "importance_score": 4,
+    "subtitle_en": "Nurses warn AI scribes could mislabel consent and medication in hospital charts",
+    "tags": [
+      "에이전트",
+      "안전성",
+      "OpenAI",
+      "헬스케어",
+      "규제"
+    ]
+  },
+  {
+    "id": "89c0f9fd586310d3",
+    "cluster_id": "k014080",
+    "title_original": "Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation",
+    "url": "https://arxiv.org/abs/2612.49133v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-30T18:55:11+00:00",
+    "fetched_at": "2026-12-31T17:16:19.728174+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "기존 에이전틱 시각-언어 내비게이션(VLN) 방식은 테스트 시점마다 계획 에이전트가 온라인으로 스킬을 조율하고 진행 상황을 검증하며 이탈을 복구합니다. 이 연구는 항법 의사결정 로직의 상당 부분이 지시문과 환경을 넘어 공유된다는 점에 착안해, 추론을 온라인 의사결정에서 오프라인 정책 구성으로 옮기는 A2G(Agents to Graphs)를 제안합니다. 여러 에이전트가 오프라인에서 협업해 항법 경험을 재사용 가능한 실행 정책 그래프로 컴파일하며, 배포 시에는 그래프를 고정한 채 실시간 관측에 따라 실행 경로만 적응시키고 온라인 에이전트 호출은 하지 않습니다. R2R-CE 학습 데이터의 5%만 사용해 단안 카메라 기준 Val-Unseen에서 82.1%의 성공률을 기록하며, 온라인 계획 에이전트 호출 없이 기존 방법들을 앞섭니다.",
+    "insights_ko": [
+      "에이전트 추론을 실행 시점에서 설계 시점으로 옮긴 접근으로, 로봇 내비게이션의 추론 지연과 클라우드 호출 비용 문제를 구조적으로 줄일 수 있다는 점이 실용적 의미가 큽니다. 온보드 연산 제약이 큰 휴머노이드나 모바일 로봇에 특히 유리해 보입니다.",
+      "학습 데이터의 5%만으로 SOTA급 성능을 냈다는 결과는 정책 그래프를 재사용 가능한 구조 지식으로 쓴다는 설계의 효율성을 보여주지만, 그래프 컴파일 과정이 얼마나 일반화되는지와 그래프 수정이 사람 개입 없이 안정적으로 수렴하는지는 추가 검증이 필요해 보입니다.",
+      "Unitree G1 실물 배포 코드와 정책 그래프를 공개하겠다는 점은 시뮬레이션 중심 VLN 연구가 실제 휴머노이드 플랫폼으로 이어지는 흐름을 가속할 수 있는 신호로, 후속 실험 재현성과 커뮤니티 확장에 주목할 만합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "A2G compiles navigation agents into frozen policy graphs for zero-call deployment",
+    "tags": [
+      "에이전트",
+      "추론",
+      "로보틱스",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "e93e18fc6db59311",
+    "cluster_id": "k014099",
+    "title_original": "Generic Identification in Tree-Shaped Structural Causal Models: A Complete Graphical Criterion",
+    "url": "https://arxiv.org/abs/2612.49087v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ai",
+    "source_name": "arXiv cs.AI",
+    "published": "2026-12-30T18:43:21+00:00",
+    "fetched_at": "2026-12-31T17:16:19.728323+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "선형 구조적 인과모형에서 방향 간선이 트리를 이루는 경우, 관측 변수의 공분산으로부터 인과 효과가 해 하나·둘·무한개 중 어떻게 결정되는지를 판별하는 완전한 그래프 기준을 제시한 논문입니다. 기존 방법은 무작위화된 다항식 항등성 검사에 의존해 '왜' 해가 두 개인지 설명하지 못했으나, 본 연구는 누락된 양방향 간선으로부터 생기는 2차 방정식을 선형화해 노드를 이웃 관찰 방식별로 복제하고 이분 성분 수를 빼는 방식으로 해의 개수를 결정합니다. 이를 통해 변수 n개에 대해 O(n²) 시간의 결정론적 다항 시간 알고리즘을 얻었고, 해가 하나인 경우 공분산의 유리함수, 두 개인 경우 제곱근을 포함한 형태로 모든 해를 계산할 수 있습니다.",
+    "insights_ko": [
+      "인과 효과 식별 가능성을 무작위 알고리즘 없이 그래프 구조만으로 판정할 수 있게 되어, 이론적 완결성과 해석 가능성이 동시에 확보된 의미 있는 진전입니다. 특히 '해가 하나인지 둘인지'의 이유를 노드 복제와 이분 성분이라는 기하학적 직관으로 설명한 점이 새롭습니다.",
+      "실무적으로는 관측 데이터만으로 인과 효과를 추정하는 계량경제·역학·유전체 분석에서, 모형 가정이 효과를 유일하게 결정하는지 사전에 점검하는 도구로 활용될 가능성이 큽니다. O(n²) 복잡도는 대규모 변수 집합에도 적용 가능성을 시사합니다.",
+      "다만 본 결과는 선형 모형과 트리 형태 방향 간선이라는 제약 하에서의 결과이므로, 비선형 모형이나 사이클이 있는 일반 그래프로의 확장이 후속 관전 포인트입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Deterministic graphical criterion for causal effect identifiability in tree-shaped models",
+    "tags": [
+      "추론",
+      "해석성",
+      "벤치마크"
+    ]
+  },
+  {
+    "id": "2798ef1740f50d8f",
+    "cluster_id": "k014064",
+    "title_original": "CD-Spec: Lossless Cross-Block Self-Speculative Decoding for Continuous Diffusion Language Models",
+    "url": "https://arxiv.org/abs/2612.49068v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:37:51+00:00",
+    "fetched_at": "2026-12-31T17:16:19.728431+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "CD-Spec은 연속 확산(continuous diffusion) 및 플로우 기반 언어 모델(CDLM)의 블록 단위 디코딩을 가속하는 학습 불필요(training-free) 기법입니다. 각 블록이 T번의 정제 단계를 모두 마치기 전에도 중간 예측 토큰 시퀀스가 최종 출력과 자주 일치한다는 관찰을 활용해, 이를 임시 접두사(provisional prefix)로 사용해 여러 블록을 하나의 패킹된 순전파로 동시에 진행합니다. 예측이 바뀌면 하위 블록을 갱신된 접두사로 재지정하고, 제한된 Vault 캐시로 이전 궤적을 복원하며, 한계 비용 게이트로 GPU 지연 시간 기반 추측 깊이를 제어합니다. 네 모델·세 계열(Lafa, LLaCO, Sigma)·네 벤치마크의 여섯 구성에서 샘플링 규칙을 바꾸지 않고 평균 1.50배~4.94배 디코딩 속도 향상을 보고했습니다.",
+    "insights_ko": [
+      "샘플러나 단계 수를 건드리지 않고 알고리즘적으로 무손실(lossless)인 가속을 달성했다는 점이 핵심입니다. 품질 손실 없이 속도만 올리는 접근이라 기존 CDLM 배포에 바로 적용 가능한 후보로 볼 수 있습니다.",
+      "자기회귀 디코딩의 추측적 디코딩(speculative decoding) 아이디어를 확산 기반 블록 생성으로 옮긴 사례로, 확산 LM이 자기회귀 LM의 지연 시간 장점과 경쟁하는 방향으로 연구가 이동하고 있음을 보여줍니다. 다만 이점은 블록 간 의존이 이산 토큰을 통해서만 이뤄지는 모델 구조에 한정된다는 전제가 붙습니다.",
+      "4.94배까지의 상한 속도 향상은 GPU 연산 포화를 막는 마진 비용 게이트와 함께 프로파일링 기반으로 설계되어 하드웨어 종속성이 큽니다. 실서비스 적용 전에는 배치 크기와 장치별 재현 실험이 필요해 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "CD-Spec speeds up diffusion language models losslessly without retraining",
+    "tags": [
+      "추론",
+      "벤치마크",
+      "오픈소스"
+    ]
+  },
+  {
+    "id": "ae8eea7d22fbe1fe",
+    "cluster_id": "k014084",
+    "title_original": "Cross-Layer Cooperative Intelligence in Assistive and Rehabilitative Robots- A Futuristic Perspective",
+    "url": "https://arxiv.org/abs/2612.49009v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_ro",
+    "source_name": "arXiv cs.RO",
+    "published": "2026-12-30T18:03:08+00:00",
+    "fetched_at": "2026-12-31T17:16:19.728581+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "보조·재활 로봇이 사전 프로그래밍된 동작 실행을 넘어, 인간과 물리적 공간·하중·의사결정 권한을 공유하는 협력 파트너로 진화하고 있다고 주장하는 논문입니다. 현재 인지·계획·제어·안전·학습 모듈이 독립적으로 동작하는 분절된 구조가 안전하고 적응적인 협력의 근본 장벽이라고 보고, 상위 추론부터 물리 구동까지 이질적 지식이 제어 계층 전반을 흐르는 지식 중심 구조인 '계층 간 협력 지능(CLCI)'을 제안합니다. 11가지 협력 역량, 6개 지식 범주, 획득부터 공유까지의 지식 생명주기를 정의하고, 물리·지식·협력 세 상태가 함께 제어 행동을 결정하는 수학적 틀을 제시합니다.",
+    "insights_ko": [
+      "보조·재활 로봇 분야에서 성능 향상의 병목이 개별 알고리즘보다 모듈 간 지식 교환 구조에 있음을 명시적으로 짚어, 시스템 아키텍처 설계 원칙을 재정의하려는 시도라는 점이 새롭습니다. 인간 의도 추론과 저수준 액추에이션을 잇는 지식 흐름을 1급 설계 요소로 올린 것이 핵심입니다.",
+      "실제 배포 관점에서는 장기간 적응하는 로봇의 지식 검증·갱신·안전성 보증이 규제 및 윤리 요건과 맞물리는 문제로, 의료기기 인증 체계와 연결된 후속 연구 및 표준화 논의의 출발점이 될 가능성이 있습니다. 다만 본 글은 비전·로드맵 성격의 논문이므로 실증 결과는 아직 없다는 점을 감안해야 합니다.",
+      "관련 흐름으로는 재활 자율성의 스펙트럼(환자 주도에서 로봇 주도까지)을 단계적으로 조정하는 연구와, 대규모 모델을 로봇 제어 계층에 결합하려는 시도가 이 구조와 자연스럽게 연결될 것으로 보입니다."
+    ],
+    "category": "model_research",
+    "importance_score": 2,
+    "subtitle_en": "Cross-layer knowledge flow as a design principle for assistive robots",
+    "tags": [
+      "에이전트",
+      "안전성",
+      "로보틱스",
+      "헬스케어",
+      "추론"
+    ]
+  },
+  {
+    "id": "04dc90068f88116c",
+    "cluster_id": "k014069",
+    "title_original": "Locating is not repairing: A pre-registered test of targeted low-rank edits in small language models answering medical examination questions",
+    "url": "https://arxiv.org/abs/2612.49036v1",
+    "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "source_id": "arxiv_cs_cl",
+    "source_name": "arXiv cs.CL",
+    "published": "2026-12-30T18:23:17+00:00",
+    "fetched_at": "2026-12-31T17:16:19.728740+00:00",
+    "cluster_size": 1,
+    "also_covered_by": [],
+    "summary_ko": "작은 언어 모델(Qwen2.5-1.5B, SmolLM2-1.7B)에서 '위치 파악 후 수정(locate-then-repair)' 전략이 무작위 위치 수정보다 나은지를 사전 등록(pre-registered) 방식으로 검증한 연구입니다. MedQA 의학 시험 문항으로 실험한 결과, 중요 레이어가 소수에 집중되지 않았고, 7개의 표적 수정 중 어느 것도 결정 기준을 통과하지 못했습니다. 학습 문항 정확도는 0.43에서 최대 0.96까지 올랐지만 held-out 정확도는 노이즈 범위 안에 머물렀습니다.",
+    "insights_ko": [
+      "모델 내에서 특정 작업이 계산되는 위치를 찾는 것이 곧 그 위치를 고쳐야 할 곳이라는 가정이 이번 실험에서는 성립하지 않았습니다. 해석가능성 연구 결과를 모델 편집에 바로 적용하기 전에 무작위 배치 대비 대조군 검증이 필수임을 보여줍니다.",
+      "소규모 데이터(300문항) 기반의 저랭크 편집은 일반화보다 암기로 이어지는 경향이 확인되어, 의료 등 고위험 도메인에서 소형 모델을 데이터 몇 백 건으로 '교정'하려는 시도에 대한 경계 신호로 읽힙니다. 편집 효과 주장에는 노이즈 기준선과 사전 등록 절차가 함께 제시되어야 한다는 방법론적 기준도 제시합니다."
+    ],
+    "category": "model_research",
+    "importance_score": 3,
+    "subtitle_en": "Locating model components does not mean they can be repaired",
+    "tags": [
+      "해석성",
+      "파인튜닝",
+      "벤치마크",
+      "안전성"
+    ]
+  }
+]
